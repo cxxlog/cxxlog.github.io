@@ -594,6 +594,22 @@ pre {
   height: auto;
   margin: 0.2em 0;
 }
+/*GIF 转换来的演示视频：进入视口才由 JS 加载播放*/
+.post-content video.gif-video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.2em 0;
+  background: #ebebeb url("/img/loading.gif") center no-repeat;
+}
+/*覆盖 FontAwesome 字体定义：字体加载期间不阻塞图标显示*/
+@font-face {
+  font-family: "FontAwesome";
+  src: url("../fonts/fontawesome-webfont.woff2?v=4.7.0") format("woff2"), url("../fonts/fontawesome-webfont.woff?v=4.7.0") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 .post-content figure {
   position: relative;
   clear: both;

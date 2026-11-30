@@ -11,7 +11,11 @@
     $gitcomment = document.getElementById("gitcomment"),
     $backToTop = document.getElementById("back-to-top"),
     $toc = document.getElementById("article-toc"),
+    $comments = document.getElementById("comments"), //留言板，目录底边与其对齐
+    $mainContent = document.querySelector(".main-content"), //无留言板时兜底
     timer = null;
+  //目录在文档中的自然位置（悬浮/还原的切换阈值）；悬浮后 offsetTop 会变成视口坐标，不能实时读
+  var tocTop = $toc ? $toc.offsetTop : 0;
 
   //设备判断
   var isPC = true;
@@ -166,19 +170,30 @@
   };
   scrollCallback();
 
+  //按当前布局悬浮目录（自然位置必须在设 fixed 之前读取，fixed 后读到的是视口坐标）
+  function fixToc() {
+    var left = $toc.offsetLeft;
+    var width = $toc.offsetWidth;
+    $toc.style.position = "fixed";
+    $toc.style.top = "5px";
+    $toc.style.left = left + "px";
+    $toc.style.width = width + "px";
+    //目录底边与留言板白框下边缘对齐，避免压到页脚
+    var $anchor = $comments || $mainContent;
+    if ($anchor) {
+      var minBottom = window.innerHeight - $anchor.getBoundingClientRect().bottom;
+      $toc.style.bottom = minBottom > 70 ? minBottom + "px" : "";
+    }
+  }
+
   //监听滚动事件
   window.addEventListener("scroll", function () {
     if ($toc) {
-      var top = $toc.offsetTop;
-      var left = $toc.offsetLeft;
-      var width = $toc.offsetWidth;
-      if (getScrollTop() <= top) {
+      if (getScrollTop() <= tocTop) {
         $toc.style = "";
+        tocTop = $toc.offsetTop; //还原到文档流后刷新自然位置
       } else {
-        $toc.style.position = "fixed";
-        $toc.style.top = "5px";
-        $toc.style.left = left + "px";
-        $toc.style.width = width + "px";
+        fixToc();
       }
     }
     clearTimeout(timer);
@@ -187,9 +202,42 @@
     }, 200);
   });
 
+  //窗口尺寸变化后重新适配目录位置
+  window.addEventListener("resize", function () {
+    if (!$toc) return;
+    var wasFixed = $toc.style.position === "fixed";
+    $toc.style = ""; //还原到文档流，读取新布局下的自然位置
+    tocTop = $toc.offsetTop;
+    if (wasFixed && getScrollTop() > tocTop) {
+      fixToc();
+    }
+  });
+
   //返回顶部
   $backToTop.onclick = function () {
     cancelAnimationFrame(timer);
     $body.scrollTop = document.documentElement.scrollTop = 0;
   };
+
+  //GIF 转换来的演示视频：进入视口才加载并播放，离开视口暂停，避免一次拉全部视频
+  var $gifVideos = document.querySelectorAll(".gif-video");
+  if ("IntersectionObserver" in window && $gifVideos.length) {
+    var videoObserver = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var v = entries[i].target;
+          if (entries[i].isIntersecting) {
+            var p = v.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { rootMargin: "200px" }
+    );
+    $gifVideos.forEach(function (v) {
+      videoObserver.observe(v);
+    });
+  }
 })();
