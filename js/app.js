@@ -190,14 +190,6 @@
   //返回顶部
   $backToTop.onclick = function () {
     cancelAnimationFrame(timer);
-    timer = requestAnimationFrame(function fn() {
-      var sTop = getScrollTop();
-      if (sTop > 0) {
-        $body.scrollTop = document.documentElement.scrollTop = sTop - 500;
-        timer = requestAnimationFrame(fn);
-      } else {
-        cancelAnimationFrame(timer);
-      }
-    });
+    $body.scrollTop = document.documentElement.scrollTop = 0;
   };
 })();
