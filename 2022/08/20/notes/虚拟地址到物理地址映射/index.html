@@ -31,7 +31,7 @@
 <meta name="keywords" content="内存,虚拟地址,物理地址" />
 
 
-<meta name="description" content="前言程序在编译链接完成后所有指令虚拟地址就已经确定了，CPU在执行到某条指令，得到它的虚拟地址，然后通过其芯片里的MMU硬件将虚拟地址转换为物理地址，然后先去CPU芯片里的高速缓存中获取数据，如..." />
+<meta name="description" content="前言程序在编译链接完成后，所有指令的虚拟地址就已经确定了。CPU 执行到某条指令、拿到它的虚拟地址后，由芯片里的 MMU（Memory Management Unit，内存管理单元，专门负责地址..." />
 
 
 <meta name="robots" content="all" />
@@ -57,7 +57,7 @@
 
 <link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
-<link rel="stylesheet" href="/css/style.css?rev=mx33ppxu.css">
+<link rel="stylesheet" href="/css/style.css?rev=mx45ybsn.css">
 
     
 
@@ -170,7 +170,7 @@
     </div>
     
     <div class="post-body post-content">
-        <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>程序在编译链接完成后所有指令虚拟地址就已经确定了，CPU在执行到某条指令，得到它的虚拟地址，然后通过其芯片里的MMU硬件将虚拟地址转换为物理地址，然后先去CPU芯片里的高速缓存中获取数据，如果没有再去内存中获取(这里程序会自动预测CPU下次指令要执行的数据，会提前把数据从内存传递到高速缓存中)。</p>
+        <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>程序在编译链接完成后，所有指令的虚拟地址就已经确定了。CPU 执行到某条指令、拿到它的虚拟地址后，由芯片里的 MMU（Memory Management Unit，内存管理单元，专门负责地址翻译的硬件）把虚拟地址转换成物理地址，然后先去 CPU 芯片里的高速缓存取数据，缓存没有再去内存取（CPU 还会预测接下来要访问哪些数据，提前从内存预取到缓存里——这是硬件自己干的，程序不用操心）。</p>
 <p><img decoding="async" src="/2022/08/20/notes/%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E5%88%B0%E7%89%A9%E7%90%86%E5%9C%B0%E5%9D%80%E6%98%A0%E5%B0%84/image-20220818225428455.webp"></p>
 <p>其中虚拟地址映射到物理地址的实现大体经历了4次优化历程，下面依次分析。</p>
 <p>名词约定：</p>
@@ -178,25 +178,25 @@
 <p>va: 虚拟地址</p>
 <p>pa: 物理地址</p>
 </blockquote>
-<h1 id="一-“-”取模"><a href="#一-“-”取模" class="headerlink" title="一  “%”取模"></a>一  “%”取模</h1><p>pa &#x3D; va % pa_max_len</p>
-<p>最早就是用这种取模的方式来做映射的，它保证了虚拟地址映射不会越界。但是有个很明显的问题，就是地址冲突，同时只能运行一个程序，不能多开。</p>
-<h1 id="二-哈希"><a href="#二-哈希" class="headerlink" title="二  哈希"></a>二  哈希</h1><p>后来为了解决地址冲突问题，我们想到了用哈希map来实现，va–&gt;hashmap–&gt;pa，它能保证每个va都能映射唯一的pa，解决了地址冲突的问题。</p>
-<p>但是通过hashmap计算出的pa地址分布是凌乱的，这样寻址就会很低效。</p>
-<h1 id="三-段地址"><a href="#三-段地址" class="headerlink" title="三  段地址"></a>三  段地址</h1><p>既然哈希算法转换的地址凌乱分布，导致寻址低效。那么有没有办法使得一段连续虚拟地址对应的物理地址也连续了？</p>
-<p>后面人们想到了用一段段连续空间来表示，如下图，程序p2分布在两个段空间内，段内地址是连续的，那么我们记录这样的段空间就可以用(<strong>va0, pa0, D</strong>)一个三元组来表示。va0是段虚拟地址的起始地址，pa0是物理地址的起始地址，D是段空间范围。</p>
-<p>那么我们要映射某个物理地址va，过程是这样，先循环判断条件 va0 &lt;&#x3D; va &lt;&#x3D; va0 + D，找出va属于哪个段，然后 pa &#x3D; va - va0 + pa0;</p>
+<h1 id="一-“-”取模"><a href="#一-“-”取模" class="headerlink" title="一  “%”取模"></a>一  “%”取模</h1><p><code>pa = va % pa_max_len</code></p>
+<p>最早就是用这种取模的方式来做映射的，相当于把程序固定在内存开头的一块区域里，va 就是块内偏移，天然不会越界。但有个很明显的问题——地址冲突：两个程序取模后落进同一段地址，谁也不让谁，同时只能运行一个程序，不能多开。</p>
+<h1 id="二-哈希"><a href="#二-哈希" class="headerlink" title="二  哈希"></a>二  哈希</h1><p>后来为了解决地址冲突问题，想到了用哈希 map 来实现：va–&gt;hashmap–&gt;pa，每个 va 都能查到自己专属的 pa，地址冲突解决了。</p>
+<p>但通过 hashmap 算出来的 pa 分布是凌乱的。内存访问是要讲局部性的——程序都是成片成片地访问地址，映射结果一乱，缓存的预取就全吃不上力，寻址自然低效。</p>
+<h1 id="三-段地址"><a href="#三-段地址" class="headerlink" title="三  段地址"></a>三  段地址</h1><p>哈希算出来的地址分布凌乱、寻址低效，那有没有办法让一段连续的虚拟地址，对应的物理地址也连续？</p>
+<p>后来人们想到用一段段连续空间来表示。如下图，程序 p2 分布在两个段空间里，段内地址连续，记录一个段只需要(<strong>va0, pa0, D</strong>)三元组：va0 是段的虚拟起始地址，pa0 是物理起始地址，D 是段长度。</p>
+<p>要把某个 va 映射过去时，先循环判断 va0 &lt;&#x3D; va &lt;&#x3D; va0 + D，找出它属于哪个段，然后 <code>pa = va - va0 + pa0</code>。</p>
 <p><img loading="lazy" decoding="async" src="/2022/08/20/notes/%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E5%88%B0%E7%89%A9%E7%90%86%E5%9C%B0%E5%9D%80%E6%98%A0%E5%B0%84/image-20220819231709352.webp"></p>
-<p>这种方式解决了映射地址分布凌乱的问题，但是我们发现段的范围D是不固定的，根据当前内存使用情况决定。随着各种程序运行推移，一个程序很难找到一段比较长的空闲空间，他会分布到多个段空间中，碎片化越来越严重。</p>
-<p>而且还一个问题是每次映射都要先查找属于哪个段的条件判断，这也是麻烦之一。</p>
-<h1 id="四-多级分页"><a href="#四-多级分页" class="headerlink" title="四  多级分页"></a>四  多级分页</h1><p>最终我们想到了让D保持不变，一般默认是4kb大小，这样的话我们描述映射表就只需要一个二元组了(va0, pa0)，甚至我们还可以直接用表的key索引来当va0字段，这样就只需要一个字段pa0记录了。</p>
-<p>同时把内存分成一个个固定大小的页来作为最小的储存单元，这样相对不定长的段碎片也会少很多。</p>
-<p>不过了光只是一层分页还不够，还可以再进一步优化，即多级分页，一般分到4层，每层4等分。那为什么要这么干了？下面我们来分析下其中缘由：</p>
-<p>对于我们64位cpu一般va寻址范围是2^48，首先我们按4kb(2^12)分页，总共页数&#x3D; 2^48 &#x2F; 2^12 &#x3D; 2^36. </p>
+<p>这种方式解决了映射地址分布凌乱的问题，但段的范围 D 不固定，随内存使用情况变化。程序跑得多了，很难找到一整段足够长的空闲空间，一个程序会被拆到多个段里，碎片化越来越严重——这就是「外部碎片」：内存总量明明够，却凑不出一段连续的。另外每次映射都得先查一遍「属于哪个段」，也是笔开销。</p>
+<h1 id="四-多级分页"><a href="#四-多级分页" class="headerlink" title="四  多级分页"></a>四  多级分页</h1><p>那就让 D 固定下来，一般取 4KB（2^12）。固定长度的好处立刻显现：描述映射表只需要一个二元组 (va0, pa0)，甚至可以直接用表的 key 索引充当 va0，只留一个字段 pa0。</p>
+<p>同时内存按固定大小的「页」来划分，作为最小存储单元——这个记录映射的表就叫<strong>页表</strong>。页内不足一页的浪费最多 4KB（内部碎片），好算账；段那种「总量够却拼不出连续」的外部碎片问题基本消失了。</p>
+<p>不过光是一层分页还不够，还能再进一步——多级分页，一般分 4 层，每层 4 等分。为什么要这么干？分析一下缘由：</p>
+<p>64 位 CPU 的 va 寻址范围一般是 2^48，按 4KB（2^12）分页，总页数 &#x3D; 2^48 &#x2F; 2^12 &#x3D; 2^36。</p>
 <p><img loading="lazy" decoding="async" src="/2022/08/20/notes/%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E5%88%B0%E7%89%A9%E7%90%86%E5%9C%B0%E5%9D%80%E6%98%A0%E5%B0%84/image-20220820000940664.webp"></p>
-<p>假设有个程序只分布在上图中的3个区域，那么这样就有个问题，这个程序有效数据其实只有图中的3个区域，但是我们却要申请2^36这么大一个数组来记录，大部分都是无效数据。</p>
-<p>怎么优化了，那就是再往下分，每次4等分。</p>
+<p>假设有个程序只分布在上图中的 3 个区域——有效数据就这 3 块，却要申请 2^36 这么大的数组来记录映射，绝大部分都是无效数据。</p>
+<p>怎么优化？往下分，每次 4 等分。</p>
 <p><img loading="lazy" decoding="async" src="/2022/08/20/notes/%E8%99%9A%E6%8B%9F%E5%9C%B0%E5%9D%80%E5%88%B0%E7%89%A9%E7%90%86%E5%9C%B0%E5%9D%80%E6%98%A0%E5%B0%84/image-20220820001507388.webp"></p>
-<p>这样是不是这个程序的3个区域只在4(0~3)等分后的第1和第3个分区里。那么我们就只需要记录第1和第3个分区。依次类推再往下分，要记录的无效数据就会越来越少，即所要申请的记录数组越小。</p>
+<p>这样看，程序的 3 个区域只落在 4 等分后的第 1 和第 3 个分区里，那就只记录这两个分区；依次往下分，无效数据越来越少，要申请的记录数组也越来越小。查地址时按层级走 4 次查表就到了物理地址——这也是「多级」页表名字的由来，Intel 的 MMU 用的正是这套四级页表。</p>
+<h1 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h1><p>取模→哈希→段→多级分页，每一版都在解上一版留下的问题：取模冲突、哈希散乱、段碎片化、一级页表太大。这条演进线本身就是个很好的设计案例——没有一个方案是凭空冒出来的，都是踩着前一个方案的坑往前走的。</p>
 
     </div>
     
@@ -258,7 +258,7 @@
             文章目录
         </h3>
         
-        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80-%E2%80%9C-%E2%80%9D%E5%8F%96%E6%A8%A1"><span class="toc-text">一  “%”取模</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C-%E5%93%88%E5%B8%8C"><span class="toc-text">二  哈希</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89-%E6%AE%B5%E5%9C%B0%E5%9D%80"><span class="toc-text">三  段地址</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B-%E5%A4%9A%E7%BA%A7%E5%88%86%E9%A1%B5"><span class="toc-text">四  多级分页</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80-%E2%80%9C-%E2%80%9D%E5%8F%96%E6%A8%A1"><span class="toc-text">一  “%”取模</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C-%E5%93%88%E5%B8%8C"><span class="toc-text">二  哈希</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89-%E6%AE%B5%E5%9C%B0%E5%9D%80"><span class="toc-text">三  段地址</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B-%E5%A4%9A%E7%BA%A7%E5%88%86%E9%A1%B5"><span class="toc-text">四  多级分页</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B0%8F%E7%BB%93"><span class="toc-text">小结</span></a></li></ol>
         
     </div>
 </aside>
@@ -314,7 +314,7 @@
 <script async src="//vercount.one/js"></script>
 
 
-<script src="/js/app.js?rev=mx33ppxu.js"></script>
+<script src="/js/app.js?rev=mx45ybsn.js"></script>
 
 
 <div class="hide">

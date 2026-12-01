@@ -55,7 +55,7 @@
 
 <link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
-<link rel="stylesheet" href="/css/style.css?rev=mx33ppyp.css">
+<link rel="stylesheet" href="/css/style.css?rev=mx45ybth.css">
 
     
 
@@ -152,10 +152,10 @@
 此栏开始于：2023-11-21 10:57:55
 
 
-1. 调式时断点不命中常见两种情况：
+1. 调试时断点不命中时间：2023&amp;#x2F;11&amp;#x2F;21
+常见两种情况：
 
-当前断点代码是独立编译成动态库被主程序加载使用，这种情况断点不命中基本是：
-主程序没有加载这个...
+当前断点代码是独立编译成动态库被主程序加载使用...
             
         </p>
     </div>
@@ -252,8 +252,8 @@ TODO：这段比较忙，先快速记录个大概，后面得空再详细整理�
         </div>
         <p class="brief">
             
-            基础在linux系统开发当中，时常需要在多个进程之间交换数据，在多个进程之间交换数据，有很多方法，但最高效的方法莫过于共享内存。
-linux共享内存是通过tmpfs这个文件系统来实现的，tmpfs文件系的目录为&amp;#x2F;dev&amp;#x...
+            基础Linux 下进程间交换数据有多种方式（管道、消息队列、Socket 等），其中共享内存是吞吐最高的一种：不同进程把同一块物理内存映射到各自的地址空间，读写数据不经过内核拷贝。
+Linux 的 POSIX 共享内存基于 tmpfs...
             
         </p>
     </div>
@@ -475,7 +475,7 @@ Message层
 </div>
 
 
-<script src="/js/search.js?rev=mx33ppyp.js"></script>
+<script src="/js/search.js?rev=mx45ybth.js"></script>
 
 
 
@@ -483,7 +483,7 @@ Message层
 <script async src="//vercount.one/js"></script>
 
 
-<script src="/js/app.js?rev=mx33ppyp.js"></script>
+<script src="/js/app.js?rev=mx45ybth.js"></script>
 
 
 <div class="hide">

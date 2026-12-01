@@ -31,12 +31,7 @@
 <meta name="keywords" content="npm" />
 
 
-<meta name="description" content="一 package.json
-组成：
-Dependencies依赖包支持的配置格式：
-
-
-&quot;core-js&quot;: &quot;^1.1.5&quot; 指定版本号，去npm服务..." />
+<meta name="description" content="前言写 Node.js 项目离不开一堆第三方包，npm（Node Package Manager）就是管这些包的工具：装包、锁版本、跑脚本都归它管。这篇文章把它的管理机制过一遍——package..." />
 
 
 <meta name="robots" content="all" />
@@ -62,7 +57,7 @@ Dependencies依赖包支持的配置格式：
 
 <link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
-<link rel="stylesheet" href="/css/style.css?rev=mx33ppy7.css">
+<link rel="stylesheet" href="/css/style.css?rev=mx45ybt0.css">
 
     
 
@@ -175,18 +170,19 @@ Dependencies依赖包支持的配置格式：
     </div>
     
     <div class="post-body post-content">
-        <h1 id="一-package-json"><a href="#一-package-json" class="headerlink" title="一 package.json"></a>一 package.json</h1><ul>
+        <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>写 Node.js 项目离不开一堆第三方包，npm（Node Package Manager）就是管这些包的工具：装包、锁版本、跑脚本都归它管。这篇文章把它的管理机制过一遍——package.json 里各字段是什么意思、<code>~</code> 和 <code>^</code> 差在哪、为什么要有 lock 文件、npm install 到底做了什么，最后带一嘴趁虚而入的 yarn。</p>
+<h1 id="一-package-json"><a href="#一-package-json" class="headerlink" title="一 package.json"></a>一 package.json</h1><ul>
 <li>组成：<br><img decoding="async" src="/2022/08/01/nodejs/npm%E5%8C%85%E7%AE%A1%E7%90%86%E6%9C%BA%E5%88%B6/package.jpg"></li>
-<li>Dependencies依赖包支持的配置格式：</li>
+<li>dependencies 支持几种配置格式：</li>
 </ul>
 <ol>
-<li><code>&quot;core-js&quot;: &quot;^1.1.5&quot;</code> 指定版本号，去npm服务器下载包</li>
+<li><code>&quot;core-js&quot;: &quot;^1.1.5&quot;</code> 版本号范围，去 npm 服务器下载（精确锁死写 <code>&quot;core-js&quot;: &quot;1.1.5&quot;</code>，不带任何符号）</li>
 <li><code>&quot;test2-js&quot;: &quot;http://cdn.com/test2-js.tar.gz&quot;</code> 一个可下载的压缩包地址，去下载并解压安装</li>
-<li><code>&quot;antd&quot;: &quot;ant-design/ant-design#4.0.0-alpha.8&quot;</code> github用户名&#x2F;仓库名[#tag&#x2F;commitid]这种格式</li>
-<li>git ulr形式下载安装，如：<br><code>git+https://github.com/itwmike/axios.git</code><br><code>git+ssh://git@github.com:itwmike/axios.git</code></li>
+<li><code>&quot;antd&quot;: &quot;ant-design/ant-design#4.0.0-alpha.8&quot;</code> github 用户名&#x2F;仓库名[#tag&#x2F;commitid] 这种格式</li>
+<li>git url 形式下载安装，如：<br><code>git+https://github.com/itwmike/axios.git</code><br><code>git+ssh://git@github.com:itwmike/axios.git</code></li>
 </ol>
 <ul>
-<li><p>devDependencies属性与dependencies区别，dev是开发环境，只在开发环境使用，用户使用你的包时即使不安装这些依赖也可以正常运行，npm install时也会被安装和管理，但是不会被安装到生产环境。</p>
+<li><p>devDependencies 与 dependencies 的区别：dev 是开发依赖，构建、测试、打包工具放这里（webpack、eslint 之类），只在开发阶段用——别人安装你的包时不会带上这些，部署生产环境（<code>npm install --production</code>）时也会跳过。dependencies 则是运行时真正需要的，跟着包走。</p>
 </li>
 <li><p>scripts 用于配置一些脚本命令的缩写，各个脚本可以互相组合使用，这些脚本可以覆盖整个项目的生命周期，配置后可使用 npm run command 进行调用。如果是 npm 关键字，则可以直接调用。</p>
 </li>
@@ -194,38 +190,40 @@ Dependencies依赖包支持的配置格式：
 <h1 id="二-npm包管理"><a href="#二-npm包管理" class="headerlink" title="二 npm包管理"></a>二 npm包管理</h1><ul>
 <li><p><code>npm view xxx version/versions</code> 查看某个包最新版本&#x2F;所有发布的版本</p>
 </li>
-<li><p>~: 当安装依赖时获取到有新版本时，<code>安装到 x.y.z 中 z 的最新的版本</code>。即保持主版本号、次版本号不变的情况下，保持修订号的最新版本。</p>
-<p>^: 当安装依赖时获取到有新版本时，<code>安装到 x.y.z 中 y 和 z 都为最新版本</code>。即保持主版本号不变的情况下，保持次版本号、修订版本号为最新版本。</p>
+<li><p>先弄懂版本号 x.y.z 怎么读，符号才好记：x 主版本（有breaking改动，可能不兼容旧代码）、y 次版本（新增功能，向后兼容）、z 修订号（修 bug，不影响功能）。</p>
+<p>~: 当安装依赖时获取到有新版本时，<code>安装到 x.y.z 中 z 的最新的版本</code>。即主版本号、次版本号不动，只取修订号的最新——锁得更紧。</p>
+<p>^: 当安装依赖时获取到有新版本时，<code>安装到 x.y.z 中 y 和 z 都为最新版本</code>。即主版本号不动，次版本号、修订号都取最新——这才是最常见的写法。</p>
 </li>
-<li><p>package-lock.json文件，锁定依赖版本意味着在我们不手动执行更新的情况下，每次安装依赖都会安装固定版本。保证整个团队使用版本号一致的依赖。</p>
+<li><p>package-lock.json 文件，锁定依赖版本意味着在我们不手动执行更新的情况下，每次安装依赖都会安装固定版本。保证整个团队使用版本号一致的依赖。</p>
 </li>
 <li><p>使用 <code>npm outdated</code> 可以帮助我们列出有哪些还没有升级到最新版本的依赖：</p>
-<p>黄色表示不符合我们指定的语意化版本范围 - 不需要升级</p>
-<p>红色表示符合指定的语意化版本范围 - 需要升级</p>
-<p>执行 <code>npm update</code> 会升级所有的红色依赖。</p>
+<p>红色表示符合我们指定的语义化版本范围的新版本已经出现 - 执行 <code>npm update</code> 就能升上去。</p>
+<p>黄色表示新版本超出了指定的语义化版本范围（通常是跨了大版本） - <code>npm update</code> 不会动它，得手动改 package.json 里的版本号才行。</p>
 </li>
 <li><p>依赖变更</p>
-<p>升级依赖: 修改 package.json文件的依赖版本，执行 npm install。</p>
-<p>降级依赖: 执行 npm install package@version, 重新安装(改动package.json不会对依赖进行降级)。</p>
-<p>注意改动依赖后提交lock文件</p>
+<p>升级依赖: 修改 package.json 文件的依赖版本，执行 npm install。</p>
+<p>降级依赖: 执行 npm install package@version，重新安装（改动 package.json 不会对依赖进行降级）。</p>
+<p>注意：只要改动了依赖，lock 文件也会跟着变，记得一起提交，不然队友的安装结果和你不一致。</p>
 </li>
 </ul>
-<h1 id="npm-install执行原理"><a href="#npm-install执行原理" class="headerlink" title="npm install执行原理"></a>npm install执行原理</h1><p><img loading="lazy" decoding="async" src="/2022/08/01/nodejs/npm%E5%8C%85%E7%AE%A1%E7%90%86%E6%9C%BA%E5%88%B6/install.jpg"></p>
+<h1 id="三-npm-install-执行原理"><a href="#三-npm-install-执行原理" class="headerlink" title="三 npm install 执行原理"></a>三 npm install 执行原理</h1><p><img loading="lazy" decoding="async" src="/2022/08/01/nodejs/npm%E5%8C%85%E7%AE%A1%E7%90%86%E6%9C%BA%E5%88%B6/install.jpg"></p>
+<p>安装的大致流程：先解析 package.json 拿到依赖清单，<strong>有缓存的优先从本地缓存取</strong>（所以第二次 install 明显快很多），没有的才去 npm 服务器下载，下载回来的同时顺手存一份进缓存；最后把所有依赖铺到 node_modules 目录下。</p>
+<p>顺带说下 node_modules 的铺法：npm V3 之后是「扁平化」安装——尽量把所有依赖（包括依赖的依赖）都摆在 node_modules 第一层，版本冲突的才嵌套进各自的目录里。这也是为什么有时你 <code>require</code> 一个没写进 package.json 的包居然能跑通——它恰好被别的依赖扁平地带进来了，隐患就在这。</p>
 <ul>
-<li><p>在执行 npm install 或 npm update命令下载依赖后，除了将依赖包安装在node_modules 目录下外，还会在本地的缓存目录缓存一份。查看缓存目录命令：<code>npm config get cache</code></p>
+<li><p>在执行 npm install 或 npm update 命令下载依赖后，除了将依赖包安装在 node_modules 目录下外，还会在本地的缓存目录缓存一份。查看缓存目录命令：<code>npm config get cache</code></p>
 </li>
 <li><p>npm 提供了几个命令来管理缓存数据：</p>
 <p>npm cache add：官方解释说这个命令主要是 npm 内部使用，但是也可以用来手动给一个指定的 package 添加缓存。</p>
 <p>npm cache clean：删除缓存目录下的所有数据，为了保证缓存数据的完整性，需要加上 –force 参数。</p>
 <p>npm cache verify：验证缓存数据的有效性和完整性，清理垃圾数据。</p>
-<h1 id="yarn"><a href="#yarn" class="headerlink" title="yarn"></a>yarn</h1><ul>
-<li><p>yarn 是在 2016 年发布的，那时 npm 还处于 V3 时期，那时候还没有 package-lock.json 文件，就像上面我们提到的：不稳定性、安装速度慢等缺点经常会受到广大开发者吐槽。此时，yarn 诞生.</p>
-</li>
-<li><p>yarn也有yarn.lock文件，原理大致和npm的一致，只是yarn.lock 中子依赖的版本号不是固定的，意味着单独一个 yarn.lock 确定不了 node_modules 目录结构，还需要和 package.json 文件进行配合。而 package-lock.json 只需要一个文件即可确定。</p>
-</li>
-<li><p>查看缓存目录：<code>yarn cache dir</code><br>删除缓存：<code>yarn cache clean</code></p>
 </li>
 </ul>
+<h1 id="四-yarn"><a href="#四-yarn" class="headerlink" title="四 yarn"></a>四 yarn</h1><ul>
+<li><p>yarn 是在 2016 年发布的，那时 npm 还处于 V3 时期，还没有 package-lock.json 文件。而 package.json 里到处是 <code>^</code> 这种版本范围，两次安装的时间点不同、抓到的版本就可能不同——同样的 package.json，你机器上和我机器上装出来的 node_modules 可以完全是两套，这就是当时被吐槽最多的「不稳定」；再加上 npm 那会儿是串行下载，速度也慢。yarn 就是为解决这两件事而生的。</p>
+</li>
+<li><p>yarn 也有 yarn.lock 文件，原理大致和 npm 的一致。区别在锁文件的覆盖范围：yarn.lock 里顶层依赖的版本不固定，子依赖的版本才是固定的，所以单靠一个 yarn.lock 确定不了 node_modules 的目录结构，还得和 package.json 配合着看；而 package-lock.json 一个文件就能把整棵依赖树锁死。</p>
+</li>
+<li><p>查看缓存目录：<code>yarn cache dir</code><br>删除缓存：<code>yarn cache clean</code></p>
 </li>
 </ul>
 
@@ -289,7 +287,7 @@ Dependencies依赖包支持的配置格式：
             文章目录
         </h3>
         
-        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80-package-json"><span class="toc-text">一 package.json</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C-npm%E5%8C%85%E7%AE%A1%E7%90%86"><span class="toc-text">二 npm包管理</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#npm-install%E6%89%A7%E8%A1%8C%E5%8E%9F%E7%90%86"><span class="toc-text">npm install执行原理</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#yarn"><span class="toc-text">yarn</span></a></li></ol>
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%80-package-json"><span class="toc-text">一 package.json</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%8C-npm%E5%8C%85%E7%AE%A1%E7%90%86"><span class="toc-text">二 npm包管理</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89-npm-install-%E6%89%A7%E8%A1%8C%E5%8E%9F%E7%90%86"><span class="toc-text">三 npm install 执行原理</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%9B%9B-yarn"><span class="toc-text">四 yarn</span></a></li></ol>
         
     </div>
 </aside>
@@ -345,7 +343,7 @@ Dependencies依赖包支持的配置格式：
 <script async src="//vercount.one/js"></script>
 
 
-<script src="/js/app.js?rev=mx33ppy8.js"></script>
+<script src="/js/app.js?rev=mx45ybt0.js"></script>
 
 
 <div class="hide">

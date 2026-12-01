@@ -219,6 +219,43 @@
     $body.scrollTop = document.documentElement.scrollTop = 0;
   };
 
+  //文章图片灯箱：双击图片放大查看，点击遮罩或按 Esc 关闭
+  function initImgLightbox() {
+    var $postBody = document.querySelector(".post-body");
+    if (!$postBody) return;
+
+    var $overlay = document.createElement("div");
+    $overlay.className = "img-lightbox";
+    $overlay.setAttribute("aria-hidden", "true");
+    $overlay.setAttribute("role", "dialog");
+    $overlay.setAttribute("aria-label", "图片放大查看，点击任意处或按 Esc 关闭");
+    var $zoomImg = document.createElement("img");
+    $zoomImg.alt = "";
+    $overlay.appendChild($zoomImg);
+    document.body.appendChild($overlay);
+
+    function closeLightbox() {
+      $overlay.classList.remove("is-open");
+      $overlay.setAttribute("aria-hidden", "true");
+    }
+    $overlay.onclick = closeLightbox;
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" || e.key === "Esc") closeLightbox();
+    });
+
+    $postBody.addEventListener("dblclick", function (e) {
+      var $img = e.target;
+      if (!$img || $img.nodeName.toLowerCase() !== "img") return;
+      //懒加载占位未显示真实图片时不放大
+      if ($img.classList.contains("img-ajax") && !$img.getAttribute("src")) return;
+      $zoomImg.src = $img.currentSrc || $img.src;
+      $zoomImg.alt = $img.alt || "";
+      $overlay.classList.add("is-open");
+      $overlay.setAttribute("aria-hidden", "false");
+    });
+  }
+  initImgLightbox();
+
   //GIF 转换来的演示视频：进入视口才加载并播放，离开视口暂停，避免一次拉全部视频
   var $gifVideos = document.querySelectorAll(".gif-video");
   if ("IntersectionObserver" in window && $gifVideos.length) {

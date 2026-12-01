@@ -55,7 +55,7 @@
 
 <link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
-<link rel="stylesheet" href="/css/style.css?rev=mx33ppzj.css">
+<link rel="stylesheet" href="/css/style.css?rev=mx45ybu9.css">
 
     
 
@@ -148,13 +148,7 @@
         </div>
         <p class="brief">
             
-            前言没有光源，渲染场景将不可见。threejs中已经帮我们实现了大量的光源，我们可以直接使用，主要分为两类：基础光源和特殊光源，下面将依次详细介绍。
-
-
-
-
-
-基础光源1. THREE.AmbientLight(环境光)该光源颜色会应...
+            前言没有光，场景就是一片黑。渲染器算每个像素的颜色，本质上就是拿材质颜色和「照到它的光」做计算——光就是参与这场计算的数据。threejs 已经实现好了一批光源，按发光方式分两类：基础光源（环境光、点光源、聚光灯、平行光）和特殊光源（...
             
         </p>
     </div>
@@ -315,7 +309,7 @@
 </div>
 
 
-<script src="/js/search.js?rev=mx33ppzj.js"></script>
+<script src="/js/search.js?rev=mx45ybu9.js"></script>
 
 
 
@@ -323,7 +317,7 @@
 <script async src="//vercount.one/js"></script>
 
 
-<script src="/js/app.js?rev=mx33ppzj.js"></script>
+<script src="/js/app.js?rev=mx45ybu9.js"></script>
 
 
 <div class="hide">
