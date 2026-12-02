@@ -1,0 +1,501 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta http-equiv="Cache-Control" content="no-transform">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="Hexo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <meta name="theme-version" content="1.0.0">
+    <meta name="root" content="/">
+    <link rel="dns-prefetch" href="https://cxxlog.github.io">
+    
+    <link rel="preconnect" href="https://giscus.app">
+    
+    
+    <link rel="preconnect" href="https://vercount.one">
+    
+    
+    <link rel="preload" as="image" href="/img/banner.jpg">
+    
+    <!--SEO-->
+
+<meta name="keywords" content="读书笔记,FPGA,数字设计,RISC-V" />
+
+
+<meta name="description" content="
+前言这本书干的事只有一件：从一根导线上的高电平、低电平出发，一章一章往外搭，最后搭出一颗能跑程序的处理器（一个实现 RISC-V 指令集子集的微处理器核，不带 cache 和外设——那两样分别..." />
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+<title>
+    
+    《数字设计和计算机体系结构》全书内容提炼总结 |
+    
+    Hexo
+</title>
+
+<link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+
+
+<link rel="icon" href="/favicon.ico">
+
+    
+
+
+<link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
+<link rel="stylesheet" href="/css/style.css?rev=mx5xwn6n.css">
+
+    
+
+<meta name="generator" content="Hexo 6.2.0"></head>
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+<body>
+    <header class="main-header"  style="background-image:url(
+    /img/banner.jpg)"
+     >
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title='cxx'>
+            <img src="/img/avatar.jpg" alt="logo头像" class="img-responsive center-block">
+        </a>
+        <div class="branding">
+            <!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+            <img src="/img/branding.png" alt="Snippet 博客主题" class="img-responsive center-block">
+            
+        </div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed pull-right" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                        <span class="sr-only"></span>
+                        <i class="fa fa-bars"></i>
+                    </span>
+                    <a class="navbar-brand" href="https://cxxlog.github.io">
+                        Hexo</a>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/"><i class="fa "></i>
+                                首页</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/archives/"><i class="fa "></i>
+                                时间轴</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/guestbook/"><i class="fa "></i>
+                                留言</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="《数字设计和计算机体系结构》全书内容提炼总结">
+            
+            《数字设计和计算机体系结构》全书内容提炼总结
+            
+        </h1>
+        <div class="post-meta">
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <a class="category-link" href="/categories/fpga/">fpga</a>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            <a class="tag-none-link" href="/tags/FPGA/" rel="tag">FPGA</a> <a class="tag-none-link" href="/tags/RISC-V/" rel="tag">RISC-V</a> <a class="tag-none-link" href="/tags/%E6%95%B0%E5%AD%97%E8%AE%BE%E8%AE%A1/" rel="tag">数字设计</a> <a class="tag-none-link" href="/tags/%E8%AF%BB%E4%B9%A6%E7%AC%94%E8%AE%B0/" rel="tag">读书笔记</a>
+            
+        </span>
+    </span>
+    
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">
+            2026/12/02</span>
+    </span>
+    
+    <span class="fa-wrap">
+        <i class="fa fa-eye"></i>
+        <span id="busuanzi_value_page_pv"></span>
+    </span>
+    
+    
+</div>
+        
+        
+    </div>
+    
+    <div class="post-body post-content">
+        <p><img decoding="async" src="/2026/12/02/fpga/%E6%95%B0%E5%AD%97%E8%AE%BE%E8%AE%A1%E5%92%8C%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/cover.jpg" alt="数字设计和计算机体系结构"></p>
+<h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>这本书干的事只有一件：<strong>从一根导线上的高电平、低电平出发，一章一章往外搭，最后搭出一颗能跑程序的处理器</strong>（一个实现 RISC-V 指令集子集的微处理器核，不带 cache 和外设——那两样分别在第八、九章补齐）。全书九章就是九个台阶——数字系统、组合逻辑、时序逻辑、HDL、常见数字模块、体系结构、微体系结构、存储器系统，最后用一章嵌入式 I&#x2F;O 系统把处理器接上真实世界。前五章讲硬件怎么造，从晶体管一路讲到运算部件、存储阵列和 FPGA 的物理结构；后四章讲程序怎么在电路里跑起来，从指令集一路讲到 cache 和虚拟内存。</p>
+<p>读之前先记一句话，后面每一章都会用到：<strong>软件用时间换通用，硬件用空间换通用</strong>。软件是同一块电路（CPU）反复调用，硬件是为每件事专门铺一片电路。这本书教的就是怎么在空间里铺电路，以及铺到什么程度划算。</p>
+<br/>
+
+<h1 id="第1章-数字系统"><a href="#第1章-数字系统" class="headerlink" title="第1章 数字系统"></a>第1章 数字系统</h1><h2 id="写在最前面、管理复杂性与数字抽象"><a href="#写在最前面、管理复杂性与数字抽象" class="headerlink" title="写在最前面、管理复杂性与数字抽象"></a>写在最前面、管理复杂性与数字抽象</h2><p>芯片的复杂度靠三招管理：<strong>层次化</strong>（分而治之）、<strong>模块化</strong>（接口清晰、内部随便换实现）、<strong>规整性</strong>（能复用的就复用）。配套一条<strong>三 Y 原则</strong>：简单性（Simplicity）、规整性（Regularity）、模块化（Modularity）——三个英文词都以 Y 结尾，所以叫”三 Y”。翻译过来就是：能简不繁，能复用就复用，边界清晰。这些听着像空话，但后面每一章其实都在演示”怎么把一个庞然大物切成能管理的块”。</p>
+<p><strong>数字抽象</strong>是全书的地基：不管物理世界里电压连续变化，只认 0 和 1 两个值，中间地带一律丢弃。正是这条粗暴的简化，让工程师可以在高抽象层设计而不用管晶体管。</p>
+<h2 id="数制系统"><a href="#数制系统" class="headerlink" title="数制系统"></a>数制系统</h2><ul>
+<li><strong>十进制</strong>是我们习惯的记法；<strong>二进制</strong>一根线一位，N 根线并排就是一个 N 位数；<strong>十六进制</strong>是二进制的缩写——一位十六进制正好对应 4 位二进制，转换时按 4 位一组切着读就行，完全不用做除法。</li>
+<li><strong>字节、半字、字</strong>：8&#x2F;16&#x2F;32 位，可以类比 <code>uint8_t</code>、<code>uint16_t</code>、<code>uint32_t</code>。内存的最小格子是一个字节，每个格子有自己的门牌号（地址）——一个 32 位的字要占 4 个连续格子，这 4 个字节谁放前面（大端小端）第六章讲。</li>
+<li><strong>二进制加法</strong>和十进制竖式一样，逢二进一。多位加法器的砖头”全加器”（本位两个数 + 低位进位 → 本位和 + 进位）就是从竖式里提炼出来的。</li>
+<li><strong>有符号数用补码</strong>：它不是”符号位标记”，而是给最高位赋予负权重 −2^(N−1)。于是取负数 &#x3D; 按位取反加一，减法变成 <code>A − B = A + ~B + 1</code>——<strong>加减法共用同一套无符号加法电路</strong>，这是补码统治所有处理器的全部理由。8 位补码范围 −128~+127，负数多一个（0 只有一种表示）。窄数放进宽位置要做<strong>符号扩展</strong>（用符号位填高位），和无符号数的补 0 是两回事，搞混是高频 bug。</li>
+</ul>
+<h2 id="逻辑门"><a href="#逻辑门" class="headerlink" title="逻辑门"></a>逻辑门</h2><p><strong>门</strong>（gate）是硬件世界的最小零件：一个用第一章那些晶体管开关搭出来的小电路，几根输入线、一根输出线，线上电压高算 1、低算 0，输出按一个<strong>写死的规则</strong>由输入算出来。它相当于一行编译期就定死的 C++ 表达式——但不是被 CPU 执行的代码，是真电路，输入一变输出立刻跟着变。把常用门列成对照表：</p>
+<table>
+<thead>
+<tr>
+<th>门</th>
+<th>规则</th>
+<th>相当于 C++</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>非门 NOT</td>
+<td>输入 0 输出 1，输入 1 输出 0</td>
+<td><code>!a</code></td>
+</tr>
+<tr>
+<td>缓冲器</td>
+<td>输出永远等于输入</td>
+<td><code>a</code> 本身</td>
+</tr>
+<tr>
+<td>与门 AND</td>
+<td>两根输入都是 1，输出才是 1</td>
+<td><code>a &amp;&amp; b</code></td>
+</tr>
+<tr>
+<td>或门 OR</td>
+<td>至少一根是 1，输出就是 1</td>
+<td>&#96;a</td>
+</tr>
+<tr>
+<td>异或门 XOR</td>
+<td>两根不一样，输出才是 1</td>
+<td><code>a != b</code></td>
+</tr>
+<tr>
+<td>与非门 NAND</td>
+<td>与门的结果再取反</td>
+<td><code>!(a &amp;&amp; b)</code></td>
+</tr>
+<tr>
+<td>或非门 NOR</td>
+<td>或门的结果再取反</td>
+<td>&#96;!(a</td>
+</tr>
+</tbody></table>
+<p>几个容易卡住的地方：</p>
+<ul>
+<li><strong>缓冲器</strong>逻辑上什么都没干，看着多余，物理上却有真用途：信号在导线里走远了会衰减、变形，中途过一道缓冲器能恢复电平、增强驱动后面的能力——相当于接力赛里传接力棒，所以它出现在每个入门书里。</li>
+<li>与门、或门不止两个输入的版本：三输入与门就是 <code>a &amp;&amp; b &amp;&amp; c</code>，全部为 1 才出 1。</li>
+<li><strong>NAND、NOR 叫”万能门”<strong>：光用一种 NAND 就能拼出 NOT、AND、OR 全家（比如把 NAND 的两根输入接在一起，它就变成了非门；非门再组合就能还原与、或）。而任何逻辑电路都能翻译成 AND&#x2F;OR&#x2F;NOT 的组合，于是</strong>理论上整颗芯片只用一种门就造得出来</strong>——制造上只需保证一种门做得又好又省，这就是”万能”的实际意义。</li>
+</ul>
+<p>这一节就是认脸，后面所有电路的字母表。以后看到”与””或””非”，脑子里换成 <code>&amp;&amp;</code>、<code>||</code>、<code>!</code> 就行。</p>
+<h2 id="数字抽象的相关概念"><a href="#数字抽象的相关概念" class="headerlink" title="数字抽象的相关概念"></a>数字抽象的相关概念</h2><p>0 和 1 不是理想电压，是<strong>区间</strong>：一个门输出”1”时，电压保证高于某个下限（V_OH）；下一级看到多高的电压才承认这是”1”，也有个门槛（V_IH）。两者之间的空隙就是<strong>噪声容限</strong>——干扰把电压推偏这么多以内，下一级照样判对。<strong>直流传输特性</strong>就是把门的输入电压从 0 缓缓扫到 1，画出输出怎么跟着变的那条曲线：好门的曲线在中间压得非常陡，”是 0 是 1”瞬间翻转，绝不拖泥带水。<strong>静态准则</strong>：只要电路静止时输出都落在合法区间，串多少级都层层正确——数字电路的全部底气。</p>
+<h2 id="CMOS-晶体管"><a href="#CMOS-晶体管" class="headerlink" title="CMOS 晶体管*"></a>CMOS 晶体管*</h2><p>这一节下到最底层看门是怎么造的。硅掺不同杂质得到 n 型&#x2F;p 型半导体，两者贴到一起就是二极管；晶体管本质是<strong>用电控制的开关</strong>，分两种脾气：nMOS 传 0 传得干脆，传 1 会打折扣；pMOS 正好相反，传 1 靠谱、传 0 不行。CMOS 的套路是成对出现——<strong>上拉网络全用 pMOS、下拉网络全用 nMOS</strong>，每个输入让两个网络恰好一个导通一个截止，输出要么牢牢接 VDD、要么牢牢接地，静态时几乎不耗电。这就是 CMOS 统治芯片工业的原因。NAND&#x2F;NOR 在 CMOS 里最自然（一级就出来），反相器最简单。还有两个选学器件：<strong>传输门</strong>（nMOS 和 pMOS 并肩一起用，0 和 1 都传得干净，还能双向通行）和<strong>伪 nMOS</strong>（省管子的偷懒做法，代价是一直漏电）。</p>
+<p>不用深抠电气细节，记住画面就够：<strong>门不是抽象符号，是几只开关凑出来的</strong>。</p>
+<h2 id="功耗"><a href="#功耗" class="headerlink" title="功耗*"></a>功耗*</h2><p>功耗分两块：<strong>动态功耗</strong>（每次翻转都要给负载电容——它驱动的导线和下游门的输入，物理上都是一个个小电容——充放电，约正比于频率 × 电压²）和<strong>静态泄漏功耗</strong>（漏电流，一直存在）。这就是为什么降电压、降频率省电，为什么手机芯片要抠静态泄漏。</p>
+<br/>
+
+<h1 id="第2章-组合逻辑设计"><a href="#第2章-组合逻辑设计" class="headerlink" title="第2章 组合逻辑设计"></a>第2章 组合逻辑设计</h1><p><strong>输出只由当前输入决定、没有记忆</strong>的电路。判断条件、算加法、选路径，都归它管。</p>
+<h2 id="布尔表达式"><a href="#布尔表达式" class="headerlink" title="布尔表达式"></a>布尔表达式</h2><p>给定一张真值表，有两种照抄成表达式的标准写法。<strong>与或式 SOP</strong>：把每个”输出为 1”的行写成一个”条件全满足”的与项（几个输入相与），再把所有与项或起来——翻译成 C++ 的感觉是 <code>(a &amp;&amp; b &amp;&amp; !c) || (!a &amp;&amp; c) || ...</code>，每个括号对应真值表的一行。<strong>或与式 POS</strong> 是它的对偶：对每个”输出为 0”的行写一个或项，全部与起来。照抄肯定对，但电路臃肿，后面几节都在讲怎么把它压小——省门就是省钱，省延迟就是省时间。</p>
+<h2 id="布尔代数"><a href="#布尔代数" class="headerlink" title="布尔代数"></a>布尔代数</h2><p>公理、单变量定律、多变量定律，其中<strong>德摩根定律</strong>用得最多：<code>(A·B)&#39; = A&#39; + B&#39;</code>，图形上就是”与门加气泡 &#x3D; 或门加气泡”。书里给了一个漂亮的方法：<strong>所有定律都能用真值表统一证明</strong>——把每种输入组合代入两边逐个验证（书里叫”完美归纳”），不用一条条死背。化简的目标只有一个：同一个真值表，铺出来的门越少越好。</p>
+<h2 id="从逻辑到门"><a href="#从逻辑到门" class="headerlink" title="从逻辑到门"></a>从逻辑到门</h2><p>把表达式画成电路图。这节强调：画图时脑子里是”门和线”，不是”赋值语句”。</p>
+<h2 id="多级组合逻辑"><a href="#多级组合逻辑" class="headerlink" title="多级组合逻辑"></a>多级组合逻辑</h2><p>照 SOP 直译出来的电路是两级（一层与门、一层或门），门多；把公共部分提出来、拆成多层串接，门数能省下来，但每加一级就多一道延迟——全书第一次出现”面积（门数）换速度（级数）”的权衡。<strong>推气泡法</strong>把德摩根定律图形化：沿着电路把取反气泡一路往里推，推到只用 AND&#x2F;OR 表达为止，画图和化简都靠它。</p>
+<h2 id="非法值-X-和浮空值-Z"><a href="#非法值-X-和浮空值-Z" class="headerlink" title="非法值 X 和浮空值 Z"></a>非法值 X 和浮空值 Z</h2><p>两种”不是 0 也不是 1”的值：<strong>X</strong> 是非法值（两路输出打架，或者状态未知），仿真里看到 X 通常意味着电路有问题，它会一路污染下游；<strong>Z</strong> 是浮空值，三态缓冲器的样子——三态缓冲器是带开关的缓冲器，开关一关，输出既不接 1 也不接 0，像把线剪断一样悬空。多个驱动源轮流用一根总线（总线就是一排共享的线）时，全靠它让”轮空的”闭嘴。Z 是合法手段，X 是报警信号，别搞混。</p>
+<h2 id="卡诺图"><a href="#卡诺图" class="headerlink" title="卡诺图"></a>卡诺图</h2><p>手工化简 SOP 的方法：把真值表重排成网格，让任意相邻两格只有一位变量不同；把输出为 1 的相邻格子圈成矩形（每圈的格子数必须是 1、2、4、8 这种 2 的幂），每圈一圈就消掉一批变量——圈越大，剩下的逻辑越少。工具时代没人手工化简了，但它训练的直觉很有用：<strong>看真值表就能感觉出哪两项能合并</strong>。<strong>无关项 X</strong>（输入组合不会出现或不在乎输出）能让圈圈得更大。</p>
+<h2 id="组合逻辑模块"><a href="#组合逻辑模块" class="headerlink" title="组合逻辑模块"></a>组合逻辑模块</h2><ul>
+<li><strong>多路选择器 MUX</strong>：N 路输入选一路输出，相当于 <code>inputs[sel]</code>——按选择线的值从数组里挑一个，N 路输入需要 log2N 根选择线。它是万能积木：任何真值表都能用 MUX 查表实现，选择线当地址，输出就是那格的值。记住这一点，第五章看到 FPGA 的 LUT 会恍然大悟。</li>
+<li><strong>译码器</strong>：N 位输入点亮 2^N 路输出中的一路，相当于 <code>1 &lt;&lt; addr</code>——给个地址，把对应那根线点着。存储器按地址选单元全靠它。</li>
+</ul>
+<h2 id="时序"><a href="#时序" class="headerlink" title="时序"></a>时序</h2><p>这一节的两个概念后面会反复出现：</p>
+<p><strong>传播延迟</strong>：输入变了，输出过一会儿才稳定，经过的门越多越慢；最慢的那条路径叫<strong>关键路径</strong>。这节还顺带讲了<strong>最小延迟</strong>——输入变了之后，输出最快多快就开始动。传播延迟管的是”最坏情况等多久”（第三章建立时间分析的输入），最小延迟管的是”最快多快就开始变”（第三章保持时间分析的输入），两个都是物理事实，优化只能改善、不能消除。</p>
+<p><strong>毛刺</strong>：一个输入变化沿不同路径到达输出，路径有长有短，输出可能先闪一下错值再稳定。消毛刺的经典手法是卡诺图搭桥加冗余项，但工程上更常用的姿势是<strong>打一拍</strong>——第三章的触发器会在时钟沿把稳定值锁住，毛刺根本传不过去。</p>
+<br/>
+
+<h1 id="第3章-时序逻辑设计"><a href="#第3章-时序逻辑设计" class="headerlink" title="第3章 时序逻辑设计"></a>第3章 时序逻辑设计</h1><p>上一章的电路有个致命缺陷：门只会当场判断，记不住过去。没有”上次是多少”，就没有计数器、没有状态、没有流程。这一章补上记忆，是全书最重要的一章。</p>
+<h2 id="锁存器和触发器"><a href="#锁存器和触发器" class="headerlink" title="锁存器和触发器"></a>锁存器和触发器</h2><p>从最土的 <strong>SR 锁存器</strong>（两个或非门交叉反馈，能存一位，但置位和清零不能同时来——输入有禁忌）讲起，到 <strong>D 锁存器</strong>（使能电平有效期间一直”透明”，输入怎么变输出怎么变，跟随期间失控），再到 <strong>D 触发器</strong>（<strong>只在时钟边沿</strong>采一次值然后锁住，相当于每拍按一次快门）。工程上只用触发器，锁存器的意义是教学台阶，外加一个负面身份：写 HDL 时组合逻辑漏了分支会”意外”综合出锁存器（第四章细说）。</p>
+<p><strong>寄存器</strong>就是多个触发器共用一个时钟，存一个多位值——<strong>程序里的”变量”在硬件里就是一组触发器举着的照片</strong>。触发器的两个附加端：<strong>使能</strong>（时钟照响，使能为 0 时保持原值）、<strong>复位</strong>（异步复位不等时钟立刻清零，同步复位等时钟沿）。芯片上电时触发器状态随机，<strong>任何时序电路都必须有复位路径</strong>。</p>
+<h2 id="同步逻辑设计"><a href="#同步逻辑设计" class="headerlink" title="同步逻辑设计"></a>同步逻辑设计</h2><p>先看<strong>问题电路</strong>：反馈不经过时钟的组合环路，会震荡或锁死。解法是所有”正经”电路都收敛成同一个骨架——<strong>组合逻辑算下一状态，时钟沿把新值锁进寄存器，输出由当前状态（和输入）算出，如此循环</strong>。硬件里没有”来事件才执行”，每一拍所有寄存器无条件一起更新，”等待”本身就是一个实实在在的状态。同步电路与异步电路的分界线就是”有没有统一时钟管拍子”。</p>
+<h2 id="有限状态机"><a href="#有限状态机" class="headerlink" title="有限状态机"></a>有限状态机</h2><p>硬件里表达”流程”的标准方式，地位相当于软件里的 <code>switch(state)</code> 主循环。<strong>设计实例</strong>给出固定三步：画状态转移图、给状态编码、写状态转移和输出逻辑。<strong>状态编码</strong>有二进制编码（省寄存器）和独热码 one-hot（每个状态一根线，寄存器多但转移逻辑简单）——FPGA 里寄存器多得是，综合器默认 one-hot。<strong>Moore 型</strong>输出只看状态，<strong>Mealy 型</strong>输出还看输入、反应快一拍但输出路径更容易毛刺。两个进阶话题：<strong>状态机分解</strong>（大 FSM 拆成几个小 FSM 协作，比一个大而全的好管）和<strong>由电路图导出 FSM</strong>（反向分析：看到时序电路先找出状态寄存器，再反推转移图）。</p>
+<h2 id="时序逻辑电路的时序"><a href="#时序逻辑电路的时序" class="headerlink" title="时序逻辑电路的时序"></a>时序逻辑电路的时序</h2><p>全书的硬核考点。<strong>动态准则</strong>：只有同步输入满足时序要求，电路才可靠。<strong>系统时序</strong>：信号从触发器 A 出发、穿过组合逻辑、到达触发器 B，必须在一个周期内走完，两头还要满足<strong>建立时间</strong>（时钟沿前数据提前稳定的时间）和<strong>保持时间</strong>（时钟沿后数据继续稳定的时间）。由此得到全书最重要的公式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">T_c ≥ t_pcq(触发器固有延迟) + t_pd(组合逻辑) + t_setup</span><br><span class="line">F_max = 1 / T_c</span><br></pre></td></tr></table></figure>
+
+<p>直觉翻译：一拍之内信号必须从源触发器出发、穿过逻辑、在目标触发器前站稳。以后说 FPGA”时序不收敛””跑不到目标频率”，根源全在这条不等式上。保持时间有个反直觉的点：<strong>它与时钟周期无关</strong>，是数据跑太快（路径太短）的问题，降频救不了——这是两个不同方向的病。</p>
+<p><strong>时钟偏移</strong>：同一时钟沿到达不同触发器的时间差，可能帮建立时间、但一定伤保持时间——FPGA 工具花大力气做时钟树（把时钟信号均匀分发给每个触发器的布线网络）就是为了控它。</p>
+<p><strong>亚稳态和同步器</strong>（重要，很多人只记得 setup&#x2F;hold 却忘了这个）：如果采样瞬间数据恰好正在翻转，触发器可能进入<strong>亚稳态</strong>——输出卡在 0 和 1 之间震荡，要花不确定的时间才能分辨到稳定值，期间下游拿到的是薛定谔的值。治法是<strong>同步器</strong>：对异步信号（按键、外部接口）先过<strong>两级触发器</strong>再进系统，用一拍的代价把亚稳态分辨时间拉长到基本不可能传播。凡是跨时钟域、接异步输入的地方都要想到它。</p>
+<h2 id="并行"><a href="#并行" class="headerlink" title="并行"></a>并行</h2><p>一节短但眼熟：<strong>空间并行</strong>（铺 N 份电路同时干）和<strong>时间并行</strong>（一份电路分拍复用）。这是第七章”单周期 vs 多周期 vs 流水线”的预告，也是全书总纲”软件用时间换通用，硬件用空间换通用”的正面登场。</p>
+<br/>
+
+<h1 id="第4章-硬件描述语言"><a href="#第4章-硬件描述语言" class="headerlink" title="第4章 硬件描述语言"></a>第4章 硬件描述语言</h1><p>前三章的电路现在用语言来描述。先掰正观念：HDL 语法像 C 只是拼写像，它写的<strong>是电路结构，不是执行步骤</strong>。</p>
+<h2 id="引言：模块、语言起源、仿真与综合"><a href="#引言：模块、语言起源、仿真与综合" class="headerlink" title="引言：模块、语言起源、仿真与综合"></a>引言：模块、语言起源、仿真与综合</h2><p><strong>模块</strong>是硬件的基本单位：一个黑盒，端口表声明几根线进、几根线出，位宽写死。<strong>语言起源</strong>：Verilog 和 VHDL 是两条独立演化出的方言，语法风格完全不同；本书用 SystemVerilog 和 VHDL 对照给出所有例子，学一种就够，对照着看反而能加深”描述的是同一片电路”的理解。<strong>仿真与综合</strong>是两件不同的事：仿真是在电脑上模拟电路行为验证逻辑，综合是把描述真正翻译成门级网表（一张”用了哪些门、怎么连线”的清单）——仿真通过不代表综合结果一样、更不代表时序过关，这条鸿沟后面反复出现。</p>
+<h2 id="组合逻辑"><a href="#组合逻辑" class="headerlink" title="组合逻辑"></a>组合逻辑</h2><p><code>assign</code> 持续赋值和 <code>always @(*)</code> 两条路。这节像字典一样过语法：<strong>位运算符</strong>（&amp;、|、^、~，逐位算）、<strong>归约运算符</strong>（<code>&amp;a</code> 把向量 a 的所有位 AND 归约成一位，同理 <code>|a</code>、<code>^a</code>）、<strong>条件赋值</strong>（<code>?:</code> 三目）、<strong>内部变量</strong>（always 里先声明中间量）、<strong>优先级</strong>、<strong>数字的写法</strong>（<code>8&#39;hAB</code>：位宽’进制值，位宽是硬的）、<strong>Z 和 X 在代码里的出现</strong>（三态赋 <code>1&#39;bz</code>）、<strong>位混合&#x2F;拼接</strong>（<code>&#123;cout, sum&#125; = a + b + cin</code>，非常”硬件味”）、<strong>延迟</strong>（<code>#10</code> 只在仿真里有意义，综合直接忽略）。写 <code>assign y = (a &amp; b) | c;</code> 时，脑子里该出现的是一个与门和一个或门。</p>
+<h2 id="结构建模"><a href="#结构建模" class="headerlink" title="结构建模"></a>结构建模</h2><p>模块实例化<strong>不是函数调用——实例化两个加法器就有两份真实的加法器电路</strong>，没有”调用完释放”。大电路就是一层层实例化搭起来的。</p>
+<h2 id="时序逻辑"><a href="#时序逻辑" class="headerlink" title="时序逻辑"></a>时序逻辑</h2><p><code>always @(posedge clk)</code> 里面<strong>只用非阻塞赋值 <code>&lt;=</code><strong>，语义是”这一拍所有右边同时算完，到时钟沿一起锁进去”，正好对应第三章”寄存器同时翻”的物理行为。书里按部件过：普通</strong>寄存器</strong>、<strong>可复位寄存器</strong>（同步&#x2F;异步复位的写法）、<strong>使能寄存器</strong>、<strong>多寄存器</strong>（<code>if</code> 里给一组赋值就是多个寄存器一起翻）。最后是<strong>锁存器</strong>：组合 always 里分支没列全，综合器”意外”生成锁存器——新手最经典的错误，想要纯组合却混进了记忆。</p>
+<h2 id="更多组合逻辑"><a href="#更多组合逻辑" class="headerlink" title="更多组合逻辑"></a>更多组合逻辑</h2><p><strong>case</strong> 语句（比嵌套 if 更容易看清并行结构，记得补 <code>default</code>）、<strong>if</strong> 语句、<strong>含无关项的真值表</strong>（SystemVerilog 用 <code>casez</code> 配 <code>?</code> 匹配任意值，硬件白赚化简）。然后是 RTL（寄存器传输级，指这种”可综合成电路”的代码风格）编写里最重要的规则——<strong>阻塞 vs 非阻塞赋值</strong>：组合逻辑用阻塞 <code>=</code>，时序逻辑用非阻塞 <code>&lt;=</code>，这是约定俗成的铁律。用错的后果特别阴险：<strong>仿真结果和综合出的电路不一致</strong>——代码”跑通了”可能跑的是另一个电路，这种坑查起来极其痛苦，从一开始就养成正确的手型。</p>
+<h2 id="有限状态机-1"><a href="#有限状态机-1" class="headerlink" title="有限状态机"></a>有限状态机</h2><p>FSM 的 HDL 写法：两段式（一个时序 always 写状态转移、一个组合逻辑写输出）骨架贯穿全书，照着写基本不会踩大坑。书里把第三章画过的状态图完整翻成了代码，值得逐行对照。</p>
+<h2 id="数据类型"><a href="#数据类型" class="headerlink" title="数据类型*"></a>数据类型*</h2><p>SystemVerilog 的 <code>logic</code> 类型统一了老的 <code>reg</code>&#x2F;<code>wire</code> 之争，VHDL 对应的是 <code>std_logic</code>。老代码里 reg&#x2F;wire 要分家的原因说穿了很简单：看这根线由谁驱动——<code>wire</code> 靠 assign 或别的模块持续供值，<code>reg</code> 靠 always 块在时钟沿赋值；<code>logic</code> 把两种写法都收下，让工具自己判断，写起来就轻松多了。</p>
+<h2 id="参数化模块"><a href="#参数化模块" class="headerlink" title="参数化模块*"></a>参数化模块*</h2><p>用 <code>parameter</code> 把位宽等常量参数化，模块才能复用——硬件没有泛型，这就是替代品。实例化时用 <code>#(.WIDTH(16))</code> 覆盖。</p>
+<h2 id="测试平台"><a href="#测试平台" class="headerlink" title="测试平台"></a>测试平台</h2><p><strong>testbench 不综合、不上板</strong>，它的全部工作是把被测模块包起来：产生激励（给输入赋值、打时钟）、检查响应（看输出对不对）。书里教了自检查 testbench（自动比对期望值报错）——养成习惯：<strong>先仿真验证，再考虑上板</strong>，板级调试的成本高一个数量级。</p>
+<br/>
+
+<h1 id="第5章-常见数字模块"><a href="#第5章-常见数字模块" class="headerlink" title="第5章 常见数字模块"></a>第5章 常见数字模块</h1><p>积木齐了，这一章组装真正的运算部件和存储器，并且第一次正面回答贯穿全书的问题：<strong>同样的功能，多花面积能换来多快？</strong></p>
+<h2 id="算术电路"><a href="#算术电路" class="headerlink" title="算术电路"></a>算术电路</h2><p><strong>加法</strong>给出一条完整的面积换速度演化线：半加器&#x2F;全加器 → <strong>行波进位</strong>（N 个全加器串起来，进位像波浪一样一级级往下游传，慢但电路最小）→ <strong>超前进位</strong>（每一位先回答两个问题：”我这儿会不会凭空产生进位””别人给的进位我会不会往下传”，书里叫 generate&#x2F;propagate；用这两条信息直接把所有进位一步算出来，不用等进位爬楼梯——快，但电路明显变大）→ <strong>前缀加法器</strong>（把 generate&#x2F;propagate 两两归并成 log2N 层并行结构，代表是 Kogge-Stone，最快也最大）。同一个加法三种铺法，快慢全看你肯花多少面积。</p>
+<p>顺着加法器往下，好东西都是白送的：<strong>减法</strong>就是 <code>A + ~B + 1</code>（异或门取反 + 进位置 1）；<strong>比较器</strong>本质是做减法看结果；把加法器、逻辑运算、移位器的输出接到一个 MUX 上、opcode（指令里的操作码，说明这条指令要干哪种运算）当选择线——<strong>这就是 ALU</strong>（算术逻辑单元），CPU 运算核心朴素得让人意外。<strong>移位器和循环移位器</strong>用 log2N 层 MUX 堆成”桶形结构”：第 1 层决定移不移 1 位，第 2 层决定移不移 2 位，第 3 层 4 位……任意移位量过完这几层就完事，N 位的移位器只需 log2N 层。<strong>乘法</strong>是笔算竖式的硬件版：每位生成部分积、错位排开、加法器树求和；<strong>除法</strong>连铺开都不划算，做成多拍迭代的长除法状态机——“有些运算天生不适合并行铺开”的第一个实例。</p>
+<h2 id="数制系统-1"><a href="#数制系统-1" class="headerlink" title="数制系统"></a>数制系统</h2><p><strong>定点数</strong>：小数点位置约定死，用整数电路直接算小数——FPGA 数字信号处理里天天用，省钱省心但要自己管缩放和溢出。<strong>浮点数</strong>（选学）：IEEE 754 格式（符号 + 指数 + 尾数，就是 C 里 float&#x2F;double 的那套），表示范围大但电路复杂得多，通常做成专用浮点单元或干脆用定点替代。这个选择（定点 vs 浮点）在 FPGA 项目立项时就要拍板。</p>
+<h2 id="时序电路模块"><a href="#时序电路模块" class="headerlink" title="时序电路模块"></a>时序电路模块</h2><p>两个最常用的时序积木：<strong>计数器</strong>（寄存器 + 加法器，数拍子、定时、产生地址都靠它）和<strong>移位寄存器</strong>（每拍左&#x2F;右移一位，串行转并行、并行转串行的标准手段）。</p>
+<h2 id="存储器阵列"><a href="#存储器阵列" class="headerlink" title="存储器阵列"></a>存储器阵列</h2><p>组织方式：地址经译码器选中一根<strong>字线</strong>（横着的一行”选中开关”），这一行的每个位单元把数据放到各自的<strong>位线</strong>（竖着的数据线）上读出来——横竖交叉，一格一格定位。三种位单元各有分工：<strong>DRAM</strong> 一个晶体管加一个电容，便宜量大，但电容漏电<strong>必须定期刷新</strong>，做主存；<strong>SRAM</strong> 六个晶体管做一个小触发器，快而贵、不用刷新，做 cache 和片上 RAM；<strong>ROM</strong> 固定连接，掉电不丢。<strong>面积和延迟</strong>小节给出直觉：存储越大，译码和走线越长，越慢。<strong>寄存器堆</strong>是多端口的小存储，让 CPU 一拍内读两个数、写回一个数——第七章的关键部件。特别值得看的是”<strong>用存储器阵列实现逻辑</strong>“这一小节：把真值表直接存进 ROM，地址是输入、数据是输出——LUT 思想在此预演。最后是<strong>存储器 HDL</strong>（数组建模 + 综合成 BRAM）。</p>
+<h2 id="逻辑阵列"><a href="#逻辑阵列" class="headerlink" title="逻辑阵列"></a>逻辑阵列</h2><p><strong>PLA</strong>（可编程逻辑阵列）：与平面 + 或平面的两级结构，真值表时代的可编程器件。然后是本章压轴的 <strong>FPGA</strong>：基本单元是 <strong>LUT 加一个触发器</strong>再配进位链和少量选择器，LUT 就是”MUX 实现任意逻辑”的工业化产物——<strong>任意 N 输入组合函数当一张表存起来，输入当地址去查</strong>；单元之间铺满可编程开关矩阵负责连线，再加上块存储 BRAM（片上的大块内存）、DSP 块（现成的乘法器）、时钟管理这些专用硬核兜住重资源。到这里”编程 FPGA”四个字的物理真相就齐了：写 HDL → 综合成 LUT 和触发器的网表 → 布局布线 → 生成一份”哪些开关连通”的<strong>比特流</strong> → 加载进芯片，电路就长出来了。</p>
+<br/>
+
+<h1 id="第6章-体系结构"><a href="#第6章-体系结构" class="headerlink" title="第6章 体系结构"></a>第6章 体系结构</h1><p>电路已经会算、会存、会按节拍推进了。从这章起视角切换：不再关心电路内部，而是站在软硬件交界面上，定义<strong>软件和硬件之间的契约</strong>——指令集架构 ISA。软件只认识指令集，完全看不见下面的电路；硬件实现怎么换都行，只要 ISA 不变，旧程序照跑。</p>
+<h2 id="汇编语言"><a href="#汇编语言" class="headerlink" title="汇编语言"></a>汇编语言</h2><p><strong>概述</strong>：本书用 <strong>RISC-V（RV32I）</strong>当教学 ISA——2010 年伯克利设计的开源指令集，没有历史包袱，指令少而规整。<strong>32 个通用寄存器</strong> x0<del>x31，其中 <strong>x0 恒为零</strong>：看似浪费一个寄存器，实则让比较、清零、寄存器传送不用专用电路就能实现，零就在手边，白赚。寄存器的名字（ra 存返回地址、sp 管栈指针、a0</del>a7 传参数、t0<del>t6 临时、s0</del>s11 保存）只是<strong>软件约定</strong>，硬件里就是 x1、x2 这些编号。<strong>操作数</strong>就三种：寄存器、内存、常数；访问内存只能走 load&#x2F;store 这一类指令（先讲 <code>lw/sw</code>，字节&#x2F;半字版本后面补充），运算指令只碰寄存器——宁可指令多几条，也要让每条硬件路径都简单。</p>
+<h2 id="编程"><a href="#编程" class="headerlink" title="编程"></a>编程</h2><p>这一节用真实结构演示汇编怎么写：<strong>程序流程</strong>（顺序、分支、循环三种结构怎么用指令表达）、<strong>逻辑&#x2F;移位&#x2F;乘法指令</strong>（mul 来自 M 扩展，不在 RV32I 基础集里）、<strong>分支指令</strong>（beq&#x2F;bne，PC 相对跳——PC 是程序计数器，装着当前指令的地址，目标地址就是当前位置加偏移）、<strong>条件语句</strong>（if&#x2F;else 翻译成分支+标号）、<strong>循环语句</strong>（while&#x2F;for 就是”条件分支 + 往回跳”）、<strong>数组</strong>（基址寄存器 + 偏移逐元素访问）、<strong>函数调用</strong>（ra 存返回地址、sp 管栈、调用约定分临时&#x2F;保存寄存器——<strong>调用栈是软件约定，不是硬件部件</strong>，CPU 电路里根本没有”栈”这个东西，只是 RAM 加约定）、<strong>伪指令</strong>（li、mv、j 这些”语法糖”会被汇编器映射成真指令，硬件不认识它们）。</p>
+<h2 id="机器语言"><a href="#机器语言" class="headerlink" title="机器语言"></a>机器语言</h2><p>指令编码按格式过：<strong>R 型</strong>（寄存器运算）、<strong>I 型</strong>（立即数&#x2F;访存&#x2F;jalr）、<strong>S&#x2F;B 型</strong>（store 和 branch，两者的立即数都拆着放）、<strong>U&#x2F;J 型</strong>（lui 把一个常数装进寄存器的高 20 位，用来凑大数；jal 是长跳转）。全部定长 32 位，格式规整到译码电路极其简单。<strong>立即数编码</strong>有个第一次看很怪的细节：立即数在各格式里的位置是<strong>故意打乱重排</strong>的——为了让不同格式共用同一批译码线路。规整是给硬件的，别扭是给解码器的。<strong>寻址方式</strong>就几种：寄存器、立即数、基地址+偏移、PC 相对——每种寻址方式对应数据通路上一条真实铺出来的路径，没有免费的寻址。<strong>存储程序</strong>：指令就是数据，存在同一块内存里——“程序可以当数据处理”是计算机体系结构的奠基思想。</p>
+<h2 id="编译、汇编和加载"><a href="#编译、汇编和加载" class="headerlink" title="编译、汇编和加载*"></a>编译、汇编和加载*</h2><p>一条高级语言到硬件的降级链：<strong>内存映射</strong>（text 代码段&#x2F;data 数据段&#x2F;heap 堆向上长&#x2F;stack 栈向下长）、<strong>汇编指示字</strong>（给汇编器看的命令，比如”这段是数据””按 4 字节对齐”，不生成指令）、<strong>编译</strong> → <strong>汇编</strong> → <strong>链接</strong>（把多个目标文件的地址拼齐）→ <strong>加载</strong>。每一步都是显式翻译，没有魔法。</p>
+<h2 id="其他主题"><a href="#其他主题" class="headerlink" title="其他主题*"></a>其他主题*</h2><p><strong>字节顺序</strong>（RISC-V 用小端：低字节放低地址，跨机器传二进制数据时要注意）、<strong>异常</strong>（非法指令、访存越界时硬件 trap——把控制权转交给操作系统预设的处理程序）、<strong>有符号&#x2F;无符号算术指令</strong>、<strong>浮点指令</strong>（单独的扩展）、<strong>压缩指令</strong>（RVC 扩展把常用指令压成 16 位，省内存省带宽——规整的定长编码居然还能兼容变长压缩，设计得很巧）。</p>
+<h2 id="RISC-V-体系结构的演变"><a href="#RISC-V-体系结构的演变" class="headerlink" title="RISC-V 体系结构的演变"></a>RISC-V 体系结构的演变</h2><p><strong>基本指令集与扩展</strong>：RV32I 是地基，M（乘除）&#x2F;A（原子操作）&#x2F;F&#x2F;D（浮点）&#x2F;C（压缩）这些扩展像积木一样往上搭——RISC-V 的模块化正是它和前辈最大的不同。然后是与 <strong>MIPS</strong>、<strong>ARM</strong> 的比较：都是 RISC 血统，RISC-V 胜在开源免费、无授权费、扩展机制干净。</p>
+<h2 id="换位观察：x86-体系结构"><a href="#换位观察：x86-体系结构" class="headerlink" title="换位观察：x86 体系结构"></a>换位观察：x86 体系结构</h2><p>整章用一节把 x86 拿来对照：<strong>8 个通用寄存器</strong>（数量少、用途特化）、<strong>变长指令编码</strong>（1~15 字节）、<strong>状态标志寄存器</strong>（比较结果存标志位，和 RISC-V “比较结果进寄存器”的路数完全不同）、<strong>指令多而杂</strong>（四十多年历史包袱）。CISC 的复杂是给编译器和硬件双方添堵，RISC-V 的规整正是它的反面——代价是软件层要多干活，收益是硬件层简单。</p>
+<br/>
+
+<h1 id="第7章-微体系结构"><a href="#第7章-微体系结构" class="headerlink" title="第7章 微体系结构"></a>第7章 微体系结构</h1><p>前六章的积木终于要拼成处理器了。同一个 ISA 可以有三种实现方案，速度和面积依次换档，这一章是全书故事的高潮。</p>
+<h2 id="引言"><a href="#引言" class="headerlink" title="引言"></a>引言</h2><p><strong>体系结构状态与指令集</strong>：ISA 只规定”程序员可见的状态和每条指令的效果”，具体怎么实现是自由的——这就是同一 ISA 能有三套实现的原因。<strong>设计过程</strong>：先做正确的简单实现，再逐步优化。<strong>微体系结构</strong>就是”一个 ISA 的某种具体实现”。</p>
+<h2 id="性能分析"><a href="#性能分析" class="headerlink" title="性能分析"></a>性能分析</h2><p>动手设计前先立尺子，全书最重要的性能公式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">时间/程序 = 指令数/程序 × CPI(每指令周期数) × 时钟周期</span><br></pre></td></tr></table></figure>
+
+<p>三个因子三个杠杆：<strong>指令数</strong>归算法和编译器管，<strong>CPI</strong> 归体系结构管，<strong>时钟周期</strong>归微体系结构和工艺管。后面的单周期、多周期、流水线，本质上就是在 CPI 和周期长度之间做不同的交换。</p>
+<h2 id="单周期处理器"><a href="#单周期处理器" class="headerlink" title="单周期处理器"></a>单周期处理器</h2><p>最容易理解的版本：每条指令<strong>一个时钟周期</strong>走完——取指、译码、读寄存器、ALU 运算、访存、写回，数据通路（数据从取指到写回流过的那条电路链路）一路铺过去。书里先用一个<strong>简单程序</strong>逐条指令走一遍数据通路，然后给出<strong>完整数据通路</strong>（PC——程序计数器，记当前指令地址——加上指令存储器、寄存器堆、ALU、数据存储器、两个加法器）、<strong>控制信号</strong>（opcode 译码出一堆开关信号：各路 MUX 选哪条路、寄存器和存储器这拍允不允许写入），再演示怎么<strong>扩展更多指令</strong>，最后<strong>性能分析</strong>：周期必须迁就最慢的指令（lw 走完全程），其它指令全部陪跑，频率上不去。但它是理解 CPU 的最好模型——学完它，”一条指令”就从软件概念变成了数据通路上一条看得见的路径。</p>
+<h2 id="多周期处理器"><a href="#多周期处理器" class="headerlink" title="多周期处理器"></a>多周期处理器</h2><p>往”时间复用”退一步：把一条指令拆成几个短周期，每拍只用一个部件，部件之间用寄存器接力，<strong>控制逻辑变成一个状态机</strong>。同一个加法器、同一个存储器被多条指令分拍共用——<strong>部件复用省下了面积</strong>。性能这笔账两头相抵：周期短了，但每条指令要多花好几拍（CPI 从 1 变成 4 左右），总时间和单周期大致持平；它的真正价值是省硬件，以及为下一节流水线铺路。单周期用空间换速度，多周期用时间换面积，总纲又对上了。</p>
+<h2 id="流水线处理器"><a href="#流水线处理器" class="headerlink" title="流水线处理器"></a>流水线处理器</h2><p>现代 CPU 的底座，也是本章的考点核心。把数据通路切成五级（取指&#x2F;译码&#x2F;执行&#x2F;访存&#x2F;写回），级与级之间加流水线寄存器，多条指令重叠在不同级同时跑。先纠正一个最常见的误解：流水线把吞吐率提升了数倍，但<strong>单条指令的延迟一点没变</strong>（甚至因为流水线寄存器开销还略增）——它提速的是吞吐，不是延迟。</p>
+<p>麻烦在于指令之间会互相干扰，这就是<strong>流水线冲突</strong>：</p>
+<ul>
+<li><strong>结构冲突</strong>：两条指令抢同一个部件。解法是部件分端口（寄存器堆同拍读两个写一个）、指令和数据存储器分开。</li>
+<li><strong>数据冲突</strong>：后一条指令要用前一条还没写回的结果。主力解法是<strong>前递</strong>——ALU 结果不走”写回再读出”的完整流程，直接旁路给下一条指令的输入。但有个前递也救不了的死角：lw 后面紧跟使用这个数（load-use 冲突），数据到访存级末尾才出来，只能<strong>停一拍（stall）</strong>，再用编译器调度拿一条无关的指令把这拍填上。</li>
+<li><strong>控制冲突</strong>：遇到分支，要等条件算完才知道下一条取哪。简单做法是预测”不跳转”，猜错了冲刷流水线重来；进阶做法是提前在译码级算分支，或上分支预测器。</li>
+</ul>
+<p><strong>stall 是万能兜底</strong>：任何冲突都可以靠停一拍解决，代价是吞吐；前递和预测都是在尽量减少 stall。RISC-V 没有分支延迟槽（MIPS 时代的历史产物），分支处理反而更干净。最后是<strong>流水线性能分析</strong>：理想情况 CPI 接近 1，实际被三种冲突拖高。</p>
+<h2 id="硬件描述语言表示"><a href="#硬件描述语言表示" class="headerlink" title="硬件描述语言表示*"></a>硬件描述语言表示*</h2><p>把三套处理器的 HDL 完整给出（单周期那一套值得逐行读——数据通路里每个部件对应一段代码），加上<strong>通用构建块</strong>（可参数化的加法器、寄存器堆、存储器）和<strong>测试平台</strong>。</p>
+<h2 id="高级微体系结构"><a href="#高级微体系结构" class="headerlink" title="高级微体系结构*"></a>高级微体系结构*</h2><p>现代 CPU 的复杂度全花在一件事上：<strong>把流水线填满</strong>。<strong>深度流水线</strong>（级更多、每级更短、频率更高，但冲突惩罚更重）；<strong>微操作</strong>（x86 把复杂指令在译码时拆成类 RISC 的微操作——CISC 外壳 RISC 内芯）；<strong>分支预测</strong>（记下每个分支上次跳没跳、跳到哪，下次提前照着赌：一个叫 BTB 的小表缓存目标地址，一个两位计数器记”倾向跳还是不跳”）；<strong>超标量处理器</strong>（一拍发射多条指令，IPC——每周期完成的指令数——上限超过 1）；<strong>乱序处理器</strong>和<strong>寄存器重命名</strong>（指令不按程序顺序执行；很多指令只是碰巧共用同一个寄存器名、并无真数据依赖，重命名把它们错开，就能安全乱序）；<strong>多线程</strong>（一个核跑多个线程填空泡）；<strong>多处理器</strong>（多核并行，cache 一致性等新问题书里点到为止）。</p>
+<h2 id="现实世界视角：RISC-V-微体系结构的演变"><a href="#现实世界视角：RISC-V-微体系结构的演变" class="headerlink" title="现实世界视角：RISC-V 微体系结构的演变*"></a>现实世界视角：RISC-V 微体系结构的演变*</h2><p>用真实处理器的演进史（从简单顺序核到乱序多核）把本章三种实现串成一条时间线——理论顺序正好是历史顺序。</p>
+<br/>
+
+<h1 id="第8章-存储器系统"><a href="#第8章-存储器系统" class="headerlink" title="第8章 存储器系统"></a>第8章 存储器系统</h1><p>CPU 越来越快，内存却跟不上，两者之间的鸿沟靠两件套填：cache 和虚拟内存。这章讲清了”程序为什么快不起来，以及怎么办”。</p>
+<h2 id="引言-1"><a href="#引言-1" class="headerlink" title="引言"></a>引言</h2><p>“理想存储器”的悖论：又大又快又便宜的东西不存在，只能在金字塔里各取所长：寄存器、SRAM（cache）、DRAM（内存）、磁盘，一层比一层大、一层比一层慢。整套设计成立的前提是<strong>局部性原理</strong>：刚用过的数据很快再用（时间局部性），用过某地址、旁边的马上要用（空间局部性）——循环和数组让这两条几乎总是成立。</p>
+<h2 id="存储器系统性能分析"><a href="#存储器系统性能分析" class="headerlink" title="存储器系统性能分析"></a>存储器系统性能分析</h2><p>衡量一切的式子：<strong>平均访存时间 &#x3D; 命中时间 + 缺失率 × 缺失代价</strong>。cache 和虚拟内存的所有设计，都是在压右边这两项。</p>
+<h2 id="高速缓存"><a href="#高速缓存" class="headerlink" title="高速缓存"></a>高速缓存</h2><p>cache 的全部逻辑是一场赌博：把最近用过的、连同旁边的，留在小而快的 SRAM 里，赌下一次访问落进去。</p>
+<p><strong>高速缓存中存放的数据</strong>：三要素——<strong>块</strong>（搬运单位）、<strong>tag</strong>（记录存的是哪个块）、<strong>valid 位</strong>（还有效吗）。</p>
+<p><strong>高速缓存中的数据查找</strong>：放置策略三档，从简单到灵活——<strong>直接映射</strong>按地址对号入座，每个位置只有一个候选块，简单快，但不同地址抢同一位置造成<strong>冲突缺失</strong>；<strong>组相联</strong>先按地址定组、组内几路随便放（组内能同时放几份，就叫几路相联），用几个比较器并行查，工业主流的折中；<strong>全相联</strong>随便放，最灵活最贵，只适合小容量。写策略两条路：write-through 配写缓冲（立刻写穿到下级，简单但下级写流量大）、write-back 加 dirty 位（先写 cache、被替换时才回写，省流量但一致性麻烦）。诊断性能问题用 <strong>3C 缺失分类</strong>：强制（第一次访问，躲不掉）、容量（程序正活跃使用的那坨数据——工作集——比 cache 整个还大）、冲突（直接映射抢位置），药方一一对应——提高相联度治冲突，加大容量治容量，都不灵就是程序局部性差。</p>
+<p><strong>数据的替换</strong>：相联度大于 1 才需要，常用 LRU（最近最少使用）。</p>
+<p><strong>多级高速缓存设计</strong>（选学）：L1 追求快（小、分指令&#x2F;数据两块）、L2&#x2F;L3 追求容量（大、共享），逐级兜住缺失。现代 CPU 一次访存的真实旅程是：L1 → L2 → L3 → 内存，全过才算数。</p>
+<h2 id="虚拟存储器"><a href="#虚拟存储器" class="headerlink" title="虚拟存储器"></a>虚拟存储器</h2><p>cache 解决”快”，虚拟内存解决”多程序共存”：每个进程一套独立虚拟地址空间，硬件 MMU（内存管理单元，专门做地址翻译的电路）加操作系统按<strong>页</strong>（典型 4KB）把虚拟地址翻译成物理地址。</p>
+<p><strong>地址转换</strong>与<strong>页表</strong>：页表记录 VA→PA 映射；要的数据不在内存就<strong>缺页</strong>，从磁盘调页进来——一次缺页百万周期级别，比 cache 缺失惨烈好几个数量级，所以页的管理粒度和 cache 完全不同。<strong>转换后备缓冲区（TLB）</strong>：页表本身在内存里，每条访存都先查它一趟太慢，于是给页表也配一个 cache——全相联、小而快，命中率通常 99% 以上，撑住整个翻译的开销。<strong>存储器保护</strong>：页表带权限位，越权访问直接 trap 给操作系统——虚拟内存最初为容量设计，最后白送了<strong>保护</strong>和<strong>进程隔离</strong>两样大礼，成了操作系统的地基。<strong>替换策略</strong>和<strong>多级页表</strong>（都是选学）：真实系统用近似 LRU；页表本身太大放不下，就给页表再分页。</p>
+<br/>
+
+<h1 id="第9章-嵌入式-I-x2F-O-系统"><a href="#第9章-嵌入式-I-x2F-O-系统" class="headerlink" title="第9章 嵌入式 I&#x2F;O 系统"></a>第9章 嵌入式 I&#x2F;O 系统</h1><p>英文版的在线章，中文版排成了正式第 9 章。CPU 造出来了，怎么跟真实世界（传感器、屏幕、电机）打交道——对做 FPGA&#x2F;嵌入式的读者，这一章反而最贴近日常。</p>
+<ul>
+<li><strong>内存映射 I&#x2F;O</strong>：外设的寄存器就是地址空间里的一段地址，读写内存的指令直接读写外设——没有特殊 I&#x2F;O 指令，一切照旧。</li>
+<li><strong>RED-V 开发板和 FE310 片上系统</strong>：以真实 RISC-V 芯片为例过一遍 SoC（片上系统：一颗芯片里集成处理器、内存、外设的整套东西）的组成（核、内存、外设挂在总线上）。</li>
+<li><strong>通用数字 I&#x2F;O（GPIO）</strong>：最朴素的引脚控制，配置方向（输入&#x2F;输出）、读电平、写电平。</li>
+<li><strong>设备驱动器</strong>：把”操作寄存器”封装成有名字的函数，上层代码不碰裸地址——软件工程在嵌入式里的样子。</li>
+<li><strong>串行 I&#x2F;O</strong>：<strong>UART</strong>（异步两线，调试口常客）、<strong>SPI</strong>（主从同步，快）、<strong>I2C</strong>（两线挂多设备，省引脚）——三种协议按”引脚数 vs 速度 vs 多设备”取舍。</li>
+<li><strong>计时器</strong>：数拍子的外设，定时中断的源头。</li>
+<li><strong>模拟 I&#x2F;O</strong>：<strong>ADC</strong>（模拟转数字）、<strong>DAC</strong>（数字转模拟）、<strong>PWM</strong>（靠高速开关 + 占空比——高电平时间占的比例——“伪造”出中间电压，控光调电机全靠它）。</li>
+<li><strong>中断</strong>：外设主动”举手”打断 CPU，跳去执行中断服务程序，干完回来——和轮询相比省掉空转，但要处理现场保存、优先级这些麻烦。</li>
+<li><strong>其他外设</strong>：字符 LCD、VGA 显示器、蓝牙链路、电机控制器，都是”内存映射寄存器 + 时序协议”的组合拳。</li>
+</ul>
+<br/>
+
+<h1 id="收尾"><a href="#收尾" class="headerlink" title="收尾"></a>收尾</h1><p>九章走完，回头看其实就是一张图：晶体管凑成门，电平变成数，数经组合逻辑和触发器变成会判断、会记忆的电路，电路组装成运算部件和存储器，存储器和运算部件按一套指令契约（RISC-V）拼成处理器，流水线让处理器快起来，cache 和虚拟内存让快起来的处理器有得吃，最后 I&#x2F;O 系统让它接上真实世界。</p>
+<p>我自己记三条就够用了：</p>
+<ol>
+<li><strong>软件用时间换通用，硬件用空间换通用</strong>——单周期、多周期、流水线、加法器光谱，全是这句话的不同刻度。</li>
+<li><strong>时序收敛就是一拍之内走完关键路径</strong>，最大频率公式是硬件世界的”编译门槛”；异步信号先进同步器，亚稳态不赌。</li>
+<li><strong>没有免费的寻址，也没有免费的并行</strong>，每一个硬件特性背后都是一片真实占地方的电路。</li>
+</ol>
+<p>下一步就是动手：找块开发板或者先在仿真器里，把书里的 FSM、加法器、流水线亲手搭一遍——这些概念只有自己铺过一次电路，才算真正长在手上。</p>
+<br/>
+
+<h1 id="读完自测"><a href="#读完自测" class="headerlink" title="读完自测"></a>读完自测</h1><p>能用自己的话答出这十个问题，这本书就吃透了：</p>
+<ol>
+<li>三 Y 原则说的哪三件事？数字抽象丢掉了什么、换来了什么？</li>
+<li>补码为什么能让加减法共用一套电路？CMOS 门和真值表上的”与&#x2F;或”是什么关系？</li>
+<li>卡诺图在工具时代还需要吗？它训练的是什么直觉？</li>
+<li>触发器和锁存器差在哪？为什么工程上只用触发器？</li>
+<li>最大频率公式里每一项是什么？为什么降频救不了保持时间违例？亚稳态怎么治？</li>
+<li>为什么组合 always 漏分支会综合出锁存器？阻塞与非阻塞的分工是什么？</li>
+<li>从行波进位到前缀加法器，付出的是什么、换来的是什么？定点数和浮点数各自便宜在哪？</li>
+<li>RISC-V 的 x0 恒零寄存器和规整的指令格式分别”白赚”了什么？为什么说函数调用栈不是硬件部件？</li>
+<li>三种流水线冲突分别怎么解？为什么 lw 后紧跟使用连前递都救不了？</li>
+<li>cache 的 3C 缺失各对应什么药方？虚拟内存额外买到了哪两样能力？</li>
+</ol>
+
+    </div>
+    
+    <div class="post-footer">
+        <div>
+            
+            转载声明：
+            商业转载请联系作者获得授权,非商业转载请注明出处 © <a href="" target="_blank">cxx</a>
+            
+            
+        </div>
+        <div>
+            
+        </div>
+    </div>
+</article>
+<div class="article-nav prev-next-wrap clearfix">
+    
+    
+    <a href="/2026/11/27/notes/GPU%E7%BC%96%E7%A8%8B%E4%B8%8ECG%E8%AF%AD%E8%A8%80%E4%B9%8B%E9%98%B3%E6%98%A5%E7%99%BD%E9%9B%AA%E4%B8%8B%E9%87%8C%E5%B7%B4%E4%BA%BA/" class="next-post btn btn-default" title='《GPU编程与CG语言》全书内容提炼总结'>
+        <span class="hidden-lg">下一篇</span>
+        <span class="hidden-xs">
+            《GPU编程与CG语言》全书内容提炼总结</span><i class="fa fa-angle-right fa-fw"></i>
+    </a>
+    
+</div>
+
+<div id="comments">
+    
+    <script src="https://giscus.app/client.js"
+        data-repo="cxxlog/myblog-comment"
+        data-repo-id="R_kgDOVzxsBw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVzxsB84DLdxb"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+
+</div>
+
+                </main>
+                
+                    <aside id="article-toc" role="navigation" class="col-md-4">
+    <div class="widget">
+        <h3 class="title">
+            文章目录
+        </h3>
+        
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC1%E7%AB%A0-%E6%95%B0%E5%AD%97%E7%B3%BB%E7%BB%9F"><span class="toc-text">第1章 数字系统</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%89%8D%E9%9D%A2%E3%80%81%E7%AE%A1%E7%90%86%E5%A4%8D%E6%9D%82%E6%80%A7%E4%B8%8E%E6%95%B0%E5%AD%97%E6%8A%BD%E8%B1%A1"><span class="toc-text">写在最前面、管理复杂性与数字抽象</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E5%88%B6%E7%B3%BB%E7%BB%9F"><span class="toc-text">数制系统</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E9%97%A8"><span class="toc-text">逻辑门</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E5%AD%97%E6%8A%BD%E8%B1%A1%E7%9A%84%E7%9B%B8%E5%85%B3%E6%A6%82%E5%BF%B5"><span class="toc-text">数字抽象的相关概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#CMOS-%E6%99%B6%E4%BD%93%E7%AE%A1"><span class="toc-text">CMOS 晶体管*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%9F%E8%80%97"><span class="toc-text">功耗*</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC2%E7%AB%A0-%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91%E8%AE%BE%E8%AE%A1"><span class="toc-text">第2章 组合逻辑设计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%83%E5%B0%94%E8%A1%A8%E8%BE%BE%E5%BC%8F"><span class="toc-text">布尔表达式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%83%E5%B0%94%E4%BB%A3%E6%95%B0"><span class="toc-text">布尔代数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E9%80%BB%E8%BE%91%E5%88%B0%E9%97%A8"><span class="toc-text">从逻辑到门</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E7%BA%A7%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91"><span class="toc-text">多级组合逻辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%9D%9E%E6%B3%95%E5%80%BC-X-%E5%92%8C%E6%B5%AE%E7%A9%BA%E5%80%BC-Z"><span class="toc-text">非法值 X 和浮空值 Z</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%A1%E8%AF%BA%E5%9B%BE"><span class="toc-text">卡诺图</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91%E6%A8%A1%E5%9D%97"><span class="toc-text">组合逻辑模块</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%B6%E5%BA%8F"><span class="toc-text">时序</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC3%E7%AB%A0-%E6%97%B6%E5%BA%8F%E9%80%BB%E8%BE%91%E8%AE%BE%E8%AE%A1"><span class="toc-text">第3章 时序逻辑设计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%94%81%E5%AD%98%E5%99%A8%E5%92%8C%E8%A7%A6%E5%8F%91%E5%99%A8"><span class="toc-text">锁存器和触发器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%90%8C%E6%AD%A5%E9%80%BB%E8%BE%91%E8%AE%BE%E8%AE%A1"><span class="toc-text">同步逻辑设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%89%E9%99%90%E7%8A%B6%E6%80%81%E6%9C%BA"><span class="toc-text">有限状态机</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%B6%E5%BA%8F%E9%80%BB%E8%BE%91%E7%94%B5%E8%B7%AF%E7%9A%84%E6%97%B6%E5%BA%8F"><span class="toc-text">时序逻辑电路的时序</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B6%E8%A1%8C"><span class="toc-text">并行</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC4%E7%AB%A0-%E7%A1%AC%E4%BB%B6%E6%8F%8F%E8%BF%B0%E8%AF%AD%E8%A8%80"><span class="toc-text">第4章 硬件描述语言</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%A8%80%EF%BC%9A%E6%A8%A1%E5%9D%97%E3%80%81%E8%AF%AD%E8%A8%80%E8%B5%B7%E6%BA%90%E3%80%81%E4%BB%BF%E7%9C%9F%E4%B8%8E%E7%BB%BC%E5%90%88"><span class="toc-text">引言：模块、语言起源、仿真与综合</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91"><span class="toc-text">组合逻辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E6%9E%84%E5%BB%BA%E6%A8%A1"><span class="toc-text">结构建模</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%B6%E5%BA%8F%E9%80%BB%E8%BE%91"><span class="toc-text">时序逻辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9B%B4%E5%A4%9A%E7%BB%84%E5%90%88%E9%80%BB%E8%BE%91"><span class="toc-text">更多组合逻辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%89%E9%99%90%E7%8A%B6%E6%80%81%E6%9C%BA-1"><span class="toc-text">有限状态机</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">数据类型*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E6%95%B0%E5%8C%96%E6%A8%A1%E5%9D%97"><span class="toc-text">参数化模块*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95%E5%B9%B3%E5%8F%B0"><span class="toc-text">测试平台</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC5%E7%AB%A0-%E5%B8%B8%E8%A7%81%E6%95%B0%E5%AD%97%E6%A8%A1%E5%9D%97"><span class="toc-text">第5章 常见数字模块</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%97%E6%9C%AF%E7%94%B5%E8%B7%AF"><span class="toc-text">算术电路</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B0%E5%88%B6%E7%B3%BB%E7%BB%9F-1"><span class="toc-text">数制系统</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%97%B6%E5%BA%8F%E7%94%B5%E8%B7%AF%E6%A8%A1%E5%9D%97"><span class="toc-text">时序电路模块</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E5%99%A8%E9%98%B5%E5%88%97"><span class="toc-text">存储器阵列</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E9%98%B5%E5%88%97"><span class="toc-text">逻辑阵列</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC6%E7%AB%A0-%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84"><span class="toc-text">第6章 体系结构</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B1%87%E7%BC%96%E8%AF%AD%E8%A8%80"><span class="toc-text">汇编语言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E7%A8%8B"><span class="toc-text">编程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%BA%E5%99%A8%E8%AF%AD%E8%A8%80"><span class="toc-text">机器语言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BC%96%E8%AF%91%E3%80%81%E6%B1%87%E7%BC%96%E5%92%8C%E5%8A%A0%E8%BD%BD"><span class="toc-text">编译、汇编和加载*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%B6%E4%BB%96%E4%B8%BB%E9%A2%98"><span class="toc-text">其他主题*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#RISC-V-%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E7%9A%84%E6%BC%94%E5%8F%98"><span class="toc-text">RISC-V 体系结构的演变</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8D%A2%E4%BD%8D%E8%A7%82%E5%AF%9F%EF%BC%9Ax86-%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84"><span class="toc-text">换位观察：x86 体系结构</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC7%E7%AB%A0-%E5%BE%AE%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84"><span class="toc-text">第7章 微体系结构</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%A8%80"><span class="toc-text">引言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90"><span class="toc-text">性能分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%95%E5%91%A8%E6%9C%9F%E5%A4%84%E7%90%86%E5%99%A8"><span class="toc-text">单周期处理器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%9A%E5%91%A8%E6%9C%9F%E5%A4%84%E7%90%86%E5%99%A8"><span class="toc-text">多周期处理器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B5%81%E6%B0%B4%E7%BA%BF%E5%A4%84%E7%90%86%E5%99%A8"><span class="toc-text">流水线处理器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%A1%AC%E4%BB%B6%E6%8F%8F%E8%BF%B0%E8%AF%AD%E8%A8%80%E8%A1%A8%E7%A4%BA"><span class="toc-text">硬件描述语言表示*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E7%BA%A7%E5%BE%AE%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84"><span class="toc-text">高级微体系结构*</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%8E%B0%E5%AE%9E%E4%B8%96%E7%95%8C%E8%A7%86%E8%A7%92%EF%BC%9ARISC-V-%E5%BE%AE%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84%E7%9A%84%E6%BC%94%E5%8F%98"><span class="toc-text">现实世界视角：RISC-V 微体系结构的演变*</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC8%E7%AB%A0-%E5%AD%98%E5%82%A8%E5%99%A8%E7%B3%BB%E7%BB%9F"><span class="toc-text">第8章 存储器系统</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BC%95%E8%A8%80-1"><span class="toc-text">引言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E5%99%A8%E7%B3%BB%E7%BB%9F%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90"><span class="toc-text">存储器系统性能分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%AB%98%E9%80%9F%E7%BC%93%E5%AD%98"><span class="toc-text">高速缓存</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%99%9A%E6%8B%9F%E5%AD%98%E5%82%A8%E5%99%A8"><span class="toc-text">虚拟存储器</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC9%E7%AB%A0-%E5%B5%8C%E5%85%A5%E5%BC%8F-I-x2F-O-%E7%B3%BB%E7%BB%9F"><span class="toc-text">第9章 嵌入式 I&#x2F;O 系统</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%94%B6%E5%B0%BE"><span class="toc-text">收尾</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AF%BB%E5%AE%8C%E8%87%AA%E6%B5%8B"><span class="toc-text">读完自测</span></a></li></ol>
+        
+    </div>
+</aside>
+                
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+<a id="back-to-top" class="icon-btn hide">
+    <i class="fa fa-chevron-up"></i>
+</a>
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="busuanzi">
+    
+    访问量:
+    <strong id="busuanzi_value_site_pv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    &nbsp; | &nbsp;
+    访客数:
+    <strong id="busuanzi_value_site_uv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    
+</div>
+            </div>
+            <div class="col-sm-12">
+                <span>Copyright &copy;
+                    2022
+                    
+                </span> |
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> |
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script async src="//vercount.one/js"></script>
+
+
+<script src="/js/app.js?rev=mx5xwn6x.js"></script>
+
+
+<div class="hide">
+    <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");
+    document.write(unescape("%3Cspan class='cnzz_stat_icon_1263868967 hide' %3E%3Cscript%20src%3D%22https%3A%2F%2Fs95.cnzz.com%2Fz_stat.php%3Fweb_id%3D1272564536%22%3E%3C%2Fscript%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s19.cnzz.com/z_stat.php%3Fid%3D1263868967%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script>
+</div>
+
+
+
+
+</body>
+</html>
