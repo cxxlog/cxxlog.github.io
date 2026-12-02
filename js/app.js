@@ -219,7 +219,7 @@
     $body.scrollTop = document.documentElement.scrollTop = 0;
   };
 
-  //文章图片灯箱：双击图片放大查看，点击遮罩或按 Esc 关闭
+  //文章图片灯箱：双击图片放大查看，滚轮缩放、拖拽平移，单击遮罩或按 Esc 关闭
   function initImgLightbox() {
     var $postBody = document.querySelector(".post-body");
     if (!$postBody) return;
@@ -228,19 +228,121 @@
     $overlay.className = "img-lightbox";
     $overlay.setAttribute("aria-hidden", "true");
     $overlay.setAttribute("role", "dialog");
-    $overlay.setAttribute("aria-label", "图片放大查看，点击任意处或按 Esc 关闭");
+    $overlay.setAttribute("aria-label", "图片放大查看，滚轮缩放、拖拽平移，点击任意处或按 Esc 关闭");
     var $zoomImg = document.createElement("img");
     $zoomImg.alt = "";
+    $zoomImg.setAttribute("draggable", "false"); //关闭浏览器原生拖图片的行为
     $overlay.appendChild($zoomImg);
     document.body.appendChild($overlay);
 
+    var scale = 1, tx = 0, ty = 0; //缩放倍数与平移量，1 倍时居中显示
+    var baseW = 0, baseH = 0; //图片未缩放时的布局尺寸，用于计算拖拽边界
+    var clickTimer = null; //单击延迟关闭的定时器，给双击留出触发时间
+
+    function applyTransform() {
+      $zoomImg.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+    }
+    //限制平移范围：图片超出视口后边缘不许越过视口，未超出时不许移动
+    function clampPos() {
+      var maxTx = Math.max((baseW * scale - window.innerWidth) / 2, 0);
+      var maxTy = Math.max((baseH * scale - window.innerHeight) / 2, 0);
+      tx = Math.min(Math.max(tx, -maxTx), maxTx);
+      ty = Math.min(Math.max(ty, -maxTy), maxTy);
+    }
+    function measure() {
+      baseW = $zoomImg.offsetWidth;
+      baseH = $zoomImg.offsetHeight;
+    }
+    function setCursor() {
+      $overlay.style.cursor = scale > 1 ? "grab" : "";
+    }
+    //以鼠标位置为中心缩放到 next 倍，滚轮和双击共用；缩放前后鼠标指向的图片位置不动
+    function zoomAt(next, clientX, clientY) {
+      var rect = $overlay.getBoundingClientRect();
+      var px = clientX - rect.left - rect.width / 2;
+      var py = clientY - rect.top - rect.height / 2;
+      var ratio = next / scale;
+      tx = px - (px - tx) * ratio;
+      ty = py - (py - ty) * ratio;
+      scale = next;
+      clampPos();
+      applyTransform();
+      setCursor();
+    }
+    function resetZoom() {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      $zoomImg.style.transform = "";
+      setCursor();
+    }
+
     function closeLightbox() {
+      clearTimeout(clickTimer);
       $overlay.classList.remove("is-open");
       $overlay.setAttribute("aria-hidden", "true");
+      resetZoom();
     }
-    $overlay.onclick = closeLightbox;
+    //单击延迟 250ms 再关闭，避免双击缩放时被单击误关
+    $overlay.addEventListener("click", function () {
+      if (dragMoved) return; //拖拽结束的那一下不当作点击
+      clearTimeout(clickTimer);
+      clickTimer = setTimeout(closeLightbox, 250);
+    });
+    //双击在 1 倍和 2.5 倍之间切换，以鼠标位置为缩放中心
+    $overlay.addEventListener("dblclick", function (e) {
+      e.preventDefault();
+      clearTimeout(clickTimer);
+      zoomAt(scale > 1 ? 1 : 2.5, e.clientX, e.clientY);
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" || e.key === "Esc") closeLightbox();
+    });
+    //滚轮缩放：向上滚放大，向下滚缩小，以鼠标位置为缩放中心，并阻止页面跟着滚动
+    $overlay.addEventListener(
+      "wheel",
+      function (e) {
+        if (!$overlay.classList.contains("is-open")) return;
+        e.preventDefault();
+        var next = scale + (e.deltaY < 0 ? 0.2 : -0.2);
+        next = Math.min(Math.max(next, 0.5), 5); //限制在 0.5~5 倍之间
+        zoomAt(next, e.clientX, e.clientY);
+      },
+      { passive: false }
+    );
+
+    //按住拖拽平移，参考微信文章图片查看器的交互
+    var dragging = false, dragMoved = false; //dragMoved 用来区分拖拽和点击
+    var startX = 0, startY = 0, startTx = 0, startTy = 0;
+    $overlay.addEventListener("mousedown", function (e) {
+      if (e.button !== 0) return;
+      dragging = true;
+      dragMoved = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTx = tx;
+      startTy = ty;
+      $zoomImg.style.transition = "none"; //拖拽要跟手，去掉过渡动画
+      e.preventDefault(); //阻止图片原生拖拽和文字选中
+    });
+    document.addEventListener("mousemove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      //位移超过 3px 才算真的在拖，避免误判点击
+      if (!dragMoved && Math.abs(dx) < 3 && Math.abs(dy) < 3) return;
+      dragMoved = true;
+      $overlay.style.cursor = "grabbing";
+      tx = startTx + dx;
+      ty = startTy + dy;
+      clampPos();
+      applyTransform();
+    });
+    document.addEventListener("mouseup", function () {
+      if (!dragging) return;
+      dragging = false;
+      $zoomImg.style.transition = "";
+      setCursor();
     });
 
     $postBody.addEventListener("dblclick", function (e) {
@@ -250,8 +352,23 @@
       if ($img.classList.contains("img-ajax") && !$img.getAttribute("src")) return;
       $zoomImg.src = $img.currentSrc || $img.src;
       $zoomImg.alt = $img.alt || "";
+      resetZoom(); //换一张图时还原缩放
       $overlay.classList.add("is-open");
       $overlay.setAttribute("aria-hidden", "false");
+      measure();
+      //图片可能异步加载，加载完成后按真实尺寸重新校正边界
+      $zoomImg.onload = function () {
+        measure();
+        clampPos();
+        applyTransform();
+      };
+    });
+    //窗口尺寸变化时重新校正边界
+    window.addEventListener("resize", function () {
+      if (!$overlay.classList.contains("is-open")) return;
+      measure();
+      clampPos();
+      applyTransform();
     });
   }
   initImgLightbox();
