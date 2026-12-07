@@ -1,0 +1,1962 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta http-equiv="Cache-Control" content="no-transform">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="Hexo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <meta name="theme-version" content="1.0.0">
+    <meta name="root" content="/">
+    <link rel="dns-prefetch" href="https://cxxlog.github.io">
+    
+    <link rel="preconnect" href="https://giscus.app">
+    
+    
+    <link rel="preconnect" href="https://vercount.one">
+    
+    
+    <link rel="preload" as="image" href="/img/banner.jpg">
+    
+    <!--SEO-->
+
+<meta name="keywords" content="数学基础,机器学习" />
+
+
+<meta name="description" content="前言《机器学习的数学基础》（Mathematics for Machine Learning，Marc Peter Deisenroth &#x2F; A. Aldo Faisal &#x2F;..." />
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+<title>
+    
+    《机器学习的数学基础》全书内容提炼总结 |
+    
+    Hexo
+</title>
+
+<link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+
+
+<link rel="icon" href="/favicon.ico">
+
+    
+
+
+<link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
+<link rel="stylesheet" href="/css/style.css?rev=mxd2i0nl.css">
+
+    
+
+<meta name="generator" content="Hexo 6.2.0"></head>
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+<body>
+    <header class="main-header"  style="background-image:url(
+    /img/banner.jpg)"
+     >
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title='cxx'>
+            <img src="/img/avatar.jpg" alt="logo头像" class="img-responsive center-block">
+        </a>
+        <div class="branding">
+            <!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+            <img src="/img/branding.png" alt="Snippet 博客主题" class="img-responsive center-block">
+            
+        </div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed pull-right" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                        <span class="sr-only"></span>
+                        <i class="fa fa-bars"></i>
+                    </span>
+                    <a class="navbar-brand" href="https://cxxlog.github.io">
+                        Hexo</a>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/"><i class="fa "></i>
+                                首页</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/archives/"><i class="fa "></i>
+                                时间轴</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/guestbook/"><i class="fa "></i>
+                                留言</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="《机器学习的数学基础》全书内容提炼总结">
+            
+            《机器学习的数学基础》全书内容提炼总结
+            
+        </h1>
+        <div class="post-meta">
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <a class="category-link" href="/categories/AI/">AI</a>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            <a class="tag-none-link" href="/tags/%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80/" rel="tag">数学基础</a> <a class="tag-none-link" href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/" rel="tag">机器学习</a>
+            
+        </span>
+    </span>
+    
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">
+            2026/12/07</span>
+    </span>
+    
+    <span class="fa-wrap">
+        <i class="fa fa-eye"></i>
+        <span id="busuanzi_value_page_pv"></span>
+    </span>
+    
+    
+</div>
+        
+        
+    </div>
+    
+    <div class="post-body post-content">
+        <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>《机器学习的数学基础》（Mathematics for Machine Learning，Marc Peter Deisenroth &#x2F; A. Aldo Faisal &#x2F; Cheng Soon Ong 著，机械工业出版社 2024 年中文版）是学机器学习之前补数学的那本书。纯数学书不讲这些数学在机器学习里怎么用，机器学习书又默认你已经会了，这本书补的就是中间的空档。</p>
+<p>全书分两部分：</p>
+<ul>
+<li>第一部分（第 1～7 章）讲数学：线性代数、解析几何、矩阵分解、向量微积分、概率和分布、连续优化。</li>
+<li>第二部分（第 8～12 章）用前面的数学推导四个经典方法：线性回归、主成分分析、高斯混合模型、支持向量机。</li>
+</ul>
+<p>四个方法各自用到哪些章节：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>主要用到的数学</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性回归（第 9 章）</td>
+<td>内积与正交投影、梯度、高斯分布、最大似然</td>
+</tr>
+<tr>
+<td>主成分分析（第 10 章）</td>
+<td>特征值与特征向量、奇异值分解</td>
+</tr>
+<tr>
+<td>高斯混合模型（第 11 章）</td>
+<td>高斯分布、贝叶斯定理、拉格朗日乘子</td>
+</tr>
+<tr>
+<td>支持向量机（第 12 章）</td>
+<td>范数、内积、约束优化、凸优化</td>
+</tr>
+</tbody></table>
+<p>本书英文原版在作者网站免费：<a target="_blank" rel="noopener" href="https://mml-book.github.io/">https://mml-book.github.io</a></p>
+<p><strong>本文约定：</strong></p>
+<ul>
+<li>博客不渲染数学公式，公式写在行内代码或代码块里。<code>Aᵀ</code> 表示转置，<code>A⁻¹</code> 表示逆，<code>⟨x, y⟩</code> 表示内积，<code>‖x‖</code> 表示范数。</li>
+<li>向量默认是列向量，数据集中的每个样本是一个向量。</li>
+</ul>
+<br/>
+
+<h1 id="第一部分-数学基础"><a href="#第一部分-数学基础" class="headerlink" title="第一部分 数学基础"></a>第一部分 数学基础</h1><h1 id="第1章-引言与动机"><a href="#第1章-引言与动机" class="headerlink" title="第1章 引言与动机"></a>第1章 引言与动机</h1><h2 id="1-1-寻找直观的词语"><a href="#1-1-寻找直观的词语" class="headerlink" title="1.1 寻找直观的词语"></a>1.1 寻找直观的词语</h2><p>理解一个数学概念，要同时抓住三样东西，缺一个都不算真正学会：</p>
+<ul>
+<li><strong>直觉</strong>：它为什么说得通，能不能用大白话或图讲出来。</li>
+<li><strong>概念</strong>：严格的数学定义，保证直觉在边界情况下不出错。</li>
+<li><strong>算法</strong>：具体怎么算，能不能写成程序。</li>
+</ul>
+<p>例子：用直线拟合一堆点。直觉是“找一条离所有点都最近的直线”，概念是“最小化误差的平方和”，算法是最小二乘法。只会算法不懂概念，换个场景就不会了；只靠直觉不讲概念，遇到特殊情况会算错。</p>
+<p>一个概念往往有好几种等价的说法，比如矩阵可逆、行列式不为零、秩等于 n 说的是同一件事。能在这些说法之间自由切换，才算把概念吃透了。</p>
+<h2 id="1-2-阅读本书的两种方法"><a href="#1-2-阅读本书的两种方法" class="headerlink" title="1.2 阅读本书的两种方法"></a>1.2 阅读本书的两种方法</h2><ul>
+<li>自底向上：先学第 1～7 章的数学，再学第 8～12 章。适合数学生疏、想把基础打牢的人。</li>
+<li>自顶向下：从第 8 章开始，遇到不会的数学再回头查前面。适合数学有底子、目标明确的人。</li>
+</ul>
+<p>第 8 章是全书的枢纽，前面所有数学在这里第一次被用到机器学习问题上。不管用哪种读法，每一章都建议把直觉、概念、算法三样都过一遍。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>学数学要三样一起抓：直觉、概念、算法。</li>
+<li>能在一个概念的几种等价说法之间切换，才算真正理解。</li>
+<li>数学生疏就自底向上读，第 8 章是数学和机器学习的接合点。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第2章-线性代数"><a href="#第2章-线性代数" class="headerlink" title="第2章 线性代数"></a>第2章 线性代数</h1><h2 id="2-1-线性方程组"><a href="#2-1-线性方程组" class="headerlink" title="2.1 线性方程组"></a>2.1 线性方程组</h2><ul>
+<li>一般形式是 <code>Ax = b</code>。<code>A</code> 是 m 行 n 列的系数矩阵，<code>x</code> 是 n 个未知数排成的向量，<code>b</code> 是 m 个常数排成的向量。</li>
+<li>“线性”指未知数都是一次的，没有相乘、平方、三角函数。很多看似不相关的问题最后都能化成这种形式，比如用多项式拟合数据、求几种食物怎么搭配才能满足营养需求。</li>
+<li>解方程组时关心三件事：有没有解；解是不是唯一的；解不唯一时所有解长什么样。答案由矩阵 <code>A</code> 的结构决定。</li>
+<li>几何上看，每个方程是一个超平面，方程组的解是这些超平面的交集。</li>
+</ul>
+<h2 id="2-2-矩阵"><a href="#2-2-矩阵" class="headerlink" title="2.2 矩阵"></a>2.2 矩阵</h2><h3 id="2-2-1-矩阵加法与乘法"><a href="#2-2-1-矩阵加法与乘法" class="headerlink" title="2.2.1 矩阵加法与乘法"></a>2.2.1 矩阵加法与乘法</h3><ul>
+<li><p>矩阵是按行列排列的数表，形状记作 m × n。只有一列的矩阵叫列向量，本书向量都写成列向量。</p>
+</li>
+<li><p>加法：形状必须相同，对应位置相加。</p>
+</li>
+<li><p>乘法 <code>C = AB</code>：<code>A</code> 的列数必须等于 <code>B</code> 的行数，<code>C</code> 的第 i 行第 j 列等于 <code>A</code> 的第 i 行和 <code>B</code> 的第 j 列的点积：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">c_ij = Σ_k a_ik · b_kj</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>乘法满足结合律 <code>(AB)C = A(BC)</code>，对加法满足分配律，但一般不满足交换律 <code>AB ≠ BA</code>。</p>
+</li>
+<li><p>单位矩阵 <code>I</code>：主对角线是 1，其余是 0，满足 <code>AI = IA = A</code>。</p>
+</li>
+<li><p><code>Ax</code> 有两种读法。按列看，结果是 <code>A</code> 的各列以 <code>x</code> 的分量为系数做线性组合；按行看，结果的第 i 个分量是 <code>A</code> 第 i 行和 <code>x</code> 的点积。</p>
+</li>
+</ul>
+<h3 id="2-2-2-逆和转置"><a href="#2-2-2-逆和转置" class="headerlink" title="2.2.2 逆和转置"></a>2.2.2 逆和转置</h3><ul>
+<li><p>行数等于列数的矩阵叫方阵。方阵 <code>A</code> 的逆 <code>A⁻¹</code> 满足 <code>AA⁻¹ = I = A⁻¹A</code>。</p>
+</li>
+<li><p>有逆的矩阵叫可逆矩阵，也叫非奇异矩阵或正则矩阵；没有逆的叫奇异矩阵。逆如果存在就唯一。</p>
+</li>
+<li><p><code>(AB)⁻¹ = B⁻¹A⁻¹</code>，注意顺序要反过来。</p>
+</li>
+<li><p>实际计算中一般不显式求逆，求逆既慢又不稳定，通常是直接解方程组。</p>
+</li>
+<li><p>转置 <code>Aᵀ</code>：把行和列互换，<code>(Aᵀ)_ij = A_ji</code>。常用性质：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(AB)ᵀ = BᵀAᵀ      (A + B)ᵀ = Aᵀ + Bᵀ      (Aᵀ)ᵀ = A      (Aᵀ)⁻¹ = (A⁻¹)ᵀ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>等于自己转置的矩阵叫对称矩阵，即 <code>A = Aᵀ</code>。对称矩阵的逆也是对称的。</p>
+</li>
+</ul>
+<h3 id="2-2-3-标量乘法"><a href="#2-2-3-标量乘法" class="headerlink" title="2.2.3 标量乘法"></a>2.2.3 标量乘法</h3><ul>
+<li>数 <code>λ</code> 乘矩阵 <code>A</code>，就是每个元素都乘 <code>λ</code>。它和矩阵加法、矩阵乘法都满足结合律和分配律。</li>
+</ul>
+<h3 id="2-2-4-线性方程组的简洁表示"><a href="#2-2-4-线性方程组的简洁表示" class="headerlink" title="2.2.4 线性方程组的简洁表示"></a>2.2.4 线性方程组的简洁表示</h3><ul>
+<li>有了矩阵乘法，整个方程组可以写成 <code>Ax = b</code> 一个式子。“行乘列”这条规则就是为此设计的。</li>
+</ul>
+<h2 id="2-3-解线性方程组"><a href="#2-3-解线性方程组" class="headerlink" title="2.3 解线性方程组"></a>2.3 解线性方程组</h2><h3 id="2-3-1-特解和通解"><a href="#2-3-1-特解和通解" class="headerlink" title="2.3.1 特解和通解"></a>2.3.1 特解和通解</h3><ul>
+<li>如果 <code>Ax₁ = b</code>，<code>x₁</code> 叫特解。如果 <code>x_h</code> 满足 <code>Ax_h = 0</code>，那么 <code>x₁ + x_h</code> 也是原方程组的解。</li>
+<li>所以通解 &#x3D; 特解 + 齐次方程组（<code>Ax = 0</code>）的通解。</li>
+<li>齐次方程组永远有零解。求解分两步：先找一个特解，再找 <code>Ax = 0</code> 的全部解，最后加起来。</li>
+</ul>
+<h3 id="2-3-2-初等变换"><a href="#2-3-2-初等变换" class="headerlink" title="2.3.2 初等变换"></a>2.3.2 初等变换</h3><ul>
+<li>三种初等变换：交换两行；某一行乘一个非零常数；某一行的倍数加到另一行。</li>
+<li>初等变换不改变方程组的解。做法是把 <code>A</code> 和 <code>b</code> 拼成增广矩阵，用初等变换逐步消元（高斯消元法），把它化成阶梯形，再从下往上回代求解。</li>
+</ul>
+<h3 id="2-3-3-1-技巧"><a href="#2-3-3-1-技巧" class="headerlink" title="2.3.3 -1 技巧"></a>2.3.3 -1 技巧</h3><ul>
+<li><p>对增广矩阵做行变换，化成下面的形式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[A | b]  →  [ I  C ]</span><br><span class="line">            [ 0  0 ]</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>这时矩阵 <code>B = [-C; I]</code> 的每一列都是 <code>Ax = 0</code> 的解，也就是齐次方程组解空间的一组基。</p>
+</li>
+<li><p>同时 <code>-C</code> 的每一列满足 <code>A(-c_i) = b</code>，每个都是原方程组的一个特解。一次行变换，特解和齐次解就都拿到了。</p>
+</li>
+</ul>
+<h3 id="2-3-4-求解线性方程组的算法"><a href="#2-3-4-求解线性方程组的算法" class="headerlink" title="2.3.4 求解线性方程组的算法"></a>2.3.4 求解线性方程组的算法</h3><ul>
+<li><p>完整流程：</p>
+<ol>
+<li>写出增广矩阵。</li>
+<li>用初等变换化成行阶梯形。如果出现“左边全 0、右边不为 0”的行，方程组无解。</li>
+<li>继续化成行最简形，读出一个特解和齐次解的基。</li>
+<li>写出通解。</li>
+</ol>
+</li>
+<li><p>实际项目里直接调库，比如 NumPy 的 <code>numpy.linalg.solve</code>。</p>
+</li>
+</ul>
+<h2 id="2-4-向量空间"><a href="#2-4-向量空间" class="headerlink" title="2.4 向量空间"></a>2.4 向量空间</h2><h3 id="2-4-1-群"><a href="#2-4-1-群" class="headerlink" title="2.4.1 群"></a>2.4.1 群</h3><ul>
+<li>群是一个集合加上一种运算，满足四条：运算结果还在集合里（封闭）；满足结合律；有单位元；每个元素有逆元。</li>
+<li>整数的加法是一个群，单位元是 0。实数去掉 0 之后的乘法也是一个群。</li>
+<li>满足交换律的群叫阿贝尔群。向量的加法就是阿贝尔群。</li>
+</ul>
+<h3 id="2-4-2-向量空间"><a href="#2-4-2-向量空间" class="headerlink" title="2.4.2 向量空间"></a>2.4.2 向量空间</h3><ul>
+<li>向量空间由两部分组成：一个做加法的阿贝尔群，再加上“数乘”（实数乘向量）。</li>
+<li>加法和数乘合起来要满足八条规则：加法封闭、结合律、零向量、负向量、数乘封闭、数乘对向量加法的分配律、数乘对标量加法的分配律、<code>1 · x = x</code>。</li>
+<li>最常见的向量空间是 <code>Rⁿ</code>，即 n 个实数排成的向量的集合。</li>
+</ul>
+<h3 id="2-4-3-向量子空间"><a href="#2-4-3-向量子空间" class="headerlink" title="2.4.3 向量子空间"></a>2.4.3 向量子空间</h3><ul>
+<li>向量空间里如果有一块自己也是向量空间（对加法和数乘封闭），就叫子空间。子空间一定包含零向量。</li>
+<li>在 <code>R³</code> 里，过原点的直线和平面是子空间，不过原点的直线和平面不是。</li>
+<li>两个子空间的交集还是子空间，并集一般不是。</li>
+</ul>
+<h2 id="2-5-线性无关"><a href="#2-5-线性无关" class="headerlink" title="2.5 线性无关"></a>2.5 线性无关</h2><ul>
+<li>把几个向量各自乘一个数再加起来，得到的结果叫线性组合。</li>
+<li>如果只有“系数全为 0”才能让组合结果等于零向量，这组向量就线性无关。否则叫线性相关，此时其中至少有一个向量能由其余向量表示出来。</li>
+<li>判断方法：把向量拼成矩阵，如果它的秩等于向量个数，就线性无关；也可以直接看齐次方程组是否只有零解。</li>
+<li>单个非零向量线性无关。只要一组向量里有零向量，这组向量一定线性相关。</li>
+<li>直观理解：线性无关的向量组里没有多余的信息，每个向量都提供了其他向量给不了的方向。</li>
+</ul>
+<h2 id="2-6-基与秩"><a href="#2-6-基与秩" class="headerlink" title="2.6 基与秩"></a>2.6 基与秩</h2><h3 id="2-6-1-生成集与基"><a href="#2-6-1-生成集与基" class="headerlink" title="2.6.1 生成集与基"></a>2.6.1 生成集与基</h3><ul>
+<li>一组向量的所有线性组合构成的集合，叫这组向量的生成空间（张成）。</li>
+<li>基是既能生成整个空间、自身又线性无关的向量组。同一个空间的基可以有很多组，但每组里向量的个数都相同，这个数就是空间的维数。</li>
+<li><code>Rⁿ</code> 的标准基是 <code>e₁, ..., eₙ</code>，每个向量只有一个位置是 1，其余是 0。</li>
+<li>判断基的两个捷径：n 个线性无关的向量一定是 <code>Rⁿ</code> 的基；能生成 <code>Rⁿ</code> 的 n 个向量也一定是基。</li>
+</ul>
+<h3 id="2-6-2-秩"><a href="#2-6-2-秩" class="headerlink" title="2.6.2 秩"></a>2.6.2 秩</h3><ul>
+<li>矩阵的秩是它里面线性无关列向量的最大个数，同时也等于线性无关行向量的最大个数。列秩等于行秩。</li>
+<li><code>rank(A) = rank(Aᵀ)</code>，秩不超过行数和列数中较小的那个。秩达到了这个上限就叫满秩。</li>
+<li>秩和解方程的关系：<code>Ax = b</code> 有解，当且仅当 <code>rank(A) = rank([A | b])</code>。</li>
+</ul>
+<h2 id="2-7-线性映射"><a href="#2-7-线性映射" class="headerlink" title="2.7 线性映射"></a>2.7 线性映射</h2><ul>
+<li><p>映射就是函数。单射：不同的输入得到不同的输出。满射：每个输出都有输入对应。双射：既是单射又是满射。</p>
+</li>
+<li><p>线性映射是保持加法和数乘的映射：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Φ(x + y) = Φ(x) + Φ(y)        Φ(λx) = λΦ(x)</span><br></pre></td></tr></table></figure>
+
+<p>两条合起来等价于 <code>Φ(Σ λᵢxᵢ) = Σ λᵢΦ(xᵢ)</code>。</p>
+</li>
+<li><p>两个线性映射的复合还是线性映射。</p>
+</li>
+</ul>
+<h3 id="2-7-1-线性映射的矩阵表示"><a href="#2-7-1-线性映射的矩阵表示" class="headerlink" title="2.7.1 线性映射的矩阵表示"></a>2.7.1 线性映射的矩阵表示</h3><ul>
+<li>选定一组基之后，每个线性映射都对应唯一一个矩阵，<code>Φ(x) = A_Φ x</code>。</li>
+<li>这个矩阵的第 j 列，就是第 j 个基向量经过映射后的坐标。</li>
+<li>缩放、旋转、镜像、投影都是线性映射，都能用矩阵表示。</li>
+</ul>
+<h3 id="2-7-2-基变换"><a href="#2-7-2-基变换" class="headerlink" title="2.7.2 基变换"></a>2.7.2 基变换</h3><ul>
+<li><p>同一个向量，换一组基，坐标就变了。设旧基拼成矩阵 <code>B</code>，新基拼成矩阵 <code>B̃</code>，则同一向量的两组坐标满足：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">x = B e = B̃ ẽ    →    ẽ = B̃⁻¹ B e</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>线性映射的矩阵也会跟着变。<code>T = B̃⁻¹B</code> 是过渡矩阵，新坐标下的矩阵是 <code>Ã = T⁻¹AT</code>，这叫相似变换。</p>
+</li>
+</ul>
+<h3 id="2-7-3-象与核"><a href="#2-7-3-象与核" class="headerlink" title="2.7.3 象与核"></a>2.7.3 象与核</h3><ul>
+<li><p>象（也叫值域）是所有输入经过映射后得到的结果的集合，记作 <code>Im(Φ)</code>。</p>
+</li>
+<li><p>核（也叫零空间）是被映射成零向量的那些输入，记作 <code>ker(Φ)</code>。</p>
+</li>
+<li><p>核是原空间的子空间，象是目标空间的子空间。</p>
+</li>
+<li><p>秩-零化度定理：核的维数 + 象的维数 &#x3D; 原空间的维数。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dim(ker Φ) + dim(Im Φ) = dim(V)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>一个线性映射是单射，当且仅当它的核只有零向量。</p>
+</li>
+<li><p>落到方程组上：<code>Ax = b</code> 有解等价于 <code>b</code> 在 <code>A</code> 的象里；解唯一等价于 <code>A</code> 的核只有零向量。</p>
+</li>
+</ul>
+<h2 id="2-8-仿射空间"><a href="#2-8-仿射空间" class="headerlink" title="2.8 仿射空间"></a>2.8 仿射空间</h2><h3 id="2-8-1-仿射子空间"><a href="#2-8-1-仿射子空间" class="headerlink" title="2.8.1 仿射子空间"></a>2.8.1 仿射子空间</h3><ul>
+<li>把一个子空间整体平移一个向量 <code>x₀</code>，得到 <code>L = x₀ + U</code>，叫仿射子空间。</li>
+<li><code>R³</code> 里的例子：点是 0 维的，直线是 1 维的，平面是 2 维的。</li>
+<li>不过原点的直线和平面不是子空间，但是仿射子空间。区别就在于是否被平移过。</li>
+</ul>
+<h3 id="2-8-2-仿射映射"><a href="#2-8-2-仿射映射" class="headerlink" title="2.8.2 仿射映射"></a>2.8.2 仿射映射</h3><ul>
+<li>仿射映射是线性映射再加一个平移：<code>Φ(x) = Ax + b</code>。</li>
+<li>神经网络里“全连接层”做的就是这个计算。</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>线性方程组 <code>Ax = b</code> 的通解 &#x3D; 特解 + 齐次方程组的通解。</li>
+<li>线性无关的向量里没有多余的方向。基是线性无关的生成集，基里向量的个数就是维数。</li>
+<li>秩是线性无关列（行）向量的最大个数。<code>Ax = b</code> 有解当且仅当 <code>rank(A) = rank([A | b])</code>。</li>
+<li>线性映射选定基之后就是一个矩阵。核是被映射成 0 的输入，象是所有输出。</li>
+<li>子空间平移之后是仿射子空间。仿射映射 &#x3D; 线性映射 + 平移。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第3章-解析几何"><a href="#第3章-解析几何" class="headerlink" title="第3章 解析几何"></a>第3章 解析几何</h1><h2 id="3-1-范数"><a href="#3-1-范数" class="headerlink" title="3.1 范数"></a>3.1 范数</h2><ul>
+<li><p>向量的长度叫范数，记作 <code>‖x‖</code>。一个函数要成为范数，要满足四条：非负；只有零向量的范数是 0；三角不等式 <code>‖x + y‖ ≤ ‖x‖ + ‖y‖</code>；<code>‖λx‖ = |λ| ‖x‖</code>。</p>
+</li>
+<li><p>常用的范数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ℓ₁ 范数（曼哈顿距离）：‖x‖₁ = |x₁| + ... + |xₙ|</span><br><span class="line">ℓ₂ 范数（欧几里得距离）：‖x‖₂ = √(x₁² + ... + xₙ²)</span><br><span class="line">ℓ∞ 范数：‖x‖∞ = maxᵢ |xᵢ|</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>长度为 1 的向量叫单位向量，任何非零向量除以自己的长度就得到单位向量。</p>
+</li>
+</ul>
+<h2 id="3-2-内积"><a href="#3-2-内积" class="headerlink" title="3.2 内积"></a>3.2 内积</h2><h3 id="3-2-1-点积"><a href="#3-2-1-点积" class="headerlink" title="3.2.1 点积"></a>3.2.1 点积</h3><ul>
+<li><p>两个向量的点积：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xᵀy = Σᵢ xᵢyᵢ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>性质：双线性、对称（<code>xᵀy = yᵀx</code>）、正定（<code>xᵀx ≥ 0</code>，只有零向量等于 0）。</p>
+</li>
+<li><p>点积和长度的关系：<code>xᵀx = ‖x‖²</code>。</p>
+</li>
+<li><p>点积和角度的关系：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">xᵀy = ‖x‖ ‖y‖ cos ω</span><br></pre></td></tr></table></figure>
+
+<p>结果为正是锐角，为 0 是直角，为负是钝角。</p>
+</li>
+<li><p>点积的直观理解：<code>xᵀy</code> 等于 <code>x</code> 在 <code>y</code> 方向上投影的长度乘以 <code>‖y‖</code>。大模型里“用向量点积衡量两个词的相似度”，依据就是这一条。</p>
+</li>
+</ul>
+<h3 id="3-2-2-一般内积"><a href="#3-2-2-一般内积" class="headerlink" title="3.2.2 一般内积"></a>3.2.2 一般内积</h3><ul>
+<li>点积是内积的一种。一般内积是满足对称、双线性、正定三条的二元函数，记作 <code>⟨x, y⟩</code>。</li>
+<li>定义了内积的向量空间叫内积空间。</li>
+<li>同一个空间可以定义不同的内积，比如 <code>⟨x, y⟩ = xᵀAy</code>，只要 <code>A</code> 对称正定。</li>
+</ul>
+<h3 id="3-2-3-对称正定矩阵"><a href="#3-2-3-对称正定矩阵" class="headerlink" title="3.2.3 对称正定矩阵"></a>3.2.3 对称正定矩阵</h3><ul>
+<li>对称正定矩阵：<code>A = Aᵀ</code>，并且对所有非零向量 <code>x</code> 有 <code>xᵀAx &gt; 0</code>。把大于改成大于等于，就是对称半正定矩阵。</li>
+<li><code>⟨x, y⟩ = xᵀAy</code> 能成为内积，当且仅当 <code>A</code> 对称正定。</li>
+<li>对称正定矩阵的性质：一定可逆，行列式大于 0；对角线元素都是正数；可以写成 <code>A = BᵀB</code>，其中 <code>B</code> 满秩。</li>
+<li>对称半正定矩阵的秩，等于它正特征值的个数。</li>
+</ul>
+<h2 id="3-3-长度和距离"><a href="#3-3-长度和距离" class="headerlink" title="3.3 长度和距离"></a>3.3 长度和距离</h2><ul>
+<li>内积可以定义长度：<code>‖x‖ = √⟨x, x⟩</code>。</li>
+<li>两个点的距离用它们之差的长度表示：<code>d(x, y) = ‖x − y‖</code>。</li>
+<li>距离要满足：非负；两点相同时为 0；对称；三角不等式。换一种范数，就得到一种新的距离。</li>
+</ul>
+<h2 id="3-4-角度和正交性"><a href="#3-4-角度和正交性" class="headerlink" title="3.4 角度和正交性"></a>3.4 角度和正交性</h2><ul>
+<li><p>两个非零向量的夹角：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">cos ω = ⟨x, y⟩ / (‖x‖ ‖y‖)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>内积为 0 时两个向量正交，记作 <code>x ⊥ y</code>。正交且长度都为 1，叫标准正交。</p>
+</li>
+</ul>
+<h2 id="3-5-标准正交基"><a href="#3-5-标准正交基" class="headerlink" title="3.5 标准正交基"></a>3.5 标准正交基</h2><ul>
+<li>标准正交基是一组两两正交、长度都为 1 的基向量。标准基 <code>e₁, ..., eₙ</code> 就是一组。</li>
+<li>用标准正交基的好处是坐标计算简单：第 i 个坐标就是 <code>bᵢᵀx</code>，不需要解方程。</li>
+<li>把标准正交基拼成矩阵 <code>Q</code>，它满足 <code>QᵀQ = I</code>，也就是 <code>Q⁻¹ = Qᵀ</code>。这样的矩阵叫正交矩阵。</li>
+</ul>
+<h2 id="3-6-正交补"><a href="#3-6-正交补" class="headerlink" title="3.6 正交补"></a>3.6 正交补</h2><ul>
+<li><p>子空间 <code>U</code> 的正交补 <code>U⊥</code>，是所有和 <code>U</code> 里每个向量都正交的向量组成的集合。</p>
+</li>
+<li><p><code>U⊥</code> 本身也是子空间。并且：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dim U + dim U⊥ = dim V        U ∩ U⊥ = &#123;0&#125;</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>整个空间可以拆成 <code>U</code> 和 <code>U⊥</code> 的和，即任何向量都能唯一地分解为“<code>U</code> 中一个 + <code>U⊥</code> 中一个”。</p>
+</li>
+<li><p><code>R³</code> 里的例子：一个平面的正交补是它的法向量所在的直线。</p>
+</li>
+</ul>
+<h2 id="3-7-函数内积"><a href="#3-7-函数内积" class="headerlink" title="3.7 函数内积"></a>3.7 函数内积</h2><ul>
+<li><p>向量不一定是数字列表，只要能相加、能数乘、能定义内积就行。函数也可以当成向量。</p>
+</li>
+<li><p>两个函数的内积常用积分定义：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">⟨u, v⟩ = ∫ u(t) v(t) dt</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>多项式 <code>1, x, x², ...</code> 可以看成一组基，一个多项式就是这组基的线性组合。此时多项式和向量没有本质区别。</p>
+</li>
+</ul>
+<h2 id="3-8-正交投影"><a href="#3-8-正交投影" class="headerlink" title="3.8 正交投影"></a>3.8 正交投影</h2><ul>
+<li>投影要解决的问题：给定点 <code>x</code> 和一个子空间 <code>U</code>，在 <code>U</code> 里找到离 <code>x</code> 最近的点。这个点就是投影 <code>π_U(x)</code>。</li>
+<li>投影是机器学习里用得最多的工具之一：降维、最小二乘、分离信号都要用到。</li>
+</ul>
+<h3 id="3-8-1-一维子空间（线）的投影"><a href="#3-8-1-一维子空间（线）的投影" class="headerlink" title="3.8.1 一维子空间（线）的投影"></a>3.8.1 一维子空间（线）的投影</h3><ul>
+<li><p>设 <code>U</code> 是由向量 <code>b</code> 张成的直线，则：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">π_U(x) = (bᵀx / bᵀb) · b</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>写成矩阵形式 <code>π_U(x) = Px</code>，投影矩阵是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P = bbᵀ / (bᵀb)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>投影矩阵有两个性质：对称（<code>P = Pᵀ</code>）；幂等（<code>P² = P</code>），因为投影一次之后再投影还是它自己。</p>
+</li>
+<li><p>投影之后，<code>x</code> 和投影点之间的差 <code>x − π_U(x)</code> 与 <code>U</code> 垂直。</p>
+</li>
+</ul>
+<h3 id="3-8-2-投影到一般子空间上"><a href="#3-8-2-投影到一般子空间上" class="headerlink" title="3.8.2 投影到一般子空间上"></a>3.8.2 投影到一般子空间上</h3><ul>
+<li><p>设 <code>U</code> 由向量 <code>b₁, ..., b_m</code> 张成，把它们拼成矩阵 <code>B</code>，则：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">π_U(x) = B(BᵀB)⁻¹Bᵀx        P = B(BᵀB)⁻¹Bᵀ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>前提是这些向量线性无关，这时 <code>BᵀB</code> 才可逆。</p>
+</li>
+<li><p>如果用的是标准正交基，<code>BᵀB = I</code>，公式简化成 <code>π_U(x) = BBᵀx</code>。</p>
+</li>
+</ul>
+<h3 id="3-8-3-Gram-Schmidt-正交化"><a href="#3-8-3-Gram-Schmidt-正交化" class="headerlink" title="3.8.3 Gram-Schmidt 正交化"></a>3.8.3 Gram-Schmidt 正交化</h3><ul>
+<li><p>作用：把一组线性无关的向量改造成标准正交基。</p>
+</li>
+<li><p>做法：对每个向量，减去它在前面已经处理好的向量上的投影（剩下的部分就和它们正交了），再归一化成单位长度：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">u₂ = b₂ − π₁(b₂)      b̂₂ = u₂ / ‖u₂‖</span><br><span class="line">u₃ = b₃ − π₁(b₃) − π₂(b₃)      b̂₃ = u₃ / ‖u₃‖</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>依次处理完所有向量即可。这种直接的做法数值上不够稳定，实际计算中常用它的改进版本。</p>
+</li>
+</ul>
+<h3 id="3-8-4-在仿射子空间上的投影"><a href="#3-8-4-在仿射子空间上的投影" class="headerlink" title="3.8.4 在仿射子空间上的投影"></a>3.8.4 在仿射子空间上的投影</h3><ul>
+<li><p>仿射子空间 <code>L = x₀ + U</code> 被平移过，不能直接套子空间的公式。</p>
+</li>
+<li><p>做法：先把点平移回去，在子空间 <code>U</code> 上投影，再平移回来：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">π_L(x) = x₀ + π_U(x − x₀)</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h2 id="3-9-旋转"><a href="#3-9-旋转" class="headerlink" title="3.9 旋转"></a>3.9 旋转</h2><h3 id="3-9-1-在-R²-上旋转"><a href="#3-9-1-在-R²-上旋转" class="headerlink" title="3.9.1 在 R² 上旋转"></a>3.9.1 在 R² 上旋转</h3><ul>
+<li><p>把向量逆时针旋转角度 <code>θ</code> 的矩阵：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">R = [ cos θ  −sin θ ]</span><br><span class="line">    [ sin θ   cos θ ]</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>旋转不改变长度，所以 <code>RᵀR = I</code>；旋转也不翻转，所以 <code>det(R) = 1</code>。</p>
+</li>
+</ul>
+<h3 id="3-9-2-在-R³-上旋转"><a href="#3-9-2-在-R³-上旋转" class="headerlink" title="3.9.2 在 R³ 上旋转"></a>3.9.2 在 R³ 上旋转</h3><ul>
+<li>分别绕 x 轴、y 轴、z 轴旋转，各有一个旋转矩阵，形式和二维的一样，只是把旋转限制在某两个坐标组成的平面内，剩下的那个坐标不动。</li>
+<li>绕任意轴旋转，可以通过这些基本旋转的复合得到。</li>
+</ul>
+<h3 id="3-9-3-在-Rⁿ-上旋转"><a href="#3-9-3-在-Rⁿ-上旋转" class="headerlink" title="3.9.3 在 Rⁿ 上旋转"></a>3.9.3 在 Rⁿ 上旋转</h3><ul>
+<li>高维空间里的旋转是在任意两个坐标轴张成的平面内旋转，其余坐标不变，这叫 Givens 旋转。</li>
+<li>多个 Givens 旋转复合起来，可以在高维空间里实现复杂的旋转。</li>
+</ul>
+<h3 id="3-9-4-旋转的性质"><a href="#3-9-4-旋转的性质" class="headerlink" title="3.9.4 旋转的性质"></a>3.9.4 旋转的性质</h3><ul>
+<li>旋转是线性映射，对应的矩阵是正交矩阵，并且行列式为 1。</li>
+<li>旋转保持长度和角度不变，也就是保持内积不变。</li>
+<li>两个旋转的复合还是旋转。</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>范数衡量长度，内积同时衡量长度和角度：<code>xᵀy = ‖x‖ ‖y‖ cos ω</code>，内积为 0 即正交。</li>
+<li>对称正定矩阵 <code>A</code> 可以定义内积 <code>xᵀAy</code>。</li>
+<li>投影是在子空间里找离给定点最近的点，投影后的差向量与子空间正交。</li>
+<li>旋转矩阵是正交矩阵，行列式为 1，保持长度和角度不变。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第4章-矩阵分解"><a href="#第4章-矩阵分解" class="headerlink" title="第4章 矩阵分解"></a>第4章 矩阵分解</h1><p>把一个整数分解成质因数（<code>12 = 2 × 2 × 3</code>），很多问题会变简单。矩阵分解是同一个思路：把一个矩阵拆成几个简单矩阵的乘积。</p>
+<h2 id="4-1-行列式和迹"><a href="#4-1-行列式和迹" class="headerlink" title="4.1 行列式和迹"></a>4.1 行列式和迹</h2><ul>
+<li><p>只有方阵有行列式，记作 <code>det(A)</code> 或 <code>|A|</code>。</p>
+</li>
+<li><p>二阶和三阶的计算公式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">| a  b |         | a  b  c |</span><br><span class="line">| c  d | = ad − bc      | d  e  f | = a(ei − fh) − b(di − fg) + c(dh − eg)</span><br><span class="line">                  | g  h  i |</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>几何意义：行列式的绝对值，是以矩阵的列向量为边围成的图形（平行四边形、平行六面体）的体积。符号表示这些向量的朝向。</p>
+</li>
+<li><p><code>det(A) = 0</code> 当且仅当 <code>A</code> 是奇异矩阵（不可逆），也就是列向量线性相关。</p>
+</li>
+<li><p>常用性质：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">det(AB) = det(A) det(B)        det(Aᵀ) = det(A)        det(A⁻¹) = 1 / det(A)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>初等变换对行列式的影响：交换两行变号；某行乘 <code>λ</code>，行列式乘 <code>λ</code>；一行加另一行的倍数，不变。</p>
+</li>
+<li><p>迹是主对角线元素之和：<code>tr(A) = Σᵢ aᵢᵢ</code>。</p>
+</li>
+<li><p>迹的性质：<code>tr(AB) = tr(BA)</code>，并且相似变换不改变迹。</p>
+</li>
+<li><p>联系后面的特征值：行列式等于所有特征值的乘积，迹等于所有特征值的和。</p>
+</li>
+</ul>
+<h2 id="4-2-特征值和特征向量"><a href="#4-2-特征值和特征向量" class="headerlink" title="4.2 特征值和特征向量"></a>4.2 特征值和特征向量</h2><ul>
+<li><p>对于方阵 <code>A</code>，如果存在非零向量 <code>x</code> 和数 <code>λ</code> 满足：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Ax = λx</span><br></pre></td></tr></table></figure>
+
+<p><code>x</code> 就是特征向量，<code>λ</code> 是对应的特征值。</p>
+</li>
+<li><p>几何意义：矩阵作用在特征向量上，只把它拉长或缩短 <code>λ</code> 倍，方向不变。<code>λ &lt; 0</code> 时方向反向。</p>
+</li>
+<li><p>求法：把方程改写成 <code>(A − λI)x = 0</code>，它有非零解的条件是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">det(A − λI) = 0</span><br></pre></td></tr></table></figure>
+
+<p>这个方程叫特征方程，左边展开后是关于 <code>λ</code> 的 n 次多项式，n 阶矩阵恰好有 n 个特征值（把重根重复计算）。</p>
+</li>
+<li><p>例子：<code>A = [4 2; 1 3]</code> 的特征方程是 <code>λ² − 7λ + 10 = 0</code>，特征值是 2 和 5。</p>
+</li>
+<li><p>特征值可以是 0，此时 <code>A</code> 不可逆。特征向量不能是零向量。</p>
+</li>
+<li><p>一个特征向量乘以任何非零常数，仍然是同一个特征值的特征向量。</p>
+</li>
+<li><p>只有方阵才有特征值和特征向量。</p>
+</li>
+</ul>
+<h2 id="4-3-Cholesky-分解"><a href="#4-3-Cholesky-分解" class="headerlink" title="4.3 Cholesky 分解"></a>4.3 Cholesky 分解</h2><ul>
+<li><p>对于对称正定矩阵 <code>A</code>，可以唯一地分解成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">A = LLᵀ</span><br></pre></td></tr></table></figure>
+
+<p>其中 <code>L</code> 是下三角矩阵，并且对角线元素都是正数。</p>
+</li>
+<li><p>对称正定矩阵本身相当于“某个满秩矩阵和自己的转置相乘”，Cholesky 分解找的就是这个矩阵。</p>
+</li>
+<li><p>用途：</p>
+<ul>
+<li>求行列式：<code>det(A) = (det(L))²</code>，三角矩阵的行列式就是对角线元素之积。</li>
+<li>解方程组：分两步回代，比直接求逆快而且稳定。</li>
+<li>生成相关的随机样本：先用标准正态分布采样，再乘上 <code>L</code>。</li>
+</ul>
+</li>
+</ul>
+<h2 id="4-4-特征分解和对角化"><a href="#4-4-特征分解和对角化" class="headerlink" title="4.4 特征分解和对角化"></a>4.4 特征分解和对角化</h2><ul>
+<li><p>如果矩阵 <code>A</code> 有 n 个线性无关的特征向量，把它们拼成矩阵 <code>P</code>，对应的特征值放在对角矩阵 <code>D</code> 中，那么：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">A = PDP⁻¹</span><br></pre></td></tr></table></figure>
+
+<p>这叫特征分解，也叫对角化。</p>
+</li>
+<li><p>对角化的好处是计算矩阵的幂很方便：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Aᵏ = PDᵏP⁻¹</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>不是所有方阵都能对角化，条件是恰好有 n 个线性无关的特征向量。例如 <code>[1 1; 0 1]</code> 就不能。</p>
+</li>
+<li><p>特征值互不相同的矩阵一定可以对角化；反过来不成立，有重根也可能可以对角化。</p>
+</li>
+<li><p>对称矩阵一定可以对角化，而且可以选出一组标准正交的特征向量。这时 <code>P</code> 是正交矩阵，<code>P⁻¹ = Pᵀ</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">A = PDPᵀ</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h2 id="4-5-奇异值分解"><a href="#4-5-奇异值分解" class="headerlink" title="4.5 奇异值分解"></a>4.5 奇异值分解</h2><ul>
+<li><p>奇异值分解（SVD）对任意矩阵都成立，不要求是方阵。一个 m × n 的矩阵 <code>A</code> 可以分解成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">A = UΣVᵀ</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>U</code>：m × m 的正交矩阵，列向量叫左奇异向量。</li>
+<li><code>V</code>：n × n 的正交矩阵，列向量叫右奇异向量。</li>
+<li><code>Σ</code>：m × n 的矩阵，只有主对角线上有值，叫奇异值，按从大到小排列 <code>σ₁ ≥ σ₂ ≥ ... ≥ 0</code>。</li>
+</ul>
+</li>
+<li><p>奇异值和特征值的关系：奇异值是 <code>AᵀA</code> 的特征值的平方根；<code>V</code> 的列是 <code>AᵀA</code> 的特征向量，<code>U</code> 的列是 <code>AAᵀ</code> 的特征向量。</p>
+</li>
+</ul>
+<h3 id="4-5-1-SVD-的几何直观"><a href="#4-5-1-SVD-的几何直观" class="headerlink" title="4.5.1 SVD 的几何直观"></a>4.5.1 SVD 的几何直观</h3><ul>
+<li>任何矩阵变换都可以看成三步：先旋转（或翻转），再沿各个坐标轴分别缩放，最后再旋转（或翻转）。</li>
+<li>对应到分解式上，就是 <code>Vᵀ</code> 负责第一次旋转，<code>Σ</code> 负责缩放，<code>U</code> 负责第二次旋转。</li>
+<li>所以一个单位圆经过矩阵 <code>A</code> 变换后，得到的是一个椭圆，椭圆半轴的长短就是奇异值。</li>
+</ul>
+<h3 id="4-5-2-SVD-的构造"><a href="#4-5-2-SVD-的构造" class="headerlink" title="4.5.2 SVD 的构造"></a>4.5.2 SVD 的构造</h3><ul>
+<li><p>步骤：</p>
+<ol>
+<li>求 <code>AᵀA</code> 的特征值和特征向量，得到 <code>V</code> 和奇异值。</li>
+<li>对每个非零奇异值，用 <code>uᵢ = Avᵢ / σᵢ</code> 得到 <code>U</code> 的对应列。</li>
+<li>把 <code>U</code> 补充成完整的正交矩阵。</li>
+</ol>
+</li>
+<li><p>如果只保留 <code>U</code> 和 <code>V</code> 中与非零奇异值对应的那几列，得到的是紧凑形式的 SVD，省空间。</p>
+</li>
+</ul>
+<h3 id="4-5-3-特征分解与奇异值分解"><a href="#4-5-3-特征分解与奇异值分解" class="headerlink" title="4.5.3 特征分解与奇异值分解"></a>4.5.3 特征分解与奇异值分解</h3><ul>
+<li><p>对比：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>特征分解</th>
+<th>奇异值分解</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>适用对象</td>
+<td>方阵</td>
+<td>任意矩阵</td>
+</tr>
+<tr>
+<td>附加条件</td>
+<td>要有 n 个线性无关的特征向量</td>
+<td>无</td>
+</tr>
+<tr>
+<td>结果</td>
+<td>特征值可以是负数或复数</td>
+<td>奇异值一律是非负实数</td>
+</tr>
+</tbody></table>
+</li>
+<li><p>对称正定矩阵的奇异值就是它的特征值。对称矩阵的奇异值是特征值的绝对值。</p>
+</li>
+</ul>
+<h2 id="4-6-矩阵近似"><a href="#4-6-矩阵近似" class="headerlink" title="4.6 矩阵近似"></a>4.6 矩阵近似</h2><ul>
+<li><p>只保留前 k 个最大的奇异值，其余置 0，得到 <code>Aₖ</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Aₖ = σ₁u₁v₁ᵀ + ... + σₖuₖvₖᵀ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>Eckart-Young 定理：在所有秩不超过 k 的矩阵里，<code>Aₖ</code> 是和 <code>A</code> 最接近的那个。无论用谱范数还是 Frobenius 范数衡量，结论都成立。</p>
+</li>
+<li><p>这是图像压缩、推荐系统、主成分分析共同的数学基础：用一个低秩矩阵近似原矩阵，丢掉的只是次要的信息。</p>
+</li>
+</ul>
+<h2 id="4-7-矩阵发展史"><a href="#4-7-矩阵发展史" class="headerlink" title="4.7 矩阵发展史"></a>4.7 矩阵发展史</h2><ul>
+<li><p>矩阵按性质可以分成好几类，不同类适合不同的分解。书里给了一个判断顺序：</p>
+<ol>
+<li><code>A</code> 不是方阵：用 SVD。</li>
+<li><code>A</code> 是方阵，不是对称矩阵：如果有 n 个线性无关的特征向量，用特征分解。</li>
+<li><code>A</code> 是对称矩阵：如果正定，用 Cholesky 分解；否则用特征分解。</li>
+</ol>
+</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>行列式是体积，等于 0 表示不可逆，等于特征值之积。迹等于特征值之和。</li>
+<li>特征向量是矩阵作用后方向不变的向量，满足 <code>Ax = λx</code>。</li>
+<li>Cholesky 分解 <code>A = LLᵀ</code> 只适用于对称正定矩阵。</li>
+<li>特征分解只适用于能对角化的方阵，对称矩阵总可以。</li>
+<li>SVD 适用于任意矩阵：<code>A = UΣVᵀ</code>，等于“旋转、缩放、旋转”。只留前 k 个奇异值，得到最优的低秩近似。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第5章-向量微积分"><a href="#第5章-向量微积分" class="headerlink" title="第5章 向量微积分"></a>第5章 向量微积分</h1><h2 id="5-1-一元函数的微分"><a href="#5-1-一元函数的微分" class="headerlink" title="5.1 一元函数的微分"></a>5.1 一元函数的微分</h2><ul>
+<li><p>导数定义：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f′(x) = lim(h→0) [f(x + h) − f(x)] / h</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>几何意义是函数图像在该点的切线斜率，也可以理解为函数在这一点的瞬时变化率。</p>
+</li>
+<li><p>函数在某点可导，就一定在该点连续。反过来不成立。</p>
+</li>
+</ul>
+<h3 id="5-1-1-泰勒级数"><a href="#5-1-1-泰勒级数" class="headerlink" title="5.1.1 泰勒级数"></a>5.1.1 泰勒级数</h3><ul>
+<li><p>泰勒公式用多项式近似一个函数。在 <code>x₀</code> 附近：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f(x) ≈ f(x₀) + f′(x₀)(x − x₀) + f″(x₀)/2! · (x − x₀)² + ...</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>只取一次项，得到的直线就是切线，叫线性化。取的项越多，近似越精确。</p>
+</li>
+<li><p>例子：<code>sin x</code> 在 0 附近近似为 <code>x − x³/6 + ...</code>。</p>
+</li>
+</ul>
+<h3 id="5-1-2-求导法则"><a href="#5-1-2-求导法则" class="headerlink" title="5.1.2 求导法则"></a>5.1.2 求导法则</h3><ul>
+<li><p>四则求导：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(f + g)′ = f′ + g′        (fg)′ = f′g + fg′        (f/g)′ = (f′g − fg′) / g²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>链式法则：复合函数 <code>f(g(t))</code> 的导数是 <code>f′(g(t)) · g′(t)</code>，由外向内逐层相乘。</p>
+</li>
+</ul>
+<h2 id="5-2-偏微分和梯度"><a href="#5-2-偏微分和梯度" class="headerlink" title="5.2 偏微分和梯度"></a>5.2 偏微分和梯度</h2><h3 id="5-2-1-偏微分的基本法则"><a href="#5-2-1-偏微分的基本法则" class="headerlink" title="5.2.1 偏微分的基本法则"></a>5.2.1 偏微分的基本法则</h3><ul>
+<li><p>多元函数 <code>f(x₁, ..., xₙ)</code> 的偏导数，是只把其中一个变量当变量、其余当常数时求的导数，记作 <code>∂f/∂xᵢ</code>。</p>
+</li>
+<li><p>把所有偏导数排成一个向量，就是梯度：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">∇f = [ ∂f/∂x₁ , ... , ∂f/∂xₙ ]ᵀ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>梯度指向函数值上升最快的方向，梯度的长度表示上升的快慢。梯度方向与函数的等高线垂直。</p>
+</li>
+<li><p>梯度在每个位置都可能不同，所以它本身是一个向量值函数。</p>
+</li>
+</ul>
+<h3 id="5-2-2-链式法则"><a href="#5-2-2-链式法则" class="headerlink" title="5.2.2 链式法则"></a>5.2.2 链式法则</h3><ul>
+<li><p>多元函数的链式法则：如果 <code>y = f(g₁(t), ..., gₖ(t))</code>，那么：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">dy/dt = Σᵢ (∂f/∂gᵢ) · (dgᵢ/dt)    即    dy/dt = (∂f/∂g)ᵀ (dg/dt)</span><br></pre></td></tr></table></figure>
+
+<p>外层函数的梯度和内层函数的导数做内积。</p>
+</li>
+</ul>
+<h2 id="5-3-向量值函数的梯度"><a href="#5-3-向量值函数的梯度" class="headerlink" title="5.3 向量值函数的梯度"></a>5.3 向量值函数的梯度</h2><ul>
+<li><p>如果函数有多个输入、多个输出，<code>f: Rⁿ → Rᵐ</code>，那么偏导数一共有 m × n 个。把它们按“一个输出一行、一个输入一列”排成矩阵，叫雅可比矩阵：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Jᵢⱼ = ∂fᵢ/∂xⱼ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>雅可比矩阵的每一行，是一个输出分量对输入的梯度。</p>
+</li>
+<li><p>链式法则在雅可比矩阵上就是矩阵乘法：<code>∂(g ∘ f)/∂x = (∂g/∂f)(∂f/∂x)</code>。</p>
+</li>
+</ul>
+<h2 id="5-4-矩阵梯度"><a href="#5-4-矩阵梯度" class="headerlink" title="5.4 矩阵梯度"></a>5.4 矩阵梯度</h2><ul>
+<li><p>函数的自变量也可以是矩阵。函数对矩阵的梯度，是一个和这个矩阵形状相同的矩阵，每个位置是对应元素的偏导数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">(∂f/∂X)ᵢⱼ = ∂f/∂xᵢⱼ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>例子：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">∂(aᵀXb)/∂X = abᵀ        ∂(aᵀXᵀXa)/∂X = 2Xaaᵀ</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h2 id="5-5-梯度计算中的常用等式"><a href="#5-5-梯度计算中的常用等式" class="headerlink" title="5.5 梯度计算中的常用等式"></a>5.5 梯度计算中的常用等式</h2><ul>
+<li><p>常用的求导公式，可以直接查：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">∂(xᵀa)/∂x = a                  ∂(xᵀa)/∂xᵀ = aᵀ</span><br><span class="line">∂(aᵀx)/∂x = a                  ∂(aᵀx)/∂xᵀ = a</span><br><span class="line">∂(Ax)/∂x = Aᵀ                  ∂(xᵀA)/∂x = A</span><br><span class="line">∂(xᵀAx)/∂x = (A + Aᵀ)x         ∂(xᵀAx)/∂xᵀ = xᵀ(A + Aᵀ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>如果 <code>A</code> 对称，那么 <code>∂(xᵀAx)/∂x = 2Ax</code>。当 <code>A</code> 是单位矩阵时，就是 <code>∂(xᵀx)/∂x = 2x</code>。</p>
+</li>
+<li><p>注意“对 <code>x</code> 求导”和“对 <code>xᵀ</code> 求导”得到的形状不同，一个是列向量，一个是行向量。</p>
+</li>
+</ul>
+<h2 id="5-6-反向传播与自动微分"><a href="#5-6-反向传播与自动微分" class="headerlink" title="5.6 反向传播与自动微分"></a>5.6 反向传播与自动微分</h2><h3 id="5-6-1-深度网络中的梯度"><a href="#5-6-1-深度网络中的梯度" class="headerlink" title="5.6.1 深度网络中的梯度"></a>5.6.1 深度网络中的梯度</h3><ul>
+<li><p>神经网络是很多层函数的复合。训练网络，就是求损失函数对每一层参数的梯度。</p>
+</li>
+<li><p>反向传播就是链式法则从后往前逐层应用。流程分两步：</p>
+<ol>
+<li>正向传播：从输入开始逐层计算，保存每层的输出。</li>
+<li>反向传播：从损失开始，用后一层的梯度算前一层的梯度。</li>
+</ol>
+</li>
+<li><p>中间层的梯度会被后面各层反复用到，保存下来可以避免重复计算。</p>
+</li>
+</ul>
+<h3 id="5-6-2-自动微分"><a href="#5-6-2-自动微分" class="headerlink" title="5.6.2 自动微分"></a>5.6.2 自动微分</h3><ul>
+<li><p>手推复杂函数的梯度又麻烦又容易出错，所以让程序自动求导。自动微分算出来的是精确的导数，不是用微小增量做的数值近似。</p>
+</li>
+<li><p>三种做法的对比：</p>
+<table>
+<thead>
+<tr>
+<th>做法</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>手工推导</td>
+<td>容易出错</td>
+</tr>
+<tr>
+<td>符号微分</td>
+<td>先求出完整的导数表达式再代入，表达式会非常长</td>
+</tr>
+<tr>
+<td>数值微分</td>
+<td>用 <code>(f(x+h) − f(x)) / h</code> 近似，有舍入误差</td>
+</tr>
+</tbody></table>
+</li>
+<li><p>自动微分分两种模式：前向模式和反向模式。深度学习框架（PyTorch、TensorFlow 等）用的是反向模式，因为输入参数很多而输出（损失）只有一个时，反向模式一次就能算出所有参数的梯度。</p>
+</li>
+<li><p>PyTorch 里的 <code>loss.backward()</code> 做的就是这件事。</p>
+</li>
+</ul>
+<h2 id="5-7-高阶导数"><a href="#5-7-高阶导数" class="headerlink" title="5.7 高阶导数"></a>5.7 高阶导数</h2><ul>
+<li><p>导数的导数叫二阶导数，记作 <code>f″(x)</code>，反映曲线的弯曲程度：大于 0 是向上弯，小于 0 是向下弯。</p>
+</li>
+<li><p>多元函数的所有二阶偏导数排成矩阵，叫 Hessian 矩阵：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Hᵢⱼ = ∂²f / (∂xᵢ ∂xⱼ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>如果二阶偏导数连续，那么求导顺序可以交换，Hessian 矩阵是对称的。</p>
+</li>
+<li><p>Hessian 矩阵的用途：</p>
+<ul>
+<li>判断梯度为 0 的点是什么：正定是最小值点，负定是最大值点，正负不定是鞍点。</li>
+<li>构造牛顿法等二阶优化方法。</li>
+<li>多元泰勒展开的二次项。</li>
+</ul>
+</li>
+</ul>
+<h2 id="5-8-线性化和多元泰勒级数"><a href="#5-8-线性化和多元泰勒级数" class="headerlink" title="5.8 线性化和多元泰勒级数"></a>5.8 线性化和多元泰勒级数</h2><ul>
+<li><p>多元函数在 <code>x₀</code> 处的泰勒展开：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f(x) ≈ f(x₀) + (∇f(x₀))ᵀ(x − x₀) + ½ (x − x₀)ᵀ H (x − x₀) + ...</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>第一项是函数值，第二项是线性近似，第三项是曲率的修正。</p>
+</li>
+<li><p>只保留前两项就是多元函数的线性化。非线性函数只在局部好处理，机器学习里经常在当前点附近做线性化，再在近似后的函数上计算。</p>
+</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>梯度是所有偏导数排成的向量，指向上升最快的方向。</li>
+<li>多输入多输出函数的导数是雅可比矩阵，链式法则在雅可比矩阵上就是矩阵乘法。</li>
+<li>反向传播就是链式法则从后往前逐层计算，框架用反向模式的自动微分实现。</li>
+<li>Hessian 是二阶偏导数组成的矩阵，用来判断极值点的类型和做泰勒展开。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第6章-概率和分布"><a href="#第6章-概率和分布" class="headerlink" title="第6章 概率和分布"></a>第6章 概率和分布</h1><h2 id="6-1-概率空间的构造"><a href="#6-1-概率空间的构造" class="headerlink" title="6.1 概率空间的构造"></a>6.1 概率空间的构造</h2><h3 id="6-1-1-哲学问题"><a href="#6-1-1-哲学问题" class="headerlink" title="6.1.1 哲学问题"></a>6.1.1 哲学问题</h3><ul>
+<li><p>概率有两种解释：</p>
+<ul>
+<li>频率派：概率是重复试验很多次之后，事件发生的频率。</li>
+<li>贝叶斯派：概率是对某件事发生可能性的相信程度，可以随新信息更新。</li>
+</ul>
+</li>
+<li><p>两种解释下的数学计算完全相同，不同的只是对结果的解读。本书采用贝叶斯派的观点。</p>
+</li>
+</ul>
+<h3 id="6-1-2-概率和随机变量"><a href="#6-1-2-概率和随机变量" class="headerlink" title="6.1.2 概率和随机变量"></a>6.1.2 概率和随机变量</h3><ul>
+<li>概率空间由三部分组成：样本空间 <code>Ω</code>（所有可能结果）；事件集合 <code>A</code>（关心的事件）；概率测度 <code>P</code>（给每个事件一个概率）。</li>
+<li>概率测度满足三条：<code>P(A) ≥ 0</code>；<code>P(Ω) = 1</code>；互不相容的事件的概率可以直接相加。</li>
+<li>随机变量 <code>X</code> 是从样本空间到实数的映射。它本身是一个确定的函数，随机的是试验结果。</li>
+<li>取值只能是离散点（比如整数）的叫离散随机变量，取值连续的叫连续随机变量。</li>
+</ul>
+<h3 id="6-1-3-统计"><a href="#6-1-3-统计" class="headerlink" title="6.1.3 统计"></a>6.1.3 统计</h3><ul>
+<li>概率是正向的：知道模型，推算出现某个数据的可能性。</li>
+<li>统计是反向的：看到数据，反推它来自哪个模型。机器学习属于统计这一侧。</li>
+</ul>
+<h2 id="6-2-离散概率和连续概率"><a href="#6-2-离散概率和连续概率" class="headerlink" title="6.2 离散概率和连续概率"></a>6.2 离散概率和连续概率</h2><h3 id="6-2-1-离散概率"><a href="#6-2-1-离散概率" class="headerlink" title="6.2.1 离散概率"></a>6.2.1 离散概率</h3><ul>
+<li>离散随机变量每个取值的概率用概率质量函数描述：<code>p(x) = P(X = x)</code>。</li>
+<li>它满足：每个取值的概率非负；所有取值的概率加起来等于 1。</li>
+</ul>
+<h3 id="6-2-2-连续概率"><a href="#6-2-2-连续概率" class="headerlink" title="6.2.2 连续概率"></a>6.2.2 连续概率</h3><ul>
+<li><p>连续随机变量取任何一个精确值的概率都是 0，所以不能问“等于某个值的概率”，只能问“落在某个区间的概率”。</p>
+</li>
+<li><p>它用概率密度函数 <code>p(x)</code> 描述，落在区间 <code>[a, b]</code> 的概率是密度函数在这个区间上的积分：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(a ≤ X ≤ b) = ∫ₐᵇ p(x) dx</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>密度函数满足：非负；在整个实数轴上的积分等于 1。密度函数某一点的值可以大于 1，因为它不是概率。</p>
+</li>
+</ul>
+<h3 id="6-2-3-离散分布和连续分布的对比"><a href="#6-2-3-离散分布和连续分布的对比" class="headerlink" title="6.2.3 离散分布和连续分布的对比"></a>6.2.3 离散分布和连续分布的对比</h3><table>
+<thead>
+<tr>
+<th></th>
+<th>离散</th>
+<th>连续</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>描述工具</td>
+<td>概率质量函数</td>
+<td>概率密度函数</td>
+</tr>
+<tr>
+<td>单点概率</td>
+<td><code>P(X = x)</code> 可以大于 0</td>
+<td>恒为 0</td>
+</tr>
+<tr>
+<td>概率总和</td>
+<td>求和 <code>Σ</code></td>
+<td>积分 <code>∫</code></td>
+</tr>
+<tr>
+<td>期望</td>
+<td><code>Σ x p(x)</code></td>
+<td><code>∫ x p(x) dx</code></td>
+</tr>
+</tbody></table>
+<ul>
+<li>两者的规则是一一对应的，离散里的求和换成连续里的积分即可。</li>
+</ul>
+<h2 id="6-3-加法法则、乘法法则和贝叶斯定理"><a href="#6-3-加法法则、乘法法则和贝叶斯定理" class="headerlink" title="6.3 加法法则、乘法法则和贝叶斯定理"></a>6.3 加法法则、乘法法则和贝叶斯定理</h2><ul>
+<li><p>联合概率 <code>P(A, B)</code>：两件事同时发生的概率。边缘概率 <code>P(A)</code>：只看一件事的概率，可以由联合概率把另一件事的所有可能情况加起来得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(A) = Σᵦ P(A, B = b)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>加法法则就是上式，把求和换成积分就是连续的情况。</p>
+</li>
+<li><p>条件概率 <code>P(A | B)</code>：已知 <code>B</code> 发生时 <code>A</code> 发生的概率。乘法法则：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(A, B) = P(A | B) P(B) = P(B | A) P(A)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>由乘法法则直接得到贝叶斯定理：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(A | B) = P(B | A) P(A) / P(B)</span><br></pre></td></tr></table></figure>
+
+<p>用机器学习的说法：后验 &#x3D; 似然 × 先验 &#x2F; 证据。</p>
+</li>
+<li><p>例子：某种病的发病率是 1%，检测对病人 90% 呈阳性，对健康人 9% 会误报。一个人检测为阳性，真正患病的概率只有约 9%。直觉容易忽略“健康人占绝大多数”这个先验。</p>
+</li>
+</ul>
+<h2 id="6-4-概要统计量和独立性"><a href="#6-4-概要统计量和独立性" class="headerlink" title="6.4 概要统计量和独立性"></a>6.4 概要统计量和独立性</h2><h3 id="6-4-1-均值与方差"><a href="#6-4-1-均值与方差" class="headerlink" title="6.4.1 均值与方差"></a>6.4.1 均值与方差</h3><ul>
+<li><p>均值（期望）是随机变量取值的加权平均，权重是概率：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">E[X] = Σ x p(x)        E[X] = ∫ x p(x) dx</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>均值是线性的：<code>E[aX + b] = a E[X] + b</code>。</p>
+</li>
+<li><p>方差衡量取值偏离均值的程度：<code>Var[X] = E[(X − E[X])²]</code>。</p>
+</li>
+<li><p>方差的性质：<code>Var[aX] = a² Var[X]</code>；方差的平方根叫标准差。</p>
+</li>
+<li><p>两个随机变量的协方差衡量它们是否一起偏离均值：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Cov[X, Y] = E[(X − E[X])(Y − E[Y])]</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>多个随机变量的均值排成均值向量，两两协方差排成协方差矩阵。协方差矩阵是对称半正定矩阵，对角线上是各个变量的方差。</p>
+</li>
+</ul>
+<h3 id="6-4-2-经验均值与协方差"><a href="#6-4-2-经验均值与协方差" class="headerlink" title="6.4.2 经验均值与协方差"></a>6.4.2 经验均值与协方差</h3><ul>
+<li>手里只有有限的数据时，用样本均值估计均值，用样本协方差估计协方差。分母用 <code>N − 1</code> 而不是 <code>N</code>，得到的才是无偏估计。</li>
+</ul>
+<h3 id="6-4-3-方差的三种表达"><a href="#6-4-3-方差的三种表达" class="headerlink" title="6.4.3 方差的三种表达"></a>6.4.3 方差的三种表达</h3><ul>
+<li><p>方差有三种等价写法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Var[X] = E[(X − μ)²] = E[X²] − μ² = E[X²] − (E[X])²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>第三种在实际计算中最常用，只需要算 <code>X²</code> 的期望和 <code>X</code> 的期望。</p>
+</li>
+</ul>
+<h3 id="6-4-4-随机变量的求和与变换"><a href="#6-4-4-随机变量的求和与变换" class="headerlink" title="6.4.4 随机变量的求和与变换"></a>6.4.4 随机变量的求和与变换</h3><ul>
+<li><p>和的期望等于期望的和：<code>E[X + Y] = E[X] + E[Y]</code>，不要求两者独立。</p>
+</li>
+<li><p>和的方差：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Var[X + Y] = Var[X] + Var[Y] + 2 Cov[X, Y]</span><br></pre></td></tr></table></figure>
+
+<p>只有两者不相关时，和的方差才等于方差的和。</p>
+</li>
+<li><p>线性变换 <code>y = Ax + b</code> 之后：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">E[y] = Aμ + b        Cov[y] = AΣAᵀ</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h3 id="6-4-5-统计独立性"><a href="#6-4-5-统计独立性" class="headerlink" title="6.4.5 统计独立性"></a>6.4.5 统计独立性</h3><ul>
+<li>两个随机变量独立，意思是知道其中一个不影响另一个的概率，等价于 <code>P(X, Y) = P(X) P(Y)</code>。</li>
+<li>独立蕴含协方差为 0。反过来不成立：协方差为 0 只叫不相关，两个变量之间仍可能存在其他依赖关系。</li>
+</ul>
+<h3 id="6-4-6-随机变量的内积"><a href="#6-4-6-随机变量的内积" class="headerlink" title="6.4.6 随机变量的内积"></a>6.4.6 随机变量的内积</h3><ul>
+<li><p>随机变量之间也可以定义内积：<code>⟨X, Y⟩ = E[XY]</code>。</p>
+</li>
+<li><p>协方差等于去掉均值之后的内积：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Cov[X, Y] = E[XY] − E[X] E[Y]</span><br></pre></td></tr></table></figure></li>
+</ul>
+<h2 id="6-5-高斯分布"><a href="#6-5-高斯分布" class="headerlink" title="6.5 高斯分布"></a>6.5 高斯分布</h2><ul>
+<li><p>一元高斯分布（正态分布）由均值 <code>μ</code> 和方差 <code>σ²</code> 决定：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(x) = 1 / (√(2π) σ) · exp( −(x − μ)² / (2σ²) )</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>图像是钟形曲线，关于 <code>μ</code> 对称，<code>σ</code> 越大越扁平。取值落在 <code>μ ± σ</code>、<code>μ ± 2σ</code>、<code>μ ± 3σ</code> 之内的概率大约是 68%、95%、99.7%。</p>
+</li>
+<li><p>多元高斯分布由均值向量 <code>μ</code> 和协方差矩阵 <code>Σ</code> 决定：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(x) = 1 / ((2π)^(D/2) |Σ|^(1/2)) · exp( −½ (x − μ)ᵀ Σ⁻¹ (x − μ) )</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>高斯分布重要的原因：</p>
+<ul>
+<li>中心极限定理：很多独立的随机因素叠加，结果近似高斯分布。所以噪声通常用高斯分布建模。</li>
+<li>数学性质好：边缘分布、条件分布、线性变换之后都还是高斯分布，计算方便。</li>
+</ul>
+</li>
+</ul>
+<h3 id="6-5-1-高斯分布的边缘分布和条件分布是高斯分布"><a href="#6-5-1-高斯分布的边缘分布和条件分布是高斯分布" class="headerlink" title="6.5.1 高斯分布的边缘分布和条件分布是高斯分布"></a>6.5.1 高斯分布的边缘分布和条件分布是高斯分布</h3><ul>
+<li>如果联合分布 <code>p(x, y)</code> 是高斯分布，那么边缘分布 <code>p(x)</code> 和条件分布 <code>p(x | y)</code> 也都是高斯分布。</li>
+<li>把均值和协方差矩阵按 <code>x</code>、<code>y</code> 分块，就可以直接写出边缘分布和条件分布的均值与协方差。</li>
+</ul>
+<h3 id="6-5-2-高斯密度的乘积"><a href="#6-5-2-高斯密度的乘积" class="headerlink" title="6.5.2 高斯密度的乘积"></a>6.5.2 高斯密度的乘积</h3><ul>
+<li>两个高斯密度函数相乘，结果（归一化之前）的形状仍然是一个高斯密度函数。</li>
+<li>结果的精度（方差的倒数）等于两者精度之和，均值由两者按精度加权得到。</li>
+<li>直观理解：两个独立的测量结果合并之后，不确定性只会变小。</li>
+</ul>
+<h3 id="6-5-3-求和与线性变换"><a href="#6-5-3-求和与线性变换" class="headerlink" title="6.5.3 求和与线性变换"></a>6.5.3 求和与线性变换</h3><ul>
+<li>两个独立的高斯随机变量相加，结果还是高斯分布，均值相加，方差也相加。</li>
+<li>高斯随机变量经过线性变换 <code>Ax + b</code>，结果还是高斯分布。</li>
+</ul>
+<h3 id="6-5-4-多元高斯分布抽样"><a href="#6-5-4-多元高斯分布抽样" class="headerlink" title="6.5.4 多元高斯分布抽样"></a>6.5.4 多元高斯分布抽样</h3><ul>
+<li><p>要从 <code>N(μ, Σ)</code> 采样，做法是：</p>
+<ol>
+<li>先从标准正态分布采样，得到 <code>z</code>，它的每个分量独立且服从 <code>N(0, 1)</code>。</li>
+<li>对协方差矩阵做 Cholesky 分解，得到 <code>Σ = LLᵀ</code>。</li>
+<li>计算 <code>x = μ + Lz</code>，它就服从 <code>N(μ, Σ)</code>。</li>
+</ol>
+</li>
+</ul>
+<h2 id="6-6-共轭与指数族"><a href="#6-6-共轭与指数族" class="headerlink" title="6.6 共轭与指数族"></a>6.6 共轭与指数族</h2><ul>
+<li>贝叶斯推断要计算后验 <code>p(θ | X) ∝ p(X | θ) p(θ)</code>，其中归一化需要对参数积分。积分一般没有解析解。</li>
+<li>如果选对先验，积分就有了闭式解，这就是共轭。</li>
+</ul>
+<h3 id="6-6-1-共轭"><a href="#6-6-1-共轭" class="headerlink" title="6.6.1 共轭"></a>6.6.1 共轭</h3><ul>
+<li><p>如果先验和计算出的后验属于同一个分布族，只是参数不同，这个先验叫似然的共轭先验。</p>
+</li>
+<li><p>常见的一对：</p>
+<ul>
+<li>伯努利或二项分布的似然，配 Beta 分布的先验。</li>
+<li>高斯分布的均值未知，配高斯分布的先验。</li>
+</ul>
+</li>
+<li><p>共轭的好处是后验可以直接用公式更新，不需要算积分。</p>
+</li>
+</ul>
+<h3 id="6-6-2-充分统计量"><a href="#6-6-2-充分统计量" class="headerlink" title="6.6.2 充分统计量"></a>6.6.2 充分统计量</h3><ul>
+<li>充分统计量是数据的一个函数，它包含了数据中关于参数的全部信息。有了它，原始数据就可以丢掉了。</li>
+<li>例子：抛 n 次硬币，要估计正面朝上的概率，只需要知道正面朝上的次数，不需要知道每一次的结果。</li>
+<li>充分统计量让计算量不随数据量增长，是后面指数族的一个关键性质。</li>
+</ul>
+<h3 id="6-6-3-指数族"><a href="#6-6-3-指数族" class="headerlink" title="6.6.3 指数族"></a>6.6.3 指数族</h3><ul>
+<li><p>指数族是一类有统一形式的分布：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(x | θ) = h(x) exp( θᵀ φ(x) − a(θ) )</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>φ(x)</code>：充分统计量。</li>
+<li><code>θ</code>：自然参数。</li>
+<li><code>a(θ)</code>：归一化常数，保证概率的积分（或求和）等于 1。</li>
+</ul>
+</li>
+<li><p>高斯分布、伯努利分布、二项分布、泊松分布、指数分布、Beta 分布、Dirichlet 分布都属于指数族。</p>
+</li>
+<li><p>优点：充分统计量的维度固定，和数据量无关；共轭先验容易找；均值和方差可以由 <code>a(θ)</code> 的导数直接求出。</p>
+</li>
+</ul>
+<h2 id="6-7-变量替换-x2F-逆变换"><a href="#6-7-变量替换-x2F-逆变换" class="headerlink" title="6.7 变量替换&#x2F;逆变换"></a>6.7 变量替换&#x2F;逆变换</h2><h3 id="6-7-1-分布函数技巧"><a href="#6-7-1-分布函数技巧" class="headerlink" title="6.7.1 分布函数技巧"></a>6.7.1 分布函数技巧</h3><ul>
+<li><p>已知 <code>X</code> 的分布，要求 <code>Y = g(X)</code> 的分布。做法是先求 <code>Y</code> 的分布函数，再对它求导得到密度函数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">P(Y ≤ y) = P(g(X) ≤ y)        p_Y(y) = d/dy P(Y ≤ y)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>例子：<code>X</code> 服从 <code>[0, 1]</code> 上的均匀分布，<code>Y = g(X) = ln X</code>，那么 <code>Y</code> 服从参数为 1 的指数分布。</p>
+</li>
+<li><p>反过来看，如果想从指数分布采样，可以从均匀分布采样，再取对数，这就是逆变换采样。</p>
+</li>
+</ul>
+<h3 id="6-7-2-变量替换"><a href="#6-7-2-变量替换" class="headerlink" title="6.7.2 变量替换"></a>6.7.2 变量替换</h3><ul>
+<li><p>一般公式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p_Y(y) = p_X(g⁻¹(y)) · |d g⁻¹(y) / dy|</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>多个变量时，导数换成雅可比矩阵的行列式的绝对值：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p_Y(y) = p_X(g⁻¹(y)) · |det(∂x/∂y)|</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>多出来的这一项是缩放因子，它保证变换前后的总概率仍然等于 1。忽略它是常见错误。</p>
+</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>贝叶斯定理：后验 &#x3D; 似然 × 先验 &#x2F; 证据。</li>
+<li>均值是加权平均，方差衡量偏离均值的程度，协方差矩阵是对称半正定的。</li>
+<li>独立则协方差为 0，协方差为 0 不一定独立。</li>
+<li>高斯分布的边缘分布、条件分布、线性变换都还是高斯分布，所以计算方便。</li>
+<li>共轭先验让后验有闭式解。指数族的充分统计量维度固定，不随数据量增长。</li>
+<li>变量替换后密度要乘上逆变换导数的绝对值。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第7章-连续优化"><a href="#第7章-连续优化" class="headerlink" title="第7章 连续优化"></a>第7章 连续优化</h1><p>机器学习问题最后几乎都归结为一个优化问题：找一组参数，让损失函数最小。机器学习中的优化有两个特点：目标函数一般可导；数据量大，通常只用一部分数据来估计。</p>
+<h2 id="7-1-使用梯度下降的优化"><a href="#7-1-使用梯度下降的优化" class="headerlink" title="7.1 使用梯度下降的优化"></a>7.1 使用梯度下降的优化</h2><ul>
+<li><p>梯度指向函数上升最快的方向，那么反方向就是下降最快的方向。</p>
+</li>
+<li><p>梯度下降的做法：从某个初始点开始，每一步沿负梯度方向走一小段：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">x_&#123;k+1&#125; = x_k − α_k ∇f(x_k)</span><br></pre></td></tr></table></figure>
+
+<p><code>α_k</code> 是步长，也叫学习率。</p>
+</li>
+<li><p>重复迭代，直到梯度接近 0。</p>
+</li>
+<li><p>如果函数是凸函数，梯度下降收敛到全局最小值；否则只能保证收敛到一个局部最小值。</p>
+</li>
+</ul>
+<h3 id="7-1-1-步长"><a href="#7-1-1-步长" class="headerlink" title="7.1.1 步长"></a>7.1.1 步长</h3><ul>
+<li>步长太小，收敛很慢；步长太大，会越过最低点来回震荡甚至发散。</li>
+<li>常用的做法是让步长逐渐减小，例如和迭代次数成反比，并且满足两个条件：步长之和发散，步长的平方之和收敛。</li>
+</ul>
+<h3 id="7-1-2-动量梯度下降法"><a href="#7-1-2-动量梯度下降法" class="headerlink" title="7.1.2 动量梯度下降法"></a>7.1.2 动量梯度下降法</h3><ul>
+<li><p>动量的思路是记住上一步的方向，和当前梯度叠加：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">x_&#123;k+1&#125; = x_k − α ∇f(x_k) + β (x_k − x_&#123;k−1&#125;)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>它模拟物理中的惯性。在一个方向陡、另一个方向平缓的“狭长山谷”里，普通梯度下降会来回震荡，动量能减少震荡并加快收敛。</p>
+</li>
+</ul>
+<h3 id="7-1-3-随机梯度下降"><a href="#7-1-3-随机梯度下降" class="headerlink" title="7.1.3 随机梯度下降"></a>7.1.3 随机梯度下降</h3><ul>
+<li>每一步只从全部数据中随机抽出一小批，用这一批数据估计梯度。</li>
+<li>好处：每一步计算量小，适合数据量很大的情况。</li>
+<li>代价：估计出的梯度带有噪声，路径不是笔直下降的，而是在最小值附近波动，所以学习率要逐步减小。</li>
+<li>随机梯度下降是深度学习里最常用的优化方法。</li>
+</ul>
+<h2 id="7-2-约束优化和拉格朗日乘子"><a href="#7-2-约束优化和拉格朗日乘子" class="headerlink" title="7.2 约束优化和拉格朗日乘子"></a>7.2 约束优化和拉格朗日乘子</h2><ul>
+<li><p>约束优化问题：在满足某些约束条件的前提下求最小值。所有满足约束的点的集合叫可行域。</p>
+</li>
+<li><p>以等式约束为例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min f(x)    s.t.  g(x) = 0</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>做法：构造拉格朗日函数，把约束放进目标里：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">L(x, λ) = f(x) + λ g(x)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>然后分别对 <code>x</code> 和 <code>λ</code> 求导，令导数为 0，解出结果。<code>λ</code> 叫拉格朗日乘子。</p>
+</li>
+<li><p>几何意义：在最优点处，目标函数的梯度和约束函数的梯度方向平行。如果不平行，就能沿着约束面移动让目标值继续下降，说明还没到最优。</p>
+</li>
+<li><p><code>λ</code> 的数值反映约束的松紧程度：约束稍微放松一点，目标值能改善多少。</p>
+</li>
+<li><p>不等式约束的情况，在等式约束的条件上再加上互补松弛条件，称为 KKT 条件。</p>
+</li>
+</ul>
+<h2 id="7-3-凸优化"><a href="#7-3-凸优化" class="headerlink" title="7.3 凸优化"></a>7.3 凸优化</h2><ul>
+<li><p>凸集合：集合中任意两点的连线上的点都在集合内。</p>
+</li>
+<li><p>凸函数：函数图像上任意两点之间的线段，都在函数图像的上方。用公式表示：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f(λx + (1 − λ)y) ≤ λf(x) + (1 − λ)f(y)        0 ≤ λ ≤ 1</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>凸函数的判定：一阶条件是函数总在任意一条切线的上方；二阶条件是 Hessian 矩阵半正定。</p>
+</li>
+<li><p>凸函数最重要的性质：任何局部最小值都是全局最小值。所以凸优化不用担心陷入局部最优。</p>
+</li>
+<li><p>凸优化问题：目标函数是凸的，可行域是凸集。这类问题有通用且高效的求解方法。</p>
+</li>
+</ul>
+<h3 id="7-3-1-线性规划"><a href="#7-3-1-线性规划" class="headerlink" title="7.3.1 线性规划"></a>7.3.1 线性规划</h3><ul>
+<li><p>目标函数和约束都是线性的：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min cᵀx        s.t.  Ax ≤ b</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>可行域是由多个半平面围成的多边形或多面体。</p>
+</li>
+<li><p>最优解一定出现在可行域的顶点上。求解方法有单纯形法和内点法。</p>
+</li>
+</ul>
+<h3 id="7-3-2-二次规划"><a href="#7-3-2-二次规划" class="headerlink" title="7.3.2 二次规划"></a>7.3.2 二次规划</h3><ul>
+<li><p>目标函数是二次函数，约束是线性的：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min ½ xᵀQx + cᵀx        s.t.  Ax ≤ b</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>当 <code>Q</code> 是半正定矩阵时，这是凸优化问题。</p>
+</li>
+<li><p>支持向量机（第 12 章）的求解就是一个二次规划问题。</p>
+</li>
+</ul>
+<h3 id="7-3-3-Legendre-Fenchel-变换和凸共轭"><a href="#7-3-3-Legendre-Fenchel-变换和凸共轭" class="headerlink" title="7.3.3 Legendre-Fenchel 变换和凸共轭"></a>7.3.3 Legendre-Fenchel 变换和凸共轭</h3><ul>
+<li><p>一个凸函数除了用“每个点的函数值”描述，还可以用“每个斜率对应的切线”来描述。后一种描述叫凸共轭：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f*(s) = max_x ( sᵀx − f(x) )</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>它把同一个函数换了一种表达方式。对偶变换两次会回到原函数，即 <code>(f*)* = f</code>。</p>
+</li>
+<li><p>用途：在优化问题中交换 <code>min</code> 和 <code>max</code> 的顺序。第 12 章推导支持向量机的对偶问题时会用到。</p>
+</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>梯度下降：每一步沿负梯度方向走一步。步长太小收敛慢，太大发散。</li>
+<li>动量减轻震荡，随机梯度下降用小批数据估计梯度，适合大数据。</li>
+<li>等式约束用拉格朗日乘子处理，最优点处目标梯度和约束梯度平行。</li>
+<li>凸函数的局部最小值就是全局最小值，凸优化可以放心求解。</li>
+<li>线性规划和二次规划是两类常见的凸优化问题。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第二部分-机器学习的核心问题"><a href="#第二部分-机器学习的核心问题" class="headerlink" title="第二部分 机器学习的核心问题"></a>第二部分 机器学习的核心问题</h1><h1 id="第8章-模型结合数据"><a href="#第8章-模型结合数据" class="headerlink" title="第8章 模型结合数据"></a>第8章 模型结合数据</h1><h2 id="8-1-数据、模型与学习"><a href="#8-1-数据、模型与学习" class="headerlink" title="8.1 数据、模型与学习"></a>8.1 数据、模型与学习</h2><ul>
+<li>机器学习的三个要素：数据、模型、学习。学习就是用数据找出模型的参数。</li>
+</ul>
+<h3 id="8-1-1-用向量表示数据"><a href="#8-1-1-用向量表示数据" class="headerlink" title="8.1.1 用向量表示数据"></a>8.1.1 用向量表示数据</h3><ul>
+<li>每个数据样本表示成一个向量，向量的每个分量是一个特征。</li>
+<li><code>N</code> 个样本放在一起，拼成一个 <code>N × D</code> 的矩阵 <code>X</code>，每一行是一个样本，<code>D</code> 是特征个数。</li>
+<li>表示方式直接影响学习的效果。表示选得好，学习任务就简单；选不好，再强的模型也学不出来。</li>
+</ul>
+<h3 id="8-1-2-模型的函数表示"><a href="#8-1-2-模型的函数表示" class="headerlink" title="8.1.2 模型的函数表示"></a>8.1.2 模型的函数表示</h3><ul>
+<li>预测模型可以写成一个带参数的函数：<code>y = f(x; θ)</code>。<code>x</code> 是输入，<code>y</code> 是预测输出，<code>θ</code> 是参数。</li>
+<li>最简单的是线性模型 <code>f(x) = Ax + b</code>。通过引入非线性的函数（比如神经网络里的激活函数），可以表达更复杂的关系。</li>
+</ul>
+<h3 id="8-1-3-模型的概率分布表示"><a href="#8-1-3-模型的概率分布表示" class="headerlink" title="8.1.3 模型的概率分布表示"></a>8.1.3 模型的概率分布表示</h3><ul>
+<li><p>用函数表示模型时，给出的是唯一的预测值。但现实中有两种不确定性：</p>
+<ul>
+<li>数据有噪声。同样的输入，观测到的输出可能不同。</li>
+<li>模型参数本身不确定，因为数据是有限的。</li>
+</ul>
+</li>
+<li><p>用概率分布表示模型可以表达这两种不确定性，模型写成 <code>p(y | x, θ)</code>。</p>
+</li>
+<li><p>回归的常见写法：真实值等于函数值加上高斯噪声，<code>y = f(x) + ε</code>，其中 <code>ε</code> 服从均值是 0 的高斯分布。</p>
+</li>
+</ul>
+<h3 id="8-1-4-学习即寻找参数"><a href="#8-1-4-学习即寻找参数" class="headerlink" title="8.1.4 学习即寻找参数"></a>8.1.4 学习即寻找参数</h3><ul>
+<li>模型选定之后，学习就是寻找参数 <code>θ</code>，让模型的预测和数据最匹配。</li>
+<li>本书介绍三种寻找参数的方法：经验风险最小化、参数估计（最大似然和最大后验）、贝叶斯推断。</li>
+</ul>
+<h2 id="8-2-经验风险最小化"><a href="#8-2-经验风险最小化" class="headerlink" title="8.2 经验风险最小化"></a>8.2 经验风险最小化</h2><h3 id="8-2-1-函数的假设类别"><a href="#8-2-1-函数的假设类别" class="headerlink" title="8.2.1 函数的假设类别"></a>8.2.1 函数的假设类别</h3><ul>
+<li>事先限定模型从哪一类函数里选，这一类函数叫假设类。例如所有线性函数、所有三次多项式。</li>
+<li>假设类的选择决定了模型的复杂度。范围太小，模型表达能力不够，会欠拟合；范围太大，模型会把噪声也学进去，会过拟合。</li>
+</ul>
+<h3 id="8-2-2-训练数据的损失函数"><a href="#8-2-2-训练数据的损失函数" class="headerlink" title="8.2.2 训练数据的损失函数"></a>8.2.2 训练数据的损失函数</h3><ul>
+<li><p>损失函数衡量一个样本上预测值和真实值的差距。常用的有：</p>
+<ul>
+<li>平方损失：<code>(y − f(x))²</code>，常用于回归。</li>
+<li>0-1 损失：预测对就是 0，错就是 1，用于分类。</li>
+<li>交叉熵损失：常用于分类的概率输出。</li>
+</ul>
+</li>
+<li><p>期望风险是损失在真实数据分布上的期望，是我们真正想减小的。但真实分布不知道，只能用训练数据上的平均损失代替，这叫经验风险。</p>
+</li>
+<li><p>经验风险最小化：选择让训练集上平均损失最小的参数。</p>
+</li>
+</ul>
+<h3 id="8-2-3-正则化以减少过拟合"><a href="#8-2-3-正则化以减少过拟合" class="headerlink" title="8.2.3 正则化以减少过拟合"></a>8.2.3 正则化以减少过拟合</h3><ul>
+<li><p>过拟合：训练集上误差很小，换一批数据误差很大。原因是模型把训练数据里的噪声也当成规律学了。</p>
+</li>
+<li><p>经验风险最小化容易过拟合，解决办法是在目标里加一个惩罚项，限制模型的复杂度：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min  训练集平均损失 + λ · 复杂度</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>这叫正则化。<code>λ</code> 控制惩罚的力度：<code>λ</code> 为 0 时只看训练误差，<code>λ</code> 越大模型越简单。</p>
+</li>
+<li><p>常用的惩罚项是参数的范数，比如参数向量的长度 <code>‖θ‖²</code>，它让参数的取值尽量小。</p>
+</li>
+</ul>
+<h3 id="8-2-4-用交叉验证评估泛化性能"><a href="#8-2-4-用交叉验证评估泛化性能" class="headerlink" title="8.2.4 用交叉验证评估泛化性能"></a>8.2.4 用交叉验证评估泛化性能</h3><ul>
+<li><p>泛化性能指模型在没见过的数据上的表现。训练误差不能反映它，因为过拟合时训练误差反而很小。</p>
+</li>
+<li><p>数据通常分成三份：</p>
+<ul>
+<li>训练集：用来求参数。</li>
+<li>验证集：用来选模型、调超参数。</li>
+<li>测试集：最后用来评估，只使用一次。</li>
+</ul>
+</li>
+<li><p>数据少的时候用 k 折交叉验证：把数据分成 k 份，每次用其中 1 份做验证、其余做训练，轮流 k 次，取 k 次验证误差的平均值。</p>
+</li>
+</ul>
+<h2 id="8-3-参数估计"><a href="#8-3-参数估计" class="headerlink" title="8.3 参数估计"></a>8.3 参数估计</h2><h3 id="8-3-1-最大似然估计"><a href="#8-3-1-最大似然估计" class="headerlink" title="8.3.1 最大似然估计"></a>8.3.1 最大似然估计</h3><ul>
+<li><p>思路：找一组参数，让已经观测到的数据出现的可能性最大。</p>
+</li>
+<li><p>似然是所有样本概率的乘积 <code>p(X | θ)</code>。为了计算方便，取对数，把乘积变成求和：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">θ_ML = argmax_θ  Σₙ log p(xₙ | θ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>求解方法：对参数求导，令导数为 0。</p>
+</li>
+<li><p>例子：假设数据来自高斯分布，那么均值的最大似然估计是样本均值，方差的最大似然估计是样本方差（分母为 <code>N</code>）。</p>
+</li>
+<li><p>缺点：数据少的时候容易过拟合，模型会倾向于完美贴合训练数据。</p>
+</li>
+</ul>
+<h3 id="8-3-2-最大后验估计"><a href="#8-3-2-最大后验估计" class="headerlink" title="8.3.2 最大后验估计"></a>8.3.2 最大后验估计</h3><ul>
+<li><p>最大似然只看数据，不考虑“参数大概是什么样”的先验知识。</p>
+</li>
+<li><p>最大后验估计在似然上乘一个先验 <code>p(θ)</code>，用贝叶斯定理：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">θ_MAP = argmax_θ  p(θ | X) = argmax_θ  log p(X | θ) + log p(θ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>相比最大似然，多了一项先验。数据很多时，数据的影响占主导，最大后验估计接近最大似然估计；数据很少时，先验起主要作用。</p>
+</li>
+</ul>
+<h3 id="8-3-3-模型拟合"><a href="#8-3-3-模型拟合" class="headerlink" title="8.3.3 模型拟合"></a>8.3.3 模型拟合</h3><ul>
+<li>最大似然和最大后验得到的都是单个参数值，叫点估计。</li>
+<li>当假设类很大时，最大似然会挑选在训练集上拟合得最好的那个函数，可能把噪声全部拟合进去。</li>
+<li>最大后验因为先验的存在，倾向选择更简单的函数，拟合出的曲线更平滑，不容易过拟合。</li>
+<li>要完整地表达参数的不确定性，需要保留所有可能的参数，这就是 8.4 节的贝叶斯推断。</li>
+</ul>
+<h2 id="8-4-概率建模与推理"><a href="#8-4-概率建模与推理" class="headerlink" title="8.4 概率建模与推理"></a>8.4 概率建模与推理</h2><h3 id="8-4-1-概率模型"><a href="#8-4-1-概率模型" class="headerlink" title="8.4.1 概率模型"></a>8.4.1 概率模型</h3><ul>
+<li>概率模型用联合概率分布描述所有变量的关系，通常写成若干条件概率的乘积，例如 <code>p(x, θ) = p(x | θ) p(θ)</code>。</li>
+<li>变量之间的依赖关系、先验知识，都在这个联合分布里。</li>
+</ul>
+<h3 id="8-4-2-贝叶斯推理"><a href="#8-4-2-贝叶斯推理" class="headerlink" title="8.4.2 贝叶斯推理"></a>8.4.2 贝叶斯推理</h3><ul>
+<li><p>贝叶斯推断不只给一个参数值，而是计算参数的后验分布：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(θ | X) = p(X | θ) p(θ) / p(X)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>做预测时，把所有可能的参数对应的预测按后验概率加权平均：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(x* | X) = ∫ p(x* | θ) p(θ | X) dθ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>优点：结果带有不确定性信息，数据少时预测会更谨慎。</p>
+</li>
+<li><p>代价：积分一般没有解析解，需要近似计算，计算量大。</p>
+</li>
+</ul>
+<h3 id="8-4-3-隐变量模型"><a href="#8-4-3-隐变量模型" class="headerlink" title="8.4.3 隐变量模型"></a>8.4.3 隐变量模型</h3><ul>
+<li>隐变量是模型中观察不到的变量，但它影响能观察到的变量。</li>
+<li>例子：一组身高数据来自男性和女性两个群体，每个人属于哪个群体没有记录，“所属群体”就是隐变量。</li>
+<li>引入隐变量之后，简单分布（比如高斯分布）的组合可以描述复杂的分布。第 11 章的高斯混合模型就是隐变量模型。</li>
+</ul>
+<h2 id="8-5-有向图模型"><a href="#8-5-有向图模型" class="headerlink" title="8.5 有向图模型"></a>8.5 有向图模型</h2><h3 id="8-5-1-图语义"><a href="#8-5-1-图语义" class="headerlink" title="8.5.1 图语义"></a>8.5.1 图语义</h3><ul>
+<li><p>有向图模型用图来表示多个随机变量之间的关系：</p>
+<ul>
+<li>节点：一个随机变量。</li>
+<li>有向边：从一个节点指向另一个节点，表示后者直接依赖于前者。</li>
+<li>图中不能出现环。</li>
+</ul>
+</li>
+<li><p>图的一个重要作用是把联合分布拆成因子的乘积。每个节点只依赖它的父节点：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(x₁, ..., x_K) = Πₖ p(xₖ | parents(xₖ))</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>例如 <code>p(x, z, θ) = p(θ) p(z | θ) p(x | z, θ)</code>。</p>
+</li>
+</ul>
+<h3 id="8-5-2-条件独立和-d-分离"><a href="#8-5-2-条件独立和-d-分离" class="headerlink" title="8.5.2 条件独立和 d 分离"></a>8.5.2 条件独立和 d 分离</h3><ul>
+<li><p>条件独立：给定 <code>Z</code> 之后，<code>X</code> 和 <code>Y</code> 互不影响，记作 <code>X ⊥ Y | Z</code>。有了它，可以简化联合分布，减少需要计算的部分。</p>
+</li>
+<li><p>在图上判断条件独立的方法叫 d 分离。看连接 <code>X</code> 和 <code>Y</code> 的一条路径，路径中间的节点有三种形态：</p>
+<ul>
+<li>链式（<code>X → Z → Y</code>）和叉式（<code>X ← Z → Y</code>）：如果 <code>Z</code> 被观测到，路径被阻断，<code>X</code> 和 <code>Y</code> 条件独立。</li>
+<li>冲突结构（<code>X → Z ← Y</code>）：反过来，<code>Z</code> 没被观测到时路径被阻断；一旦观测到 <code>Z</code>，路径反而打通。</li>
+</ul>
+</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>假设类太小会欠拟合，太大会过拟合。</li>
+<li>经验风险最小化只在训练集上找最小损失，需要正则化来防止过拟合，用交叉验证评估泛化性能。</li>
+<li>最大似然只看数据，最大后验加入先验，两者都只给出一个参数值。</li>
+<li>贝叶斯推断计算参数的整个后验分布，预测时对所有参数加权平均。</li>
+<li>有向图模型把联合分布拆成条件概率的乘积，用 d 分离判断条件独立。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第9章-线性回归"><a href="#第9章-线性回归" class="headerlink" title="第9章 线性回归"></a>第9章 线性回归</h1><h2 id="9-1-界定问题"><a href="#9-1-界定问题" class="headerlink" title="9.1 界定问题"></a>9.1 界定问题</h2><ul>
+<li><p>任务：给定 <code>N</code> 组输入输出对 <code>(xₙ, yₙ)</code>，找一个线性函数来拟合：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f(x) = xᵀw + b</span><br></pre></td></tr></table></figure>
+
+<p><code>w</code> 是权重向量，<code>b</code> 是偏置。</p>
+</li>
+<li><p>把 <code>b</code> 吸收进参数向量、给每个输入补一个 1，可以写成更简洁的 <code>f(x) = x̂ᵀθ</code>。</p>
+</li>
+<li><p>所有样本放在一起：<code>y = Xθ</code>，<code>X</code> 是 <code>N × D</code> 的数据矩阵，每一行是一个样本。</p>
+</li>
+<li><p>假设观测值带有高斯噪声：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yₙ = xₙᵀθ + εₙ        εₙ ~ N(0, σ²)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>目标是找出参数 <code>θ</code>（以及噪声方差 <code>σ²</code>）。</p>
+</li>
+</ul>
+<h2 id="9-2-参数估计"><a href="#9-2-参数估计" class="headerlink" title="9.2 参数估计"></a>9.2 参数估计</h2><h3 id="9-2-1-最大似然估计"><a href="#9-2-1-最大似然估计" class="headerlink" title="9.2.1 最大似然估计"></a>9.2.1 最大似然估计</h3><ul>
+<li><p>由高斯噪声假设，给定输入和参数时，输出服从高斯分布 <code>p(yₙ | xₙ, θ) = N(yₙ | xₙᵀθ, σ²)</code>。</p>
+</li>
+<li><p>写出所有数据的对数似然，最大化它。整理之后可以发现，最大化对数似然等价于最小化平方误差之和：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Σₙ (yₙ − xₙᵀθ)²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>对 <code>θ</code> 求导令其为 0，得到闭式解（要求 <code>X</code> 的列线性无关）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">θ_ML = (XᵀX)⁻¹Xᵀy</span><br></pre></td></tr></table></figure>
+
+<p>这组方程叫正规方程。</p>
+</li>
+<li><p>噪声方差的最大似然估计是残差的均方：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">σ²_ML = (1/N) Σₙ (yₙ − xₙᵀθ_ML)²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>这个结论把“最小二乘法”和“最大似然估计”联系在了一起：最小二乘成立的前提是噪声服从高斯分布。</p>
+</li>
+</ul>
+<h3 id="9-2-2-线性回归中的过拟合"><a href="#9-2-2-线性回归中的过拟合" class="headerlink" title="9.2.2 线性回归中的过拟合"></a>9.2.2 线性回归中的过拟合</h3><ul>
+<li>当特征个数接近或超过样本个数时，模型几乎可以完美拟合训练数据，甚至穿过每一个点。这时曲线剧烈波动，对新的数据完全没有预测能力。</li>
+<li>数学上的表现：<code>XᵀX</code> 接近奇异甚至不可逆，<code>(XᵀX)⁻¹Xᵀy</code> 的数值不稳定，参数的绝对值非常大。</li>
+<li>例子：10 个数据点，用 9 次多项式去拟合，训练误差是 0，但结果毫无意义。</li>
+</ul>
+<h3 id="9-2-3-最大后验估计"><a href="#9-2-3-最大后验估计" class="headerlink" title="9.2.3 最大后验估计"></a>9.2.3 最大后验估计</h3><ul>
+<li><p>给参数加一个高斯先验，表示“参数应该比较小”：<code>p(θ) = N(0, b²I)</code>。</p>
+</li>
+<li><p>最大后验估计是最大化“对数似然 + 对数先验”，得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">θ_MAP = (XᵀX + (σ²/b²) I)⁻¹ Xᵀy</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>与最大似然的结果相比，多了一项加在对角线上的 <code>(σ²/b²) I</code>。这一项让矩阵在 <code>XᵀX</code> 不可逆时也可以求逆。</p>
+</li>
+</ul>
+<h3 id="9-2-4-作为正则化的-MAP-估计"><a href="#9-2-4-作为正则化的-MAP-估计" class="headerlink" title="9.2.4 作为正则化的 MAP 估计"></a>9.2.4 作为正则化的 MAP 估计</h3><ul>
+<li><p>最大后验估计等价于求解下面的问题：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min  ‖y − Xθ‖² + λ ‖θ‖²        其中 λ = σ² / b²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>第一项是平方误差，第二项是惩罚项，惩罚参数向量的长度。这就是岭回归，也是 8.2.3 节讲的正则化。</p>
+</li>
+<li><p>先验越窄（<code>b²</code> 越小，表示越确定参数接近 0），<code>λ</code> 越大，正则化越强。</p>
+</li>
+<li><p>所以 L2 正则化有概率上的解释：它来自“参数服从均值为 0 的高斯分布”这个先验。</p>
+</li>
+</ul>
+<h2 id="9-3-贝叶斯线性回归"><a href="#9-3-贝叶斯线性回归" class="headerlink" title="9.3 贝叶斯线性回归"></a>9.3 贝叶斯线性回归</h2><ul>
+<li>最大似然和最大后验都只给出一组参数。贝叶斯线性回归计算参数的整个后验分布，以及预测时对应的分布。</li>
+</ul>
+<h3 id="9-3-1-模型"><a href="#9-3-1-模型" class="headerlink" title="9.3.1 模型"></a>9.3.1 模型</h3><ul>
+<li><p>模型由先验和似然两部分组成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">先验：p(θ) = N(0, σₚ² I)</span><br><span class="line">似然：p(y | X, θ) = N(Xθ, σ² I)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><code>σₚ²</code> 是先验的方差，<code>σ²</code> 是噪声的方差，两者都看作已知的超参数。</p>
+</li>
+</ul>
+<h3 id="9-3-2-先验预测"><a href="#9-3-2-先验预测" class="headerlink" title="9.3.2 先验预测"></a>9.3.2 先验预测</h3><ul>
+<li><p>在没有看到任何数据时，对一个新输入 <code>x*</code> 的输出做预测，只能依赖先验：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(y* | x*) = ∫ p(y* | x*, θ) p(θ) dθ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>由于先验和似然都是高斯分布，这个预测分布也是高斯分布。</p>
+</li>
+</ul>
+<h3 id="9-3-3-后验分布"><a href="#9-3-3-后验分布" class="headerlink" title="9.3.3 后验分布"></a>9.3.3 后验分布</h3><ul>
+<li><p>根据贝叶斯定理，参数的后验分布 <code>p(θ | X, y)</code> 正比于“似然 × 先验”。</p>
+</li>
+<li><p>高斯分布是自己的共轭（6.6 节），所以后验也是高斯分布：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">均值：θ_MAP</span><br><span class="line">协方差：σ² (XᵀX + (σ²/σₚ²) I)⁻¹</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>后验的均值正好是最大后验估计的结果，同时多给出了每个参数的不确定性（协方差）。</p>
+</li>
+<li><p>数据越多，后验越窄，表示对参数越确定。</p>
+</li>
+</ul>
+<h3 id="9-3-4-后验预测"><a href="#9-3-4-后验预测" class="headerlink" title="9.3.4 后验预测"></a>9.3.4 后验预测</h3><ul>
+<li><p>看过数据之后，对新输入 <code>x*</code> 的预测要把所有可能的 <code>θ</code> 按后验概率加权平均：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(y* | X, y, x*) = ∫ p(y* | x*, θ) p(θ | X, y) dθ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>这个分布也是高斯分布。它的方差由两部分组成：观测噪声的方差 <code>σ²</code>，以及参数不确定带来的方差。</p>
+</li>
+<li><p>新输入离训练数据越远，参数不确定带来的方差越大，预测越不确定。最大似然做不到这一点，它对任何输入都给出同样确定的答案。</p>
+</li>
+</ul>
+<h3 id="9-3-5-边缘似然的计算"><a href="#9-3-5-边缘似然的计算" class="headerlink" title="9.3.5 边缘似然的计算"></a>9.3.5 边缘似然的计算</h3><ul>
+<li><p>边缘似然（也叫证据）是把参数积分掉之后，数据本身的概率：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(y | X) = ∫ p(y | X, θ) p(θ) dθ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>由于各项都是高斯分布，它有解析解，结果仍是高斯分布。</p>
+</li>
+<li><p>用途：它不依赖具体的 <code>θ</code>，只依赖超参数 <code>σ²</code> 和 <code>σₚ²</code>，所以可以用来选超参数：选择让边缘似然最大的超参数取值。</p>
+</li>
+</ul>
+<h2 id="9-4-最大似然作为正交投影"><a href="#9-4-最大似然作为正交投影" class="headerlink" title="9.4 最大似然作为正交投影"></a>9.4 最大似然作为正交投影</h2><ul>
+<li>换一个角度理解最大似然解。把 <code>y</code> 看成 <code>N</code> 维空间里的一个向量，把 <code>X</code> 的每一列也看成 <code>N</code> 维向量，这些列向量张成一个子空间。</li>
+<li>预测值 <code>Xθ</code> 是这个子空间里的一个点。最小化 <code>‖y − Xθ‖²</code>，就是在这个子空间里找离 <code>y</code> 最近的点。</li>
+<li>根据 3.8 节，这个点就是 <code>y</code> 在子空间上的正交投影，投影公式正是 <code>(XᵀX)⁻¹Xᵀy</code>。</li>
+<li>所以最大似然解的几何含义是正交投影，残差 <code>y − Xθ_ML</code> 与 <code>X</code> 的每一列都垂直。</li>
+<li>这是第 1 章“同一个问题的几种等价视角”的一个例子：代数上是解正规方程，几何上是做投影，概率上是最大似然。</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>噪声是高斯分布时，最大似然估计等价于最小二乘，解是 <code>(XᵀX)⁻¹Xᵀy</code>。</li>
+<li>特征多、数据少时容易过拟合，<code>XᵀX</code> 会接近不可逆。</li>
+<li>参数取高斯先验时，最大后验估计就是岭回归，即 L2 正则化。</li>
+<li>贝叶斯线性回归给出参数的后验分布和预测分布，离训练数据越远预测越不确定。</li>
+<li>最大似然解在几何上是 <code>y</code> 在数据列空间上的正交投影。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第10章-用主成分分析进行降维"><a href="#第10章-用主成分分析进行降维" class="headerlink" title="第10章 用主成分分析进行降维"></a>第10章 用主成分分析进行降维</h1><h2 id="10-1-提出问题"><a href="#10-1-提出问题" class="headerlink" title="10.1 提出问题"></a>10.1 提出问题</h2><ul>
+<li><p>高维数据的问题：占存储、计算慢、难以可视化，而且特征太多时模型容易过拟合。</p>
+</li>
+<li><p>降维的目标：用更少的维度表示数据，同时尽量少丢信息。</p>
+</li>
+<li><p>主成分分析（PCA）是最经典的线性降维方法。做法是找一个低维子空间，把数据投影到这个子空间上。</p>
+</li>
+<li><p>这个低维子空间怎么选，有两种等价的看法：</p>
+<ul>
+<li>最大方差视角：投影之后数据尽量分散。</li>
+<li>投影视角：投影之后再映射回原空间，和原数据的差距尽量小。</li>
+</ul>
+</li>
+</ul>
+<h2 id="10-2-最大化方差视角"><a href="#10-2-最大化方差视角" class="headerlink" title="10.2 最大化方差视角"></a>10.2 最大化方差视角</h2><ul>
+<li>想法：如果投影之后所有点都挤在一起，就说明丢掉了信息。所以应该选让投影后方差最大的方向。</li>
+</ul>
+<h3 id="10-2-1-具有最大方差的方向"><a href="#10-2-1-具有最大方差的方向" class="headerlink" title="10.2.1 具有最大方差的方向"></a>10.2.1 具有最大方差的方向</h3><ul>
+<li><p>设这个方向是单位向量 <code>b₁</code>。数据投影到 <code>b₁</code> 上的坐标是 <code>b₁ᵀxₙ</code>，投影后的方差是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">b₁ᵀ S b₁</span><br></pre></td></tr></table></figure>
+
+<p>其中 <code>S</code> 是数据的协方差矩阵。</p>
+</li>
+<li><p>要在 <code>‖b₁‖ = 1</code> 的约束下让它最大。这是一个约束优化问题，用拉格朗日乘子法（7.2 节）求解，得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">S b₁ = λ₁ b₁</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>结论：方差最大的方向，就是协方差矩阵最大特征值对应的特征向量。投影后的方差等于这个特征值。</p>
+</li>
+</ul>
+<h3 id="10-2-2-具有最大方差的-M-维子空间"><a href="#10-2-2-具有最大方差的-M-维子空间" class="headerlink" title="10.2.2 具有最大方差的 M 维子空间"></a>10.2.2 具有最大方差的 M 维子空间</h3><ul>
+<li>推广到 M 维：依次取协方差矩阵的前 M 个最大特征值对应的特征向量 <code>b₁, ..., b_M</code>，它们张成的子空间就是方差最大的 M 维子空间。</li>
+<li>因为协方差矩阵是对称的，这些特征向量可以选成两两正交，它们叫主成分。</li>
+</ul>
+<h2 id="10-3-投影视角"><a href="#10-3-投影视角" class="headerlink" title="10.3 投影视角"></a>10.3 投影视角</h2><h3 id="10-3-1-背景和目标"><a href="#10-3-1-背景和目标" class="headerlink" title="10.3.1 背景和目标"></a>10.3.1 背景和目标</h3><ul>
+<li>另一种等价的看法：找一个 M 维子空间，把数据投影上去，再映射回原来的空间，让映射回来的点和原来的点之间的平均距离最小。这个距离叫重构误差。</li>
+</ul>
+<h3 id="10-3-2-寻找最优坐标"><a href="#10-3-2-寻找最优坐标" class="headerlink" title="10.3.2 寻找最优坐标"></a>10.3.2 寻找最优坐标</h3><ul>
+<li>设子空间的基拼成矩阵 <code>B</code>，列向量标准正交。一个数据点在这个子空间中的坐标是 <code>z = Bᵀx</code>（3.5 节），映射回原空间得到 <code>Bz = BBᵀx</code>。</li>
+<li><code>BBᵀx</code> 就是 <code>x</code> 在子空间上的正交投影（3.8.2 节）。</li>
+</ul>
+<h3 id="10-3-3-寻找主子空间的基"><a href="#10-3-3-寻找主子空间的基" class="headerlink" title="10.3.3 寻找主子空间的基"></a>10.3.3 寻找主子空间的基</h3><ul>
+<li><p>重构误差可以写成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">J = Σₙ ‖xₙ − BBᵀxₙ‖²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>最小化 <code>J</code>，同样用拉格朗日乘子法，得到的结果和最大方差视角一致：<code>B</code> 的列是协方差矩阵前 M 个最大特征值对应的特征向量。</p>
+</li>
+<li><p>两种视角殊途同归。重构误差等于被丢掉的那些特征值之和。</p>
+</li>
+</ul>
+<h2 id="10-4-特征向量计算和低秩逼近"><a href="#10-4-特征向量计算和低秩逼近" class="headerlink" title="10.4 特征向量计算和低秩逼近"></a>10.4 特征向量计算和低秩逼近</h2><h3 id="10-4-1-PCA-使用低秩矩阵近似"><a href="#10-4-1-PCA-使用低秩矩阵近似" class="headerlink" title="10.4.1 PCA 使用低秩矩阵近似"></a>10.4.1 PCA 使用低秩矩阵近似</h3><ul>
+<li><p>求主成分有两种做法：</p>
+<ol>
+<li>对数据的协方差矩阵做特征分解。</li>
+<li>直接对中心化之后的数据矩阵做奇异值分解（4.5 节），右奇异向量就是主成分。</li>
+</ol>
+</li>
+<li><p>第二种做法对应 4.6 节的矩阵近似：只保留前 M 个奇异值，得到数据矩阵的最优低秩近似 <code>Xₖ</code>，这就是 PCA 做的事情。</p>
+</li>
+<li><p>数据维度很高时，第二种做法不需要构造巨大的协方差矩阵。</p>
+</li>
+</ul>
+<h3 id="10-4-2-实践方面"><a href="#10-4-2-实践方面" class="headerlink" title="10.4.2 实践方面"></a>10.4.2 实践方面</h3><ul>
+<li>做之前要先减去均值（中心化），因为 PCA 的推导假设数据以原点为中心。</li>
+<li>各个特征的取值范围差别很大时，范围大的特征会主导结果，需要先把每个特征标准化。</li>
+</ul>
+<h2 id="10-5-高维中的主成分分析"><a href="#10-5-高维中的主成分分析" class="headerlink" title="10.5 高维中的主成分分析"></a>10.5 高维中的主成分分析</h2><ul>
+<li>当特征个数 <code>D</code> 远大于样本个数 <code>N</code> 时（例如图像：样本几百张，每张几万像素），协方差矩阵是 <code>D × D</code> 的，太大，没法直接做特征分解。</li>
+<li>改进办法：转而对 <code>N × N</code> 的小矩阵做特征分解。中心化的数据矩阵记为 <code>X</code>，计算 <code>XXᵀ</code> 的特征值和特征向量，再通过 <code>uᵢ = Xᵀvᵢ</code> 这样的关系换算出原空间的特征向量。</li>
+<li>这样计算量只取决于样本个数，和特征个数关系不大。</li>
+</ul>
+<h2 id="10-6-主成分分析实践中的关键步骤"><a href="#10-6-主成分分析实践中的关键步骤" class="headerlink" title="10.6 主成分分析实践中的关键步骤"></a>10.6 主成分分析实践中的关键步骤</h2><ol>
+<li>对数据的每个特征减去均值，完成中心化。</li>
+<li>计算协方差矩阵，或者直接对数据矩阵做 SVD。</li>
+<li>取前 M 个最大特征值对应的特征向量，作为主成分。</li>
+<li>把每个数据点和这些特征向量做内积，得到降维后的坐标。</li>
+</ol>
+<ul>
+<li>M 的选择：把特征值从大到小排列，看前 M 个占全部特征值之和的比例，比例达到足够高（例如 95%）即可。</li>
+</ul>
+<h2 id="10-7-隐变量视角"><a href="#10-7-隐变量视角" class="headerlink" title="10.7 隐变量视角"></a>10.7 隐变量视角</h2><ul>
+<li>PCA 还可以看成是一个概率模型：每个数据点背后有一个低维的隐变量（8.4.3 节），数据点由隐变量生成。</li>
+</ul>
+<h3 id="10-7-1-生成过程和概率模型"><a href="#10-7-1-生成过程和概率模型" class="headerlink" title="10.7.1 生成过程和概率模型"></a>10.7.1 生成过程和概率模型</h3><ul>
+<li><p>生成一个数据点的过程：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">z ~ N(0, I)                低维隐变量</span><br><span class="line">x = Bz + μ + ε             ε ~ N(0, σ² I)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>先产生一个低维向量 <code>z</code>，用矩阵 <code>B</code> 把它映射到高维空间，再加上均值和噪声。</p>
+</li>
+</ul>
+<h3 id="10-7-2-似然函数和联合分布"><a href="#10-7-2-似然函数和联合分布" class="headerlink" title="10.7.2 似然函数和联合分布"></a>10.7.2 似然函数和联合分布</h3><ul>
+<li>由模型可知，给定隐变量时 <code>p(x | z)</code> 是高斯分布。<code>z</code> 本身也是高斯分布，所以联合分布 <code>p(x, z)</code> 也是高斯分布。</li>
+</ul>
+<h3 id="10-7-3-后验分布"><a href="#10-7-3-后验分布" class="headerlink" title="10.7.3 后验分布"></a>10.7.3 后验分布</h3><ul>
+<li>观测到数据 <code>x</code> 之后，可以用贝叶斯定理反推隐变量 <code>z</code> 的后验分布 <code>p(z | x)</code>，它也是高斯分布。</li>
+<li>这个视角下，降维就是计算每个数据点对应隐变量的后验。</li>
+<li>这种把 PCA 写成概率模型的方式叫概率 PCA。它是第 11 章隐变量模型的一般做法的起点。</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>PCA 是线性降维：找一个低维子空间，把数据投影上去。</li>
+<li>主成分是数据协方差矩阵前 M 个最大特征值对应的特征向量。最大方差和最小重构误差两种视角结论相同。</li>
+<li>对应的矩阵运算是保留前 M 个奇异值的低秩近似。</li>
+<li>做之前要先中心化，特征取值范围差别大时要标准化。</li>
+<li>PCA 也可以看成隐变量模型，数据由低维隐变量生成。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第11章-高斯混合模型的密度估计"><a href="#第11章-高斯混合模型的密度估计" class="headerlink" title="第11章 高斯混合模型的密度估计"></a>第11章 高斯混合模型的密度估计</h1><h2 id="11-1-高斯混合模型"><a href="#11-1-高斯混合模型" class="headerlink" title="11.1 高斯混合模型"></a>11.1 高斯混合模型</h2><ul>
+<li><p>密度估计的任务：根据数据估计出数据服从的概率分布。</p>
+</li>
+<li><p>单个高斯分布只有一个峰，描述不了形状复杂的数据，比如分成两堆的数据。</p>
+</li>
+<li><p>高斯混合模型把多个高斯分布加权叠加：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(x) = Σₖ πₖ N(x | μₖ, Σₖ)</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><code>K</code> 是高斯分布的个数，每个叫一个分量。</li>
+<li><code>πₖ</code> 是混合权重，表示每个分量所占的比例，所有权重之和为 1，并且都不小于 0。</li>
+<li><code>μₖ</code> 和 <code>Σₖ</code> 是第 k 个分量的均值和协方差。</li>
+</ul>
+</li>
+<li><p>只要分量够多，高斯混合模型可以逼近任意形状的分布。</p>
+</li>
+</ul>
+<h2 id="11-2-通过最大似然进行参数学习"><a href="#11-2-通过最大似然进行参数学习" class="headerlink" title="11.2 通过最大似然进行参数学习"></a>11.2 通过最大似然进行参数学习</h2><ul>
+<li><p>给定数据，用最大似然估计求出所有的 <code>πₖ</code>、<code>μₖ</code>、<code>Σₖ</code>。</p>
+</li>
+<li><p>对数似然是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">log p(X | π, μ, Σ) = Σₙ log Σₖ πₖ N(xₙ | μₖ, Σₖ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>log 里面是求和，求导之后无法直接解出参数，没有闭式解。</p>
+</li>
+<li><p>观察参数更新公式会发现：估计均值时需要知道每个数据点属于哪个分量，而判断属于哪个分量又需要知道均值。两者互相依赖，只能交替迭代。</p>
+</li>
+</ul>
+<h3 id="11-2-1-响应度"><a href="#11-2-1-响应度" class="headerlink" title="11.2.1 响应度"></a>11.2.1 响应度</h3><ul>
+<li><p>响应度（责任）是数据点 <code>xₙ</code> 由第 k 个分量产生的后验概率，由贝叶斯定理得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">r_nk = πₖ N(xₙ | μₖ, Σₖ) / Σⱼ πⱼ N(xₙ | μⱼ, Σⱼ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>可以理解为：看完数据点之后，认为它来自第 k 个分量的可能性有多大。</p>
+</li>
+<li><p>对每个数据点，所有响应度之和等于 1。</p>
+</li>
+</ul>
+<h3 id="11-2-2-更新均值"><a href="#11-2-2-更新均值" class="headerlink" title="11.2.2 更新均值"></a>11.2.2 更新均值</h3><ul>
+<li><p>把对数似然对 <code>μₖ</code> 求导并令其为 0，得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">μₖ = Σₙ r_nk xₙ / Σₙ r_nk</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>新的均值是所有数据点的加权平均，权重是响应度。</p>
+</li>
+</ul>
+<h3 id="11-2-3-更新协方差"><a href="#11-2-3-更新协方差" class="headerlink" title="11.2.3 更新协方差"></a>11.2.3 更新协方差</h3><ul>
+<li><p>同样求导，得到：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Σₖ = Σₙ r_nk (xₙ − μₖ)(xₙ − μₖ)ᵀ / Σₙ r_nk</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>也是以响应度为权重的加权平均。</p>
+</li>
+</ul>
+<h3 id="11-2-4-更新混合权重"><a href="#11-2-4-更新混合权重" class="headerlink" title="11.2.4 更新混合权重"></a>11.2.4 更新混合权重</h3><ul>
+<li><p>混合权重的更新公式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">πₖ = (1/N) Σₙ r_nk</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>新的权重等于所有数据点对第 k 个分量的响应度的平均值，也就是认为属于这个分量的数据点所占的比例。</p>
+</li>
+</ul>
+<h2 id="11-3-EM-算法"><a href="#11-3-EM-算法" class="headerlink" title="11.3 EM 算法"></a>11.3 EM 算法</h2><ul>
+<li><p>EM 算法（期望最大化算法）解决上面“互相依赖”的问题，做法是交替执行两步：</p>
+<ol>
+<li>E 步（期望步）：用当前的参数，计算每个数据点对每个分量的响应度 <code>r_nk</code>。</li>
+<li>M 步（最大化步）：用计算出的响应度当作权重，按 11.2 节的公式更新 <code>πₖ</code>、<code>μₖ</code>、<code>Σₖ</code>。</li>
+</ol>
+</li>
+<li><p>不断重复这两步，直到对数似然不再明显增加。</p>
+</li>
+<li><p>性质：</p>
+<ul>
+<li>每次迭代之后，对数似然不会下降。</li>
+<li>只保证收敛到局部最优，结果依赖参数的初始值。实际使用时一般随机初始化多次，取似然最大的结果。</li>
+</ul>
+</li>
+</ul>
+<h2 id="11-4-隐变量视角"><a href="#11-4-隐变量视角" class="headerlink" title="11.4 隐变量视角"></a>11.4 隐变量视角</h2><h3 id="11-4-1-生成过程与概率模型"><a href="#11-4-1-生成过程与概率模型" class="headerlink" title="11.4.1 生成过程与概率模型"></a>11.4.1 生成过程与概率模型</h3><ul>
+<li><p>把高斯混合模型看成一个生成模型，并引入隐变量。生成一个数据点的过程：</p>
+<ol>
+<li>按混合权重 <code>πₖ</code> 抽一个分量编号 <code>zₙ</code>。</li>
+<li>从第 <code>zₙ</code> 个高斯分布中抽出一个数据点 <code>xₙ</code>。</li>
+</ol>
+</li>
+<li><p><code>zₙ</code> 表示数据点属于哪个分量。它在数据里是看不到的，是隐变量。</p>
+</li>
+</ul>
+<h3 id="11-4-2-似然"><a href="#11-4-2-似然" class="headerlink" title="11.4.2 似然"></a>11.4.2 似然</h3><ul>
+<li><p>用全概率公式把隐变量消掉：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(xₙ | π, μ, Σ) = Σₖ p(zₙ = k | π) p(xₙ | zₙ = k, μ, Σ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>结果和 11.2 节的公式一致。对数里仍然有求和，直接最大化还是困难。</p>
+</li>
+</ul>
+<h3 id="11-4-3-后验分布"><a href="#11-4-3-后验分布" class="headerlink" title="11.4.3 后验分布"></a>11.4.3 后验分布</h3><ul>
+<li><p>根据贝叶斯定理，隐变量的后验概率：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">p(zₙ = k | xₙ) = πₖ N(xₙ | μₖ, Σₖ) / Σⱼ πⱼ N(xₙ | μⱼ, Σⱼ)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>这个式子和 11.2.1 节的响应度完全相同。也就是说，E 步计算响应度，实际上是在计算隐变量的后验概率。</p>
+</li>
+</ul>
+<h3 id="11-4-4-扩展到完整数据集"><a href="#11-4-4-扩展到完整数据集" class="headerlink" title="11.4.4 扩展到完整数据集"></a>11.4.4 扩展到完整数据集</h3><ul>
+<li>如果隐变量 <code>zₙ</code> 是已知的，对数似然里就不存在求和，可以直接求导，得到和 11.2 节相同的更新公式。</li>
+<li>实际上 <code>zₙ</code> 未知。EM 算法的做法是用它的后验概率（响应度）代替。</li>
+</ul>
+<h3 id="11-4-5-再探-EM-算法"><a href="#11-4-5-再探-EM-算法" class="headerlink" title="11.4.5 再探 EM 算法"></a>11.4.5 再探 EM 算法</h3><ul>
+<li><p>由上面的推导，EM 算法可以一般地描述为：</p>
+<ul>
+<li>E 步：计算隐变量的后验分布。</li>
+<li>M 步：用后验分布代替未知的隐变量，最大化完整数据的对数似然的期望。</li>
+</ul>
+</li>
+<li><p>这个描述不依赖于高斯分布，任何带隐变量的模型都可以用 EM 算法求解。</p>
+</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>高斯混合模型用多个高斯分布加权叠加，可以逼近任意分布。</li>
+<li>对数似然里 log 后面有求和，没有闭式解，因为“每个点属于哪个分量”和“每个分量的参数”互相依赖。</li>
+<li>EM 算法交替进行：E 步用当前参数算响应度，M 步用响应度当权重更新参数。</li>
+<li>EM 算法只保证收敛到局部最优，对初始值敏感。</li>
+<li>响应度就是隐变量的后验概率。EM 算法适用于所有的隐变量模型。</li>
+</ul>
+</blockquote>
+<br/>
+
+<h1 id="第12章-用支持向量机进行分类"><a href="#第12章-用支持向量机进行分类" class="headerlink" title="第12章 用支持向量机进行分类"></a>第12章 用支持向量机进行分类</h1><h2 id="12-1-分离超平面"><a href="#12-1-分离超平面" class="headerlink" title="12.1 分离超平面"></a>12.1 分离超平面</h2><ul>
+<li><p>任务是二分类：给定两类带标签的数据点，标签是 +1 和 −1，找一个规则把两类分开。</p>
+</li>
+<li><p>支持向量机的做法是找一个超平面：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">wᵀx + b = 0</span><br></pre></td></tr></table></figure>
+
+<p><code>w</code> 是超平面的法向量，决定它的方向；<code>b</code> 决定它离原点的距离。</p>
+</li>
+<li><p>判断一个新点属于哪一类，看它代入 <code>wᵀx + b</code> 之后的结果是正还是负：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">y = sign(wᵀx + b)</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>一个点到超平面的距离是 <code>|wᵀx + b| / ‖w‖</code>。</p>
+</li>
+<li><p>能把两类分开的超平面通常有很多个。支持向量机的选择标准是：让超平面离两类中最近的点都尽可能远。</p>
+</li>
+</ul>
+<h2 id="12-2-原始支持向量机"><a href="#12-2-原始支持向量机" class="headerlink" title="12.2 原始支持向量机"></a>12.2 原始支持向量机</h2><h3 id="12-2-1-间隔的概念"><a href="#12-2-1-间隔的概念" class="headerlink" title="12.2.1 间隔的概念"></a>12.2.1 间隔的概念</h3><ul>
+<li>间隔是超平面到两类中最近样本点的距离之和。</li>
+<li>间隔越大，分类的容错空间越大，新数据被分错的可能性越小。</li>
+<li>所以目标是最大化间隔。</li>
+</ul>
+<h3 id="12-2-2-间隔的传统推导"><a href="#12-2-2-间隔的传统推导" class="headerlink" title="12.2.2 间隔的传统推导"></a>12.2.2 间隔的传统推导</h3><ul>
+<li><p>让所有样本点满足下面的条件：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yₙ(wᵀxₙ + b) ≥ 1        n = 1, ..., N</span><br></pre></td></tr></table></figure>
+
+<p>因为 <code>yₙ</code> 和 <code>wᵀxₙ + b</code> 同号时乘积为正，这个式子的意思是每个点都在超平面的正确一侧，并且离超平面有一定的距离。</p>
+</li>
+<li><p>在这个约束下，间隔等于 <code>2 / ‖w‖</code>。最大化间隔等价于最小化 <code>‖w‖</code>，于是得到优化问题：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min ½ ‖w‖²        s.t.  yₙ(wᵀxₙ + b) ≥ 1</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>目标函数是二次的，约束是线性的，这是一个二次规划问题（7.3.2 节），而且是凸的。</p>
+</li>
+</ul>
+<h3 id="12-2-3-为什么可以设定间隔的长度为-1"><a href="#12-2-3-为什么可以设定间隔的长度为-1" class="headerlink" title="12.2.3 为什么可以设定间隔的长度为 1"></a>12.2.3 为什么可以设定间隔的长度为 1</h3><ul>
+<li>把 <code>w</code> 和 <code>b</code> 同时乘以一个正数，表示的还是同一个超平面，但 <code>|wᵀx + b|</code> 的数值会跟着变。</li>
+<li>也就是说，“最近点到超平面的函数间隔”可以是任意正数。既然如此，直接规定它等于 1。</li>
+<li>这样规定之后，最近点到超平面的距离就是 <code>1 / ‖w‖</code>，最小化 <code>‖w‖</code> 就等于最大化这个距离。</li>
+</ul>
+<h3 id="12-2-4-软间隔-SVM：几何观点"><a href="#12-2-4-软间隔-SVM：几何观点" class="headerlink" title="12.2.4 软间隔 SVM：几何观点"></a>12.2.4 软间隔 SVM：几何观点</h3><ul>
+<li><p>实际数据经常无法用一个超平面完全分开。硬性要求全部分开，会导致过拟合。</p>
+</li>
+<li><p>软间隔的做法：允许某些点不满足约束，但每一个违反的点要付出代价。给每个点引入一个松弛变量 <code>ξₙ ≥ 0</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">yₙ(wᵀxₙ + b) ≥ 1 − ξₙ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>优化问题变成：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min ½ ‖w‖² + C Σₙ ξₙ        s.t.  yₙ(wᵀxₙ + b) ≥ 1 − ξₙ        ξₙ ≥ 0</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><code>C</code> 控制对违反约束的惩罚力度。<code>C</code> 很大时，几乎不允许违反，接近硬间隔；<code>C</code> 很小时，容忍更多的点违反，间隔会更宽。</p>
+</li>
+</ul>
+<h3 id="12-2-5-软间隔-SVM：损失函数观点"><a href="#12-2-5-软间隔-SVM：损失函数观点" class="headerlink" title="12.2.5 软间隔 SVM：损失函数观点"></a>12.2.5 软间隔 SVM：损失函数观点</h3><ul>
+<li><p>上面的目标函数可以改写成 8.2 节的“损失 + 正则化”的形式：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">min  Σₙ max(0, 1 − yₙ(wᵀxₙ + b))  +  λ ‖w‖²</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>第一项叫 hinge 损失（合页损失）。预测正确并且间隔足够时为 0；否则随违反的程度线性增长。</p>
+</li>
+<li><p>第二项是 L2 正则化。<code>λ</code> 和 <code>C</code> 的作用相反，<code>λ</code> 相当于 <code>1/C</code>。</p>
+</li>
+<li><p>hinge 损失是 0-1 损失的一个凸的上界，所以它既保留了分类损失的含义，又便于求解。</p>
+</li>
+<li><p>从这个角度看，支持向量机和线性回归的岭回归是同一个框架下的方法，区别在于用的损失函数不同。</p>
+</li>
+</ul>
+<h2 id="12-3-对偶支持向量机"><a href="#12-3-对偶支持向量机" class="headerlink" title="12.3 对偶支持向量机"></a>12.3 对偶支持向量机</h2><ul>
+<li><p>用 7.2 节的拉格朗日乘子法处理 12.2 节的约束优化问题，每个样本对应一个乘子 <code>αₙ</code>。</p>
+</li>
+<li><p>把约束放进目标函数，先对 <code>w</code> 和 <code>b</code> 求导，再把结果代回去，得到关于 <code>α</code> 的对偶问题。这个对偶问题也是凸的。</p>
+</li>
+<li><p>转成对偶形式有两个好处：</p>
+<ul>
+<li>目标函数里数据只以内积 <code>xₙᵀxₘ</code> 的形式出现，这为 12.4 节的核方法创造了条件。</li>
+<li>解是稀疏的，大部分 <code>αₙ</code> 等于 0。</li>
+</ul>
+</li>
+</ul>
+<h3 id="12-3-1-由拉格朗日乘子导出凸对偶"><a href="#12-3-1-由拉格朗日乘子导出凸对偶" class="headerlink" title="12.3.1 由拉格朗日乘子导出凸对偶"></a>12.3.1 由拉格朗日乘子导出凸对偶</h3><ul>
+<li><p>对偶问题是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">max  Σₙ αₙ − ½ Σₙ Σₘ αₙαₘ yₙyₘ (xₙᵀxₘ)</span><br><span class="line">s.t.  αₙ ≥ 0        Σₙ αₙyₙ = 0</span><br></pre></td></tr></table></figure>
+</li>
+<li><p>解出 <code>α</code> 之后，再求 <code>w</code> 和 <code>b</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">w = Σₙ αₙ yₙ xₙ</span><br></pre></td></tr></table></figure>
+</li>
+<li><p><code>w</code> 是所有训练样本的线性组合，组合系数是 <code>αₙyₙ</code>。</p>
+</li>
+<li><p><code>αₙ &gt; 0</code> 的样本点才对 <code>w</code> 有贡献，这些点叫支持向量。它们是离超平面最近的那些点，其他点移动位置不影响结果。</p>
+</li>
+<li><p><code>b</code> 可以利用任意一个支持向量满足 <code>yₙ(wᵀxₙ + b) = 1</code> 求出来。</p>
+</li>
+</ul>
+<h3 id="12-3-2-对偶-SVM：凸包观点"><a href="#12-3-2-对偶-SVM：凸包观点" class="headerlink" title="12.3.2 对偶 SVM：凸包观点"></a>12.3.2 对偶 SVM：凸包观点</h3><ul>
+<li>几何解释：把每一类的数据点用线段连接起来，围成两个凸多面体，叫凸包。</li>
+<li>对偶 SVM 求解的问题，等价于求两个凸包上距离最近的两个点。</li>
+<li>这两个最近点的连线方向就是 <code>w</code> 的方向，最优超平面与这条连线垂直，并且穿过连线的中点。</li>
+<li>最近点在凸包的顶点上，顶点对应的正是支持向量。</li>
+</ul>
+<h2 id="12-4-核"><a href="#12-4-核" class="headerlink" title="12.4 核"></a>12.4 核</h2><ul>
+<li><p>有些数据用直线（超平面）分不开，例如一圈里面一类、外面一类。</p>
+</li>
+<li><p>解决办法：把数据映射到更高维的空间 <code>φ(x)</code>，维度越高，线性可分的可能性越大。</p>
+</li>
+<li><p>问题：高维空间里维数可能极高，直接计算代价很大。</p>
+</li>
+<li><p>观察 12.3 节的对偶问题，数据只以内积的形式出现。高维空间中的内积是 <code>⟨φ(xₙ), φ(xₘ)⟩</code>。如果能找到一个函数，直接由原始数据算出这个内积，就不需要真的把数据变换到高维：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">k(xₙ, xₘ) = ⟨φ(xₙ), φ(xₘ)⟩</span><br></pre></td></tr></table></figure>
+
+<p>这个函数叫核函数。这种做法叫核技巧。</p>
+</li>
+<li><p>常用的核函数：</p>
+<ul>
+<li>多项式核：<code>k(x, z) = (xᵀz + c)ᵏ</code>，对应阶数一定的多项式特征。</li>
+<li>高斯核（RBF 核）：<code>k(x, z) = exp(−‖x − z‖² / (2σ²))</code>，对应一个无穷维的特征空间。</li>
+</ul>
+</li>
+<li><p>一个对称函数要成为合法的核函数，条件是它对应的矩阵（对任意一组数据，由两两核函数值组成的矩阵）是半正定的。这叫 Mercer 定理，用到了 3.2.3 节的对称半正定矩阵。</p>
+</li>
+<li><p>使用核函数之后，决策函数是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">f(x) = Σₙ αₙyₙ k(xₙ, x) + b</span><br></pre></td></tr></table></figure>
+
+<p>只需要对支持向量求和。</p>
+</li>
+</ul>
+<h2 id="12-5-数值解"><a href="#12-5-数值解" class="headerlink" title="12.5 数值解"></a>12.5 数值解</h2><ul>
+<li>对偶问题的规模和样本个数有关，样本很多时需要专门的求解算法。</li>
+<li>常用的算法是序列最小优化（SMO）：每次只挑选两个拉格朗日乘子来优化，固定其余的，反复进行直到收敛。</li>
+<li>实际项目中不需要自己实现，直接使用现成的库，或者通用的凸优化求解器。</li>
+</ul>
+<p><strong>请记住</strong></p>
+<blockquote>
+<ul>
+<li>支持向量机找的是离两类最近样本点最远的超平面，即间隔最大的超平面。</li>
+<li>最大化间隔等价于在约束 <code>yₙ(wᵀxₙ + b) ≥ 1</code> 下最小化 <code>‖w‖²</code>，是一个凸二次规划问题。</li>
+<li>软间隔允许部分点违反约束，等价于 hinge 损失加 L2 正则化。</li>
+<li>对偶形式里数据只以内积出现，<code>αₙ &gt; 0</code> 的样本叫支持向量。</li>
+<li>核函数直接计算高维空间的内积，不需要显式地变换到高维，常用的有高斯核和多项式核。</li>
+</ul>
+</blockquote>
+
+    </div>
+    
+    <div class="post-footer">
+        <div>
+            
+            转载声明：
+            商业转载请联系作者获得授权,非商业转载请注明出处 © <a href="" target="_blank">cxx</a>
+            
+            
+        </div>
+        <div>
+            
+        </div>
+    </div>
+</article>
+<div class="article-nav prev-next-wrap clearfix">
+    
+    
+    <a href="/2026/12/02/fpga/%E6%95%B0%E5%AD%97%E8%AE%BE%E8%AE%A1%E5%92%8C%E8%AE%A1%E7%AE%97%E6%9C%BA%E4%BD%93%E7%B3%BB%E7%BB%93%E6%9E%84/" class="next-post btn btn-default" title='《数字设计和计算机体系结构》全书内容提炼总结'>
+        <span class="hidden-lg">下一篇</span>
+        <span class="hidden-xs">
+            《数字设计和计算机体系结构》全书内容提炼总结</span><i class="fa fa-angle-right fa-fw"></i>
+    </a>
+    
+</div>
+
+<div id="comments">
+    
+    <script src="https://giscus.app/client.js"
+        data-repo="cxxlog/myblog-comment"
+        data-repo-id="R_kgDOVzxsBw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVzxsB84DLdxb"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+
+</div>
+
+                </main>
+                
+                    <aside id="article-toc" role="navigation" class="col-md-4">
+    <div class="widget">
+        <h3 class="title">
+            文章目录
+        </h3>
+        
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80"><span class="toc-text">第一部分 数学基础</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC1%E7%AB%A0-%E5%BC%95%E8%A8%80%E4%B8%8E%E5%8A%A8%E6%9C%BA"><span class="toc-text">第1章 引言与动机</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-1-%E5%AF%BB%E6%89%BE%E7%9B%B4%E8%A7%82%E7%9A%84%E8%AF%8D%E8%AF%AD"><span class="toc-text">1.1 寻找直观的词语</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-2-%E9%98%85%E8%AF%BB%E6%9C%AC%E4%B9%A6%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E6%B3%95"><span class="toc-text">1.2 阅读本书的两种方法</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC2%E7%AB%A0-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0"><span class="toc-text">第2章 线性代数</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84"><span class="toc-text">2.1 线性方程组</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-2-%E7%9F%A9%E9%98%B5"><span class="toc-text">2.2 矩阵</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-1-%E7%9F%A9%E9%98%B5%E5%8A%A0%E6%B3%95%E4%B8%8E%E4%B9%98%E6%B3%95"><span class="toc-text">2.2.1 矩阵加法与乘法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-2-%E9%80%86%E5%92%8C%E8%BD%AC%E7%BD%AE"><span class="toc-text">2.2.2 逆和转置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-3-%E6%A0%87%E9%87%8F%E4%B9%98%E6%B3%95"><span class="toc-text">2.2.3 标量乘法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-4-%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E7%AE%80%E6%B4%81%E8%A1%A8%E7%A4%BA"><span class="toc-text">2.2.4 线性方程组的简洁表示</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-3-%E8%A7%A3%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84"><span class="toc-text">2.3 解线性方程组</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-1-%E7%89%B9%E8%A7%A3%E5%92%8C%E9%80%9A%E8%A7%A3"><span class="toc-text">2.3.1 特解和通解</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-2-%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2"><span class="toc-text">2.3.2 初等变换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-3-1-%E6%8A%80%E5%B7%A7"><span class="toc-text">2.3.3 -1 技巧</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-3-4-%E6%B1%82%E8%A7%A3%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84%E7%9A%84%E7%AE%97%E6%B3%95"><span class="toc-text">2.3.4 求解线性方程组的算法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-4-%E5%90%91%E9%87%8F%E7%A9%BA%E9%97%B4"><span class="toc-text">2.4 向量空间</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-1-%E7%BE%A4"><span class="toc-text">2.4.1 群</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-2-%E5%90%91%E9%87%8F%E7%A9%BA%E9%97%B4"><span class="toc-text">2.4.2 向量空间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-3-%E5%90%91%E9%87%8F%E5%AD%90%E7%A9%BA%E9%97%B4"><span class="toc-text">2.4.3 向量子空间</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-5-%E7%BA%BF%E6%80%A7%E6%97%A0%E5%85%B3"><span class="toc-text">2.5 线性无关</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-6-%E5%9F%BA%E4%B8%8E%E7%A7%A9"><span class="toc-text">2.6 基与秩</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-1-%E7%94%9F%E6%88%90%E9%9B%86%E4%B8%8E%E5%9F%BA"><span class="toc-text">2.6.1 生成集与基</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-6-2-%E7%A7%A9"><span class="toc-text">2.6.2 秩</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-7-%E7%BA%BF%E6%80%A7%E6%98%A0%E5%B0%84"><span class="toc-text">2.7 线性映射</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-1-%E7%BA%BF%E6%80%A7%E6%98%A0%E5%B0%84%E7%9A%84%E7%9F%A9%E9%98%B5%E8%A1%A8%E7%A4%BA"><span class="toc-text">2.7.1 线性映射的矩阵表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-2-%E5%9F%BA%E5%8F%98%E6%8D%A2"><span class="toc-text">2.7.2 基变换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-7-3-%E8%B1%A1%E4%B8%8E%E6%A0%B8"><span class="toc-text">2.7.3 象与核</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-8-%E4%BB%BF%E5%B0%84%E7%A9%BA%E9%97%B4"><span class="toc-text">2.8 仿射空间</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-8-1-%E4%BB%BF%E5%B0%84%E5%AD%90%E7%A9%BA%E9%97%B4"><span class="toc-text">2.8.1 仿射子空间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-8-2-%E4%BB%BF%E5%B0%84%E6%98%A0%E5%B0%84"><span class="toc-text">2.8.2 仿射映射</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC3%E7%AB%A0-%E8%A7%A3%E6%9E%90%E5%87%A0%E4%BD%95"><span class="toc-text">第3章 解析几何</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#3-1-%E8%8C%83%E6%95%B0"><span class="toc-text">3.1 范数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-2-%E5%86%85%E7%A7%AF"><span class="toc-text">3.2 内积</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-1-%E7%82%B9%E7%A7%AF"><span class="toc-text">3.2.1 点积</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-2-%E4%B8%80%E8%88%AC%E5%86%85%E7%A7%AF"><span class="toc-text">3.2.2 一般内积</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-3-%E5%AF%B9%E7%A7%B0%E6%AD%A3%E5%AE%9A%E7%9F%A9%E9%98%B5"><span class="toc-text">3.2.3 对称正定矩阵</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-3-%E9%95%BF%E5%BA%A6%E5%92%8C%E8%B7%9D%E7%A6%BB"><span class="toc-text">3.3 长度和距离</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-4-%E8%A7%92%E5%BA%A6%E5%92%8C%E6%AD%A3%E4%BA%A4%E6%80%A7"><span class="toc-text">3.4 角度和正交性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-5-%E6%A0%87%E5%87%86%E6%AD%A3%E4%BA%A4%E5%9F%BA"><span class="toc-text">3.5 标准正交基</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-6-%E6%AD%A3%E4%BA%A4%E8%A1%A5"><span class="toc-text">3.6 正交补</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-7-%E5%87%BD%E6%95%B0%E5%86%85%E7%A7%AF"><span class="toc-text">3.7 函数内积</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-8-%E6%AD%A3%E4%BA%A4%E6%8A%95%E5%BD%B1"><span class="toc-text">3.8 正交投影</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-1-%E4%B8%80%E7%BB%B4%E5%AD%90%E7%A9%BA%E9%97%B4%EF%BC%88%E7%BA%BF%EF%BC%89%E7%9A%84%E6%8A%95%E5%BD%B1"><span class="toc-text">3.8.1 一维子空间（线）的投影</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-2-%E6%8A%95%E5%BD%B1%E5%88%B0%E4%B8%80%E8%88%AC%E5%AD%90%E7%A9%BA%E9%97%B4%E4%B8%8A"><span class="toc-text">3.8.2 投影到一般子空间上</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-3-Gram-Schmidt-%E6%AD%A3%E4%BA%A4%E5%8C%96"><span class="toc-text">3.8.3 Gram-Schmidt 正交化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-8-4-%E5%9C%A8%E4%BB%BF%E5%B0%84%E5%AD%90%E7%A9%BA%E9%97%B4%E4%B8%8A%E7%9A%84%E6%8A%95%E5%BD%B1"><span class="toc-text">3.8.4 在仿射子空间上的投影</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-9-%E6%97%8B%E8%BD%AC"><span class="toc-text">3.9 旋转</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-1-%E5%9C%A8-R%C2%B2-%E4%B8%8A%E6%97%8B%E8%BD%AC"><span class="toc-text">3.9.1 在 R² 上旋转</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-2-%E5%9C%A8-R%C2%B3-%E4%B8%8A%E6%97%8B%E8%BD%AC"><span class="toc-text">3.9.2 在 R³ 上旋转</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-3-%E5%9C%A8-R%E2%81%BF-%E4%B8%8A%E6%97%8B%E8%BD%AC"><span class="toc-text">3.9.3 在 Rⁿ 上旋转</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-9-4-%E6%97%8B%E8%BD%AC%E7%9A%84%E6%80%A7%E8%B4%A8"><span class="toc-text">3.9.4 旋转的性质</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC4%E7%AB%A0-%E7%9F%A9%E9%98%B5%E5%88%86%E8%A7%A3"><span class="toc-text">第4章 矩阵分解</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#4-1-%E8%A1%8C%E5%88%97%E5%BC%8F%E5%92%8C%E8%BF%B9"><span class="toc-text">4.1 行列式和迹</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2-%E7%89%B9%E5%BE%81%E5%80%BC%E5%92%8C%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F"><span class="toc-text">4.2 特征值和特征向量</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-3-Cholesky-%E5%88%86%E8%A7%A3"><span class="toc-text">4.3 Cholesky 分解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-4-%E7%89%B9%E5%BE%81%E5%88%86%E8%A7%A3%E5%92%8C%E5%AF%B9%E8%A7%92%E5%8C%96"><span class="toc-text">4.4 特征分解和对角化</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-5-%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3"><span class="toc-text">4.5 奇异值分解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-1-SVD-%E7%9A%84%E5%87%A0%E4%BD%95%E7%9B%B4%E8%A7%82"><span class="toc-text">4.5.1 SVD 的几何直观</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-2-SVD-%E7%9A%84%E6%9E%84%E9%80%A0"><span class="toc-text">4.5.2 SVD 的构造</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-3-%E7%89%B9%E5%BE%81%E5%88%86%E8%A7%A3%E4%B8%8E%E5%A5%87%E5%BC%82%E5%80%BC%E5%88%86%E8%A7%A3"><span class="toc-text">4.5.3 特征分解与奇异值分解</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-6-%E7%9F%A9%E9%98%B5%E8%BF%91%E4%BC%BC"><span class="toc-text">4.6 矩阵近似</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-7-%E7%9F%A9%E9%98%B5%E5%8F%91%E5%B1%95%E5%8F%B2"><span class="toc-text">4.7 矩阵发展史</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC5%E7%AB%A0-%E5%90%91%E9%87%8F%E5%BE%AE%E7%A7%AF%E5%88%86"><span class="toc-text">第5章 向量微积分</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#5-1-%E4%B8%80%E5%85%83%E5%87%BD%E6%95%B0%E7%9A%84%E5%BE%AE%E5%88%86"><span class="toc-text">5.1 一元函数的微分</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-1-%E6%B3%B0%E5%8B%92%E7%BA%A7%E6%95%B0"><span class="toc-text">5.1.1 泰勒级数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-2-%E6%B1%82%E5%AF%BC%E6%B3%95%E5%88%99"><span class="toc-text">5.1.2 求导法则</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-2-%E5%81%8F%E5%BE%AE%E5%88%86%E5%92%8C%E6%A2%AF%E5%BA%A6"><span class="toc-text">5.2 偏微分和梯度</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-1-%E5%81%8F%E5%BE%AE%E5%88%86%E7%9A%84%E5%9F%BA%E6%9C%AC%E6%B3%95%E5%88%99"><span class="toc-text">5.2.1 偏微分的基本法则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-2-%E9%93%BE%E5%BC%8F%E6%B3%95%E5%88%99"><span class="toc-text">5.2.2 链式法则</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-3-%E5%90%91%E9%87%8F%E5%80%BC%E5%87%BD%E6%95%B0%E7%9A%84%E6%A2%AF%E5%BA%A6"><span class="toc-text">5.3 向量值函数的梯度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-4-%E7%9F%A9%E9%98%B5%E6%A2%AF%E5%BA%A6"><span class="toc-text">5.4 矩阵梯度</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-5-%E6%A2%AF%E5%BA%A6%E8%AE%A1%E7%AE%97%E4%B8%AD%E7%9A%84%E5%B8%B8%E7%94%A8%E7%AD%89%E5%BC%8F"><span class="toc-text">5.5 梯度计算中的常用等式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-6-%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86"><span class="toc-text">5.6 反向传播与自动微分</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-1-%E6%B7%B1%E5%BA%A6%E7%BD%91%E7%BB%9C%E4%B8%AD%E7%9A%84%E6%A2%AF%E5%BA%A6"><span class="toc-text">5.6.1 深度网络中的梯度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-6-2-%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86"><span class="toc-text">5.6.2 自动微分</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-7-%E9%AB%98%E9%98%B6%E5%AF%BC%E6%95%B0"><span class="toc-text">5.7 高阶导数</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-8-%E7%BA%BF%E6%80%A7%E5%8C%96%E5%92%8C%E5%A4%9A%E5%85%83%E6%B3%B0%E5%8B%92%E7%BA%A7%E6%95%B0"><span class="toc-text">5.8 线性化和多元泰勒级数</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC6%E7%AB%A0-%E6%A6%82%E7%8E%87%E5%92%8C%E5%88%86%E5%B8%83"><span class="toc-text">第6章 概率和分布</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#6-1-%E6%A6%82%E7%8E%87%E7%A9%BA%E9%97%B4%E7%9A%84%E6%9E%84%E9%80%A0"><span class="toc-text">6.1 概率空间的构造</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-1-%E5%93%B2%E5%AD%A6%E9%97%AE%E9%A2%98"><span class="toc-text">6.1.1 哲学问题</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-2-%E6%A6%82%E7%8E%87%E5%92%8C%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F"><span class="toc-text">6.1.2 概率和随机变量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-3-%E7%BB%9F%E8%AE%A1"><span class="toc-text">6.1.3 统计</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-2-%E7%A6%BB%E6%95%A3%E6%A6%82%E7%8E%87%E5%92%8C%E8%BF%9E%E7%BB%AD%E6%A6%82%E7%8E%87"><span class="toc-text">6.2 离散概率和连续概率</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-1-%E7%A6%BB%E6%95%A3%E6%A6%82%E7%8E%87"><span class="toc-text">6.2.1 离散概率</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-2-%E8%BF%9E%E7%BB%AD%E6%A6%82%E7%8E%87"><span class="toc-text">6.2.2 连续概率</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-3-%E7%A6%BB%E6%95%A3%E5%88%86%E5%B8%83%E5%92%8C%E8%BF%9E%E7%BB%AD%E5%88%86%E5%B8%83%E7%9A%84%E5%AF%B9%E6%AF%94"><span class="toc-text">6.2.3 离散分布和连续分布的对比</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-3-%E5%8A%A0%E6%B3%95%E6%B3%95%E5%88%99%E3%80%81%E4%B9%98%E6%B3%95%E6%B3%95%E5%88%99%E5%92%8C%E8%B4%9D%E5%8F%B6%E6%96%AF%E5%AE%9A%E7%90%86"><span class="toc-text">6.3 加法法则、乘法法则和贝叶斯定理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-4-%E6%A6%82%E8%A6%81%E7%BB%9F%E8%AE%A1%E9%87%8F%E5%92%8C%E7%8B%AC%E7%AB%8B%E6%80%A7"><span class="toc-text">6.4 概要统计量和独立性</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-1-%E5%9D%87%E5%80%BC%E4%B8%8E%E6%96%B9%E5%B7%AE"><span class="toc-text">6.4.1 均值与方差</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-2-%E7%BB%8F%E9%AA%8C%E5%9D%87%E5%80%BC%E4%B8%8E%E5%8D%8F%E6%96%B9%E5%B7%AE"><span class="toc-text">6.4.2 经验均值与协方差</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-3-%E6%96%B9%E5%B7%AE%E7%9A%84%E4%B8%89%E7%A7%8D%E8%A1%A8%E8%BE%BE"><span class="toc-text">6.4.3 方差的三种表达</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-4-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E7%9A%84%E6%B1%82%E5%92%8C%E4%B8%8E%E5%8F%98%E6%8D%A2"><span class="toc-text">6.4.4 随机变量的求和与变换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-5-%E7%BB%9F%E8%AE%A1%E7%8B%AC%E7%AB%8B%E6%80%A7"><span class="toc-text">6.4.5 统计独立性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-6-%E9%9A%8F%E6%9C%BA%E5%8F%98%E9%87%8F%E7%9A%84%E5%86%85%E7%A7%AF"><span class="toc-text">6.4.6 随机变量的内积</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-5-%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83"><span class="toc-text">6.5 高斯分布</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-1-%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83%E7%9A%84%E8%BE%B9%E7%BC%98%E5%88%86%E5%B8%83%E5%92%8C%E6%9D%A1%E4%BB%B6%E5%88%86%E5%B8%83%E6%98%AF%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83"><span class="toc-text">6.5.1 高斯分布的边缘分布和条件分布是高斯分布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-2-%E9%AB%98%E6%96%AF%E5%AF%86%E5%BA%A6%E7%9A%84%E4%B9%98%E7%A7%AF"><span class="toc-text">6.5.2 高斯密度的乘积</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-3-%E6%B1%82%E5%92%8C%E4%B8%8E%E7%BA%BF%E6%80%A7%E5%8F%98%E6%8D%A2"><span class="toc-text">6.5.3 求和与线性变换</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-4-%E5%A4%9A%E5%85%83%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83%E6%8A%BD%E6%A0%B7"><span class="toc-text">6.5.4 多元高斯分布抽样</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-6-%E5%85%B1%E8%BD%AD%E4%B8%8E%E6%8C%87%E6%95%B0%E6%97%8F"><span class="toc-text">6.6 共轭与指数族</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-1-%E5%85%B1%E8%BD%AD"><span class="toc-text">6.6.1 共轭</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-2-%E5%85%85%E5%88%86%E7%BB%9F%E8%AE%A1%E9%87%8F"><span class="toc-text">6.6.2 充分统计量</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-6-3-%E6%8C%87%E6%95%B0%E6%97%8F"><span class="toc-text">6.6.3 指数族</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-7-%E5%8F%98%E9%87%8F%E6%9B%BF%E6%8D%A2-x2F-%E9%80%86%E5%8F%98%E6%8D%A2"><span class="toc-text">6.7 变量替换&#x2F;逆变换</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-1-%E5%88%86%E5%B8%83%E5%87%BD%E6%95%B0%E6%8A%80%E5%B7%A7"><span class="toc-text">6.7.1 分布函数技巧</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-7-2-%E5%8F%98%E9%87%8F%E6%9B%BF%E6%8D%A2"><span class="toc-text">6.7.2 变量替换</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC7%E7%AB%A0-%E8%BF%9E%E7%BB%AD%E4%BC%98%E5%8C%96"><span class="toc-text">第7章 连续优化</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#7-1-%E4%BD%BF%E7%94%A8%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D%E7%9A%84%E4%BC%98%E5%8C%96"><span class="toc-text">7.1 使用梯度下降的优化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-1-%E6%AD%A5%E9%95%BF"><span class="toc-text">7.1.1 步长</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-2-%E5%8A%A8%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D%E6%B3%95"><span class="toc-text">7.1.2 动量梯度下降法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-1-3-%E9%9A%8F%E6%9C%BA%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D"><span class="toc-text">7.1.3 随机梯度下降</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-2-%E7%BA%A6%E6%9D%9F%E4%BC%98%E5%8C%96%E5%92%8C%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E4%B9%98%E5%AD%90"><span class="toc-text">7.2 约束优化和拉格朗日乘子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-3-%E5%87%B8%E4%BC%98%E5%8C%96"><span class="toc-text">7.3 凸优化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-1-%E7%BA%BF%E6%80%A7%E8%A7%84%E5%88%92"><span class="toc-text">7.3.1 线性规划</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-2-%E4%BA%8C%E6%AC%A1%E8%A7%84%E5%88%92"><span class="toc-text">7.3.2 二次规划</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-3-Legendre-Fenchel-%E5%8F%98%E6%8D%A2%E5%92%8C%E5%87%B8%E5%85%B1%E8%BD%AD"><span class="toc-text">7.3.3 Legendre-Fenchel 变换和凸共轭</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%9A%84%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98"><span class="toc-text">第二部分 机器学习的核心问题</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC8%E7%AB%A0-%E6%A8%A1%E5%9E%8B%E7%BB%93%E5%90%88%E6%95%B0%E6%8D%AE"><span class="toc-text">第8章 模型结合数据</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#8-1-%E6%95%B0%E6%8D%AE%E3%80%81%E6%A8%A1%E5%9E%8B%E4%B8%8E%E5%AD%A6%E4%B9%A0"><span class="toc-text">8.1 数据、模型与学习</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-1-%E7%94%A8%E5%90%91%E9%87%8F%E8%A1%A8%E7%A4%BA%E6%95%B0%E6%8D%AE"><span class="toc-text">8.1.1 用向量表示数据</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-2-%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%87%BD%E6%95%B0%E8%A1%A8%E7%A4%BA"><span class="toc-text">8.1.2 模型的函数表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-3-%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E8%A1%A8%E7%A4%BA"><span class="toc-text">8.1.3 模型的概率分布表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-1-4-%E5%AD%A6%E4%B9%A0%E5%8D%B3%E5%AF%BB%E6%89%BE%E5%8F%82%E6%95%B0"><span class="toc-text">8.1.4 学习即寻找参数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-2-%E7%BB%8F%E9%AA%8C%E9%A3%8E%E9%99%A9%E6%9C%80%E5%B0%8F%E5%8C%96"><span class="toc-text">8.2 经验风险最小化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-1-%E5%87%BD%E6%95%B0%E7%9A%84%E5%81%87%E8%AE%BE%E7%B1%BB%E5%88%AB"><span class="toc-text">8.2.1 函数的假设类别</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-2-%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE%E7%9A%84%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0"><span class="toc-text">8.2.2 训练数据的损失函数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-3-%E6%AD%A3%E5%88%99%E5%8C%96%E4%BB%A5%E5%87%8F%E5%B0%91%E8%BF%87%E6%8B%9F%E5%90%88"><span class="toc-text">8.2.3 正则化以减少过拟合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-4-%E7%94%A8%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%84%E4%BC%B0%E6%B3%9B%E5%8C%96%E6%80%A7%E8%83%BD"><span class="toc-text">8.2.4 用交叉验证评估泛化性能</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-3-%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1"><span class="toc-text">8.3 参数估计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-1-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1"><span class="toc-text">8.3.1 最大似然估计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-2-%E6%9C%80%E5%A4%A7%E5%90%8E%E9%AA%8C%E4%BC%B0%E8%AE%A1"><span class="toc-text">8.3.2 最大后验估计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-3-%E6%A8%A1%E5%9E%8B%E6%8B%9F%E5%90%88"><span class="toc-text">8.3.3 模型拟合</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-4-%E6%A6%82%E7%8E%87%E5%BB%BA%E6%A8%A1%E4%B8%8E%E6%8E%A8%E7%90%86"><span class="toc-text">8.4 概率建模与推理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-1-%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B"><span class="toc-text">8.4.1 概率模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-2-%E8%B4%9D%E5%8F%B6%E6%96%AF%E6%8E%A8%E7%90%86"><span class="toc-text">8.4.2 贝叶斯推理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-4-3-%E9%9A%90%E5%8F%98%E9%87%8F%E6%A8%A1%E5%9E%8B"><span class="toc-text">8.4.3 隐变量模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-5-%E6%9C%89%E5%90%91%E5%9B%BE%E6%A8%A1%E5%9E%8B"><span class="toc-text">8.5 有向图模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-5-1-%E5%9B%BE%E8%AF%AD%E4%B9%89"><span class="toc-text">8.5.1 图语义</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-5-2-%E6%9D%A1%E4%BB%B6%E7%8B%AC%E7%AB%8B%E5%92%8C-d-%E5%88%86%E7%A6%BB"><span class="toc-text">8.5.2 条件独立和 d 分离</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC9%E7%AB%A0-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92"><span class="toc-text">第9章 线性回归</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#9-1-%E7%95%8C%E5%AE%9A%E9%97%AE%E9%A2%98"><span class="toc-text">9.1 界定问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-2-%E5%8F%82%E6%95%B0%E4%BC%B0%E8%AE%A1"><span class="toc-text">9.2 参数估计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-1-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1"><span class="toc-text">9.2.1 最大似然估计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-2-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E4%B8%AD%E7%9A%84%E8%BF%87%E6%8B%9F%E5%90%88"><span class="toc-text">9.2.2 线性回归中的过拟合</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-3-%E6%9C%80%E5%A4%A7%E5%90%8E%E9%AA%8C%E4%BC%B0%E8%AE%A1"><span class="toc-text">9.2.3 最大后验估计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-4-%E4%BD%9C%E4%B8%BA%E6%AD%A3%E5%88%99%E5%8C%96%E7%9A%84-MAP-%E4%BC%B0%E8%AE%A1"><span class="toc-text">9.2.4 作为正则化的 MAP 估计</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-3-%E8%B4%9D%E5%8F%B6%E6%96%AF%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92"><span class="toc-text">9.3 贝叶斯线性回归</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-1-%E6%A8%A1%E5%9E%8B"><span class="toc-text">9.3.1 模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-2-%E5%85%88%E9%AA%8C%E9%A2%84%E6%B5%8B"><span class="toc-text">9.3.2 先验预测</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-3-%E5%90%8E%E9%AA%8C%E5%88%86%E5%B8%83"><span class="toc-text">9.3.3 后验分布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-4-%E5%90%8E%E9%AA%8C%E9%A2%84%E6%B5%8B"><span class="toc-text">9.3.4 后验预测</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-5-%E8%BE%B9%E7%BC%98%E4%BC%BC%E7%84%B6%E7%9A%84%E8%AE%A1%E7%AE%97"><span class="toc-text">9.3.5 边缘似然的计算</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-4-%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BD%9C%E4%B8%BA%E6%AD%A3%E4%BA%A4%E6%8A%95%E5%BD%B1"><span class="toc-text">9.4 最大似然作为正交投影</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC10%E7%AB%A0-%E7%94%A8%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%E8%BF%9B%E8%A1%8C%E9%99%8D%E7%BB%B4"><span class="toc-text">第10章 用主成分分析进行降维</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#10-1-%E6%8F%90%E5%87%BA%E9%97%AE%E9%A2%98"><span class="toc-text">10.1 提出问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-2-%E6%9C%80%E5%A4%A7%E5%8C%96%E6%96%B9%E5%B7%AE%E8%A7%86%E8%A7%92"><span class="toc-text">10.2 最大化方差视角</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-2-1-%E5%85%B7%E6%9C%89%E6%9C%80%E5%A4%A7%E6%96%B9%E5%B7%AE%E7%9A%84%E6%96%B9%E5%90%91"><span class="toc-text">10.2.1 具有最大方差的方向</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-2-2-%E5%85%B7%E6%9C%89%E6%9C%80%E5%A4%A7%E6%96%B9%E5%B7%AE%E7%9A%84-M-%E7%BB%B4%E5%AD%90%E7%A9%BA%E9%97%B4"><span class="toc-text">10.2.2 具有最大方差的 M 维子空间</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-3-%E6%8A%95%E5%BD%B1%E8%A7%86%E8%A7%92"><span class="toc-text">10.3 投影视角</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-1-%E8%83%8C%E6%99%AF%E5%92%8C%E7%9B%AE%E6%A0%87"><span class="toc-text">10.3.1 背景和目标</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-2-%E5%AF%BB%E6%89%BE%E6%9C%80%E4%BC%98%E5%9D%90%E6%A0%87"><span class="toc-text">10.3.2 寻找最优坐标</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-3-3-%E5%AF%BB%E6%89%BE%E4%B8%BB%E5%AD%90%E7%A9%BA%E9%97%B4%E7%9A%84%E5%9F%BA"><span class="toc-text">10.3.3 寻找主子空间的基</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-4-%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E8%AE%A1%E7%AE%97%E5%92%8C%E4%BD%8E%E7%A7%A9%E9%80%BC%E8%BF%91"><span class="toc-text">10.4 特征向量计算和低秩逼近</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-1-PCA-%E4%BD%BF%E7%94%A8%E4%BD%8E%E7%A7%A9%E7%9F%A9%E9%98%B5%E8%BF%91%E4%BC%BC"><span class="toc-text">10.4.1 PCA 使用低秩矩阵近似</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-2-%E5%AE%9E%E8%B7%B5%E6%96%B9%E9%9D%A2"><span class="toc-text">10.4.2 实践方面</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-5-%E9%AB%98%E7%BB%B4%E4%B8%AD%E7%9A%84%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90"><span class="toc-text">10.5 高维中的主成分分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-6-%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90%E5%AE%9E%E8%B7%B5%E4%B8%AD%E7%9A%84%E5%85%B3%E9%94%AE%E6%AD%A5%E9%AA%A4"><span class="toc-text">10.6 主成分分析实践中的关键步骤</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-7-%E9%9A%90%E5%8F%98%E9%87%8F%E8%A7%86%E8%A7%92"><span class="toc-text">10.7 隐变量视角</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-1-%E7%94%9F%E6%88%90%E8%BF%87%E7%A8%8B%E5%92%8C%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B"><span class="toc-text">10.7.1 生成过程和概率模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-2-%E4%BC%BC%E7%84%B6%E5%87%BD%E6%95%B0%E5%92%8C%E8%81%94%E5%90%88%E5%88%86%E5%B8%83"><span class="toc-text">10.7.2 似然函数和联合分布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-7-3-%E5%90%8E%E9%AA%8C%E5%88%86%E5%B8%83"><span class="toc-text">10.7.3 后验分布</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC11%E7%AB%A0-%E9%AB%98%E6%96%AF%E6%B7%B7%E5%90%88%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1"><span class="toc-text">第11章 高斯混合模型的密度估计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#11-1-%E9%AB%98%E6%96%AF%E6%B7%B7%E5%90%88%E6%A8%A1%E5%9E%8B"><span class="toc-text">11.1 高斯混合模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-2-%E9%80%9A%E8%BF%87%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E8%BF%9B%E8%A1%8C%E5%8F%82%E6%95%B0%E5%AD%A6%E4%B9%A0"><span class="toc-text">11.2 通过最大似然进行参数学习</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-1-%E5%93%8D%E5%BA%94%E5%BA%A6"><span class="toc-text">11.2.1 响应度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-2-%E6%9B%B4%E6%96%B0%E5%9D%87%E5%80%BC"><span class="toc-text">11.2.2 更新均值</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-3-%E6%9B%B4%E6%96%B0%E5%8D%8F%E6%96%B9%E5%B7%AE"><span class="toc-text">11.2.3 更新协方差</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-4-%E6%9B%B4%E6%96%B0%E6%B7%B7%E5%90%88%E6%9D%83%E9%87%8D"><span class="toc-text">11.2.4 更新混合权重</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-3-EM-%E7%AE%97%E6%B3%95"><span class="toc-text">11.3 EM 算法</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-4-%E9%9A%90%E5%8F%98%E9%87%8F%E8%A7%86%E8%A7%92"><span class="toc-text">11.4 隐变量视角</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-1-%E7%94%9F%E6%88%90%E8%BF%87%E7%A8%8B%E4%B8%8E%E6%A6%82%E7%8E%87%E6%A8%A1%E5%9E%8B"><span class="toc-text">11.4.1 生成过程与概率模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-2-%E4%BC%BC%E7%84%B6"><span class="toc-text">11.4.2 似然</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-3-%E5%90%8E%E9%AA%8C%E5%88%86%E5%B8%83"><span class="toc-text">11.4.3 后验分布</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-4-%E6%89%A9%E5%B1%95%E5%88%B0%E5%AE%8C%E6%95%B4%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="toc-text">11.4.4 扩展到完整数据集</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-5-%E5%86%8D%E6%8E%A2-EM-%E7%AE%97%E6%B3%95"><span class="toc-text">11.4.5 再探 EM 算法</span></a></li></ol></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC12%E7%AB%A0-%E7%94%A8%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA%E8%BF%9B%E8%A1%8C%E5%88%86%E7%B1%BB"><span class="toc-text">第12章 用支持向量机进行分类</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#12-1-%E5%88%86%E7%A6%BB%E8%B6%85%E5%B9%B3%E9%9D%A2"><span class="toc-text">12.1 分离超平面</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-2-%E5%8E%9F%E5%A7%8B%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA"><span class="toc-text">12.2 原始支持向量机</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-1-%E9%97%B4%E9%9A%94%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="toc-text">12.2.1 间隔的概念</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-2-%E9%97%B4%E9%9A%94%E7%9A%84%E4%BC%A0%E7%BB%9F%E6%8E%A8%E5%AF%BC"><span class="toc-text">12.2.2 间隔的传统推导</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-3-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AF%E4%BB%A5%E8%AE%BE%E5%AE%9A%E9%97%B4%E9%9A%94%E7%9A%84%E9%95%BF%E5%BA%A6%E4%B8%BA-1"><span class="toc-text">12.2.3 为什么可以设定间隔的长度为 1</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-4-%E8%BD%AF%E9%97%B4%E9%9A%94-SVM%EF%BC%9A%E5%87%A0%E4%BD%95%E8%A7%82%E7%82%B9"><span class="toc-text">12.2.4 软间隔 SVM：几何观点</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-5-%E8%BD%AF%E9%97%B4%E9%9A%94-SVM%EF%BC%9A%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E8%A7%82%E7%82%B9"><span class="toc-text">12.2.5 软间隔 SVM：损失函数观点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-3-%E5%AF%B9%E5%81%B6%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA"><span class="toc-text">12.3 对偶支持向量机</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-1-%E7%94%B1%E6%8B%89%E6%A0%BC%E6%9C%97%E6%97%A5%E4%B9%98%E5%AD%90%E5%AF%BC%E5%87%BA%E5%87%B8%E5%AF%B9%E5%81%B6"><span class="toc-text">12.3.1 由拉格朗日乘子导出凸对偶</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-2-%E5%AF%B9%E5%81%B6-SVM%EF%BC%9A%E5%87%B8%E5%8C%85%E8%A7%82%E7%82%B9"><span class="toc-text">12.3.2 对偶 SVM：凸包观点</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-4-%E6%A0%B8"><span class="toc-text">12.4 核</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-5-%E6%95%B0%E5%80%BC%E8%A7%A3"><span class="toc-text">12.5 数值解</span></a></li></ol></li></ol>
+        
+    </div>
+</aside>
+                
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+<a id="back-to-top" class="icon-btn hide">
+    <i class="fa fa-chevron-up"></i>
+</a>
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="busuanzi">
+    
+    访问量:
+    <strong id="busuanzi_value_site_pv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    &nbsp; | &nbsp;
+    访客数:
+    <strong id="busuanzi_value_site_uv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    
+</div>
+            </div>
+            <div class="col-sm-12">
+                <span>Copyright &copy;
+                    2022
+                    
+                </span> |
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> |
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script async src="//vercount.one/js"></script>
+
+
+<script src="/js/app.js?rev=mxd2i0o3.js"></script>
+
+
+<div class="hide">
+    <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");
+    document.write(unescape("%3Cspan class='cnzz_stat_icon_1263868967 hide' %3E%3Cscript%20src%3D%22https%3A%2F%2Fs95.cnzz.com%2Fz_stat.php%3Fweb_id%3D1272564536%22%3E%3C%2Fscript%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s19.cnzz.com/z_stat.php%3Fid%3D1263868967%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script>
+</div>
+
+
+
+
+</body>
+</html>
