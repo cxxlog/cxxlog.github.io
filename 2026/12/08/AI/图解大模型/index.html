@@ -1,0 +1,591 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta http-equiv="Cache-Control" content="no-transform">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="Hexo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <meta name="theme-version" content="1.0.0">
+    <meta name="root" content="/">
+    <link rel="dns-prefetch" href="https://cxxlog.github.io">
+    
+    <link rel="preconnect" href="https://giscus.app">
+    
+    
+    <link rel="preconnect" href="https://vercount.one">
+    
+    
+    <link rel="preload" as="image" href="/img/banner.jpg">
+    
+    <!--SEO-->
+
+<meta name="keywords" content="大模型,Transformer,NLP,RAG,微调" />
+
+
+<meta name="description" content="
+前言《图解大模型：生成式AI原理与实战》（英文书名 Hands-On Large Language Models）是 Jay Alammar 和 Maarten Grootendorst 写的..." />
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+<title>
+    
+    《图解大模型：生成式AI原理与实战》全书内容提炼总结 |
+    
+    Hexo
+</title>
+
+<link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+
+
+<link rel="icon" href="/favicon.ico">
+
+    
+
+
+<link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
+<link rel="stylesheet" href="/css/style.css?rev=mxfnxk08.css">
+
+    
+
+<meta name="generator" content="Hexo 6.2.0"></head>
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+<body>
+    <header class="main-header"  style="background-image:url(
+    /img/banner.jpg)"
+     >
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title='cxx'>
+            <img src="/img/avatar.jpg" alt="logo头像" class="img-responsive center-block">
+        </a>
+        <div class="branding">
+            <!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+            <img src="/img/branding.png" alt="Snippet 博客主题" class="img-responsive center-block">
+            
+        </div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed pull-right" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                        <span class="sr-only"></span>
+                        <i class="fa fa-bars"></i>
+                    </span>
+                    <a class="navbar-brand" href="https://cxxlog.github.io">
+                        Hexo</a>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/"><i class="fa "></i>
+                                首页</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/archives/"><i class="fa "></i>
+                                时间轴</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/guestbook/"><i class="fa "></i>
+                                留言</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="《图解大模型：生成式AI原理与实战》全书内容提炼总结">
+            
+            《图解大模型：生成式AI原理与实战》全书内容提炼总结
+            
+        </h1>
+        <div class="post-meta">
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <a class="category-link" href="/categories/AI/">AI</a>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            <a class="tag-none-link" href="/tags/NLP/" rel="tag">NLP</a> <a class="tag-none-link" href="/tags/RAG/" rel="tag">RAG</a> <a class="tag-none-link" href="/tags/Transformer/" rel="tag">Transformer</a> <a class="tag-none-link" href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" rel="tag">大模型</a> <a class="tag-none-link" href="/tags/%E5%BE%AE%E8%B0%83/" rel="tag">微调</a>
+            
+        </span>
+    </span>
+    
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">
+            2026/12/08</span>
+    </span>
+    
+    <span class="fa-wrap">
+        <i class="fa fa-eye"></i>
+        <span id="busuanzi_value_page_pv"></span>
+    </span>
+    
+    
+</div>
+        
+        
+    </div>
+    
+    <div class="post-body post-content">
+        <p><img decoding="async" src="/2026/12/08/AI/%E5%9B%BE%E8%A7%A3%E5%A4%A7%E6%A8%A1%E5%9E%8B/cover.jpg" alt="图解大模型"></p>
+<h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>《图解大模型：生成式AI原理与实战》（英文书名 <em>Hands-On Large Language Models</em>）是 Jay Alammar 和 Maarten Grootendorst 写的，人民邮电出版社 2025 年出了中文版，李博杰译。全书用三百多幅插图讲大模型，几乎不涉及公式，会一点 Python 就能读。配套代码的网站是 <a target="_blank" rel="noopener" href="https://www.llm-book.com/">https://www.llm-book.com</a> 。</p>
+<p>全书分三部分。第一部分讲语言模型的基础：大语言模型是什么、词元和嵌入、Transformer 内部怎么运作。第二部分讲怎么使用预训练好的模型：文本分类、聚类和主题建模、提示工程、LangChain、语义搜索和 RAG、多模态。第三部分讲怎么训练和微调：构建文本嵌入模型、为分类任务微调表示模型、微调生成模型。</p>
+<ul>
+<li><strong>读法</strong>：第一部分（词元、嵌入向量、注意力机制与 Transformer 架构）精读。第二部分（文本分类、聚类、提示工程、语义搜索与 RAG、多模态）和第三部分（嵌入模型、分类微调、生成模型微调）先理解思路，代码实操留到做应用时再练。</li>
+<li><strong>学完能力</strong>：讲清楚文本如何变成词元和向量，注意力在计算什么，预训练模型为什么能理解语言，微调改变的又是什么。</li>
+<li><strong>检验</strong>：不看书，向别人讲清“提示词 → 词元 → 嵌入 → 注意力 → 预测下一个词”这条链路。</li>
+</ul>
+<h1 id="第一部分-理解语言模型"><a href="#第一部分-理解语言模型" class="headerlink" title="第一部分 理解语言模型"></a>第一部分 理解语言模型</h1><h1 id="第1章-大语言模型简介"><a href="#第1章-大语言模型简介" class="headerlink" title="第1章 大语言模型简介"></a>第1章 大语言模型简介</h1><h2 id="1-1-什么是语言人工智能"><a href="#1-1-什么是语言人工智能" class="headerlink" title="1.1 什么是语言人工智能"></a>1.1 什么是语言人工智能</h2><p>语言人工智能就是让程序处理人类语言，比如翻译、摘要、问答、分类。过去十年它的进步最大，从只能做规则匹配，到现在能写文章、写代码。这一章先把它的发展史捋一遍，因为今天的大模型里的每个部件，都是历史上某一步的产物。</p>
+<h2 id="1-2-语言人工智能的近期发展史"><a href="#1-2-语言人工智能的近期发展史" class="headerlink" title="1.2 语言人工智能的近期发展史"></a>1.2 语言人工智能的近期发展史</h2><p>语言模型做的事是把文字变成数字，再从数字里找出规律。按表示方法的不同，可以分成几个阶段。</p>
+<h3 id="1-2-1-将语言表示为词袋模型"><a href="#1-2-1-将语言表示为词袋模型" class="headerlink" title="1.2.1 将语言表示为词袋模型"></a>1.2.1 将语言表示为词袋模型</h3><p>最早的办法是词袋：把一句话里每个词出现的次数数出来，顺序完全不管。”猫追狗”和”狗追猫”在词袋里一模一样。它的缺点是每个词都是一个孤立的维度，词表很大时向量又长又稀疏，而且词和词之间没有任何关系。</p>
+<h3 id="1-2-2-用稠密向量嵌入获得更好的表示"><a href="#1-2-2-用稠密向量嵌入获得更好的表示" class="headerlink" title="1.2.2 用稠密向量嵌入获得更好的表示"></a>1.2.2 用稠密向量嵌入获得更好的表示</h3><p>2013 年的 word2vec 把每个词变成一个长度固定的稠密向量，叫词嵌入。意思相近的词，向量也靠得近，而且向量之间还能做运算：国王 − 男人 + 女人 ≈ 女王。这种数值化的表示是后来所有模型的基础。</p>
+<h3 id="1-2-3-嵌入的类型"><a href="#1-2-3-嵌入的类型" class="headerlink" title="1.2.3 嵌入的类型"></a>1.2.3 嵌入的类型</h3><p>嵌入不限于词。句子、段落、整篇文档都可以嵌成向量。按是否依赖上下文分两类：词袋和 word2vec 给每个词一个固定向量，不管上下文；上下文相关的嵌入则根据整句话来决定一个词的向量，”苹果手机”和”苹果好吃”里的”苹果”向量不同。</p>
+<h3 id="1-2-4-使用注意力机制编解码上下文"><a href="#1-2-4-使用注意力机制编解码上下文" class="headerlink" title="1.2.4 使用注意力机制编解码上下文"></a>1.2.4 使用注意力机制编解码上下文</h3><p>要让一个词的表示带上上下文，就得让每个词能”看到”句子里的其他词。注意力机制做的就是这个：给每个词算一个权重，表示它应该关注其他词到什么程度，再把其他词的向量按权重加起来。基于注意力的编码器可以并行处理整个句子，训练速度比循环网络快得多。</p>
+<h3 id="1-2-5-“Attention-Is-All-You-Need”"><a href="#1-2-5-“Attention-Is-All-You-Need”" class="headerlink" title="1.2.5 “Attention Is All You Need”"></a>1.2.5 “Attention Is All You Need”</h3><p>2017 年的这篇论文提出了 Transformer，把注意力单独拿出来作为核心部件。它包括一个编码器和一个解码器：编码器负责理解输入，解码器负责生成输出。后来的模型基本都是从它这里拆出来的。</p>
+<h3 id="1-2-6-表示模型：仅编码器模型"><a href="#1-2-6-表示模型：仅编码器模型" class="headerlink" title="1.2.6 表示模型：仅编码器模型"></a>1.2.6 表示模型：仅编码器模型</h3><p>只保留编码器的模型叫表示模型，代表是 BERT。它读完整个输入，给出每个词带上下文的向量表示，擅长做理解类的任务：分类、检索、命名实体识别。它不生成文本。</p>
+<h3 id="1-2-7-生成模型：仅解码器模型"><a href="#1-2-7-生成模型：仅解码器模型" class="headerlink" title="1.2.7 生成模型：仅解码器模型"></a>1.2.7 生成模型：仅解码器模型</h3><p>只保留解码器的模型叫生成模型，代表是 GPT 系列。它根据前面的词预测下一个词，一个接一个地生成，所以擅长写文章、对话、写代码。</p>
+<h3 id="1-2-8-生成式-AI-元年"><a href="#1-2-8-生成式-AI-元年" class="headerlink" title="1.2.8 生成式 AI 元年"></a>1.2.8 生成式 AI 元年</h3><p>2022 年底 ChatGPT 发布，之后几个月里 GPT-4、LLaMA、Alpaca 等模型接连出现。开源社区用 LLaMA 的权重加上公开的指令数据，几天就能训练出一个能对话的模型。大模型从实验室走到了普通用户面前。</p>
+<h2 id="1-3-“LLM”定义的演变"><a href="#1-3-“LLM”定义的演变" class="headerlink" title="1.3 “LLM”定义的演变"></a>1.3 “LLM”定义的演变</h2><p>一开始”大”指的是参数量，几十亿以上的模型叫大模型。后来定义逐渐变成按能力来分：只要是从大规模数据里预训练出来、不需要针对具体任务重新训练就能处理多种任务的模型，都叫大模型，哪怕参数量只有几亿。</p>
+<h2 id="1-4-LLM的训练范式"><a href="#1-4-LLM的训练范式" class="headerlink" title="1.4 LLM的训练范式"></a>1.4 LLM的训练范式</h2><p>训练一个大模型分三个阶段。预训练：在海量无标注文本上做自监督学习，模型学会预测下一个词（或者被遮住的词），这一步消耗的算力最多。监督微调：用人工写好的”指令—回答”数据训练，让模型学会按指令回答。基于人类反馈的强化学习（RLHF）：让人对模型的多个回答排序，用这些偏好数据把模型调得更符合人的喜好。</p>
+<h2 id="1-5-LLM的应用"><a href="#1-5-LLM的应用" class="headerlink" title="1.5 LLM的应用"></a>1.5 LLM的应用</h2><p>大模型能做的事包括：写文案、代码、邮件，做摘要、翻译、问答，从文本里提取结构化信息，分类、聚类、推荐，以及作为更复杂系统的推理部件。按用法可以分成两类：一类是直接拿它的生成能力，另一类是拿它产生的嵌入向量去做下游任务。</p>
+<h2 id="1-6-开发和使用负责任的LLM"><a href="#1-6-开发和使用负责任的LLM" class="headerlink" title="1.6 开发和使用负责任的LLM"></a>1.6 开发和使用负责任的LLM</h2><p>大模型是从互联网数据里学来的，数据里的偏见它也会学到。它还可能一本正经地编造事实（幻觉），泄露训练数据里的隐私。训练和运行大模型要消耗大量电力。用它的时候要知道这些局限：关键信息要核对，涉及人的决策不能全交给它。</p>
+<h2 id="1-7-有限的资源就够了"><a href="#1-7-有限的资源就够了" class="headerlink" title="1.7 有限的资源就够了"></a>1.7 有限的资源就够了</h2><p>不是每个人都要自己训练大模型。用现成的模型有几种成本很低的办法：调用厂商的 API，按用量付费；在 Hugging Face 上下载开源模型，在笔记本或者免费的 Colab 上跑小一点的模型；用 LangChain 这类框架把模型接进自己的应用。</p>
+<h2 id="1-8-与LLM交互"><a href="#1-8-与LLM交互" class="headerlink" title="1.8 与LLM交互"></a>1.8 与LLM交互</h2><h3 id="1-8-1-专有模型"><a href="#1-8-1-专有模型" class="headerlink" title="1.8.1 专有模型"></a>1.8.1 专有模型</h3><p>OpenAI、Anthropic、Google、Cohere 等公司提供模型的服务接口。优点是最强的模型基本都在这里，不用管部署；缺点是数据要发给厂商，按量付费，模型升级或下线由厂商决定。</p>
+<h3 id="1-8-2-开源模型"><a href="#1-8-2-开源模型" class="headerlink" title="1.8.2 开源模型"></a>1.8.2 开源模型</h3><p>Hugging Face Hub 上托管了大量可以下载的模型。挑模型可以看两个榜单：MTEB 榜评估嵌入模型在分类、检索、聚类等任务上的表现；Open LLM Leaderboard 评估生成模型在推理、数学等基准上的表现。榜单只能作参考，最好拿自己的数据试一下。</p>
+<h3 id="1-8-3-开源框架"><a href="#1-8-3-开源框架" class="headerlink" title="1.8.3 开源框架"></a>1.8.3 开源框架</h3><p>围绕大模型有很多开源工具：Hugging Face Transformers 库负责加载和运行模型，LangChain、LlamaIndex、Haystack 负责把模型接到检索、记忆、工具调用这些组件上。</p>
+<h2 id="1-9-生成你的第一段文本"><a href="#1-9-生成你的第一段文本" class="headerlink" title="1.9 生成你的第一段文本"></a>1.9 生成你的第一段文本</h2><p>用 Transformers 库几行代码就能让一个预训练模型生成文本：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> transformers <span class="keyword">import</span> pipeline</span><br><span class="line">generator = pipeline(<span class="string">&quot;text-generation&quot;</span>, model=<span class="string">&quot;gpt2&quot;</span>)</span><br><span class="line">generator(<span class="string">&quot;The best thing about being a computer is&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>给模型一段开头，它就算出下一个词的概率分布，选一个接到后面，再继续算，直到达到指定的长度。中间每一个步骤的细节是后面几章的内容。</p>
+<h2 id="1-10-小结"><a href="#1-10-小结" class="headerlink" title="1.10 小结"></a>1.10 小结</h2><p>语言模型的表示方法经历了词袋、词嵌入、上下文相关嵌入几个阶段。Transformer 出现之后分成了两类：只保留编码器的表示模型（BERT）擅长理解，只保留解码器的生成模型（GPT）擅长生成。训练分预训练、监督微调、偏好调优三步。使用大模型可以通过 API，也可以下载开源模型在本地跑。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>语言模型的历史就是表示方法的历史：从数词频的词袋，到稠密的词嵌入，再到带上下文的注意力表示。Transformer 分成编码器和解码器，BERT 只要编码器，用来理解；GPT 只要解码器，用来生成。大模型的训练是预训练、监督微调、偏好调优三步。用别人的模型有三条路：API、开源模型、开源框架。</p>
+</blockquote>
+<br/>
+
+<h1 id="第2章-词元和嵌入"><a href="#第2章-词元和嵌入" class="headerlink" title="第2章 词元和嵌入"></a>第2章 词元和嵌入</h1><h2 id="2-1-LLM的分词"><a href="#2-1-LLM的分词" class="headerlink" title="2.1 LLM的分词"></a>2.1 LLM的分词</h2><h3 id="2-1-1-分词器如何处理语言模型的输入"><a href="#2-1-1-分词器如何处理语言模型的输入" class="headerlink" title="2.1.1 分词器如何处理语言模型的输入"></a>2.1.1 分词器如何处理语言模型的输入</h3><p>模型不认识文字，只认识数字。文字进入模型之前要先经过分词器：把文本切成词元（token），再把词元换成词表里的编号，编号再对应到一个嵌入向量。词元可以是词、词的一部分、字符或者字节。</p>
+<h3 id="2-1-2-下载和运行LLM"><a href="#2-1-2-下载和运行LLM" class="headerlink" title="2.1.2 下载和运行LLM"></a>2.1.2 下载和运行LLM</h3><p>用 <code>AutoTokenizer</code> 和 <code>AutoModelForCausalLM</code> 加载 GPT-2，输入一句话，模型对每个位置输出一个概率分布，取最大的一项就是模型认为的下一个词元。</p>
+<h3 id="2-1-3-分词器如何分解文本"><a href="#2-1-3-分词器如何分解文本" class="headerlink" title="2.1.3 分词器如何分解文本"></a>2.1.3 分词器如何分解文本</h3><p>GPT-2 用的是字节级 BPE（字节对编码）。它从单个字节开始，把经常一起出现的字节合并成一个词元，反复迭代，直到词表达到设定的大小。所以常见的词是一个词元，少见的词会被拆开，比如 <code>unbelievable</code> 可能变成 <code>un</code>、<code>belie</code>、<code>able</code>。分词会直接影响到模型的表现：让模型数一个词里有几个字母，或者反转单词，它经常做错，因为词元和字母不是一一对应的。训练数据少的语言会被拆得更碎，同样的内容要更多的词元，既慢又贵。</p>
+<h3 id="2-1-4-词级、子词级、字符级与字节级分词"><a href="#2-1-4-词级、子词级、字符级与字节级分词" class="headerlink" title="2.1.4 词级、子词级、字符级与字节级分词"></a>2.1.4 词级、子词级、字符级与字节级分词</h3><p>四种粒度的取舍：</p>
+<ul>
+<li>词级：一个词一个词元，可读性最好，但词表巨大，遇到没见过的词就只能标记为未知。</li>
+<li>字符级：词表最小，不会出现未知词，但序列太长，而且单个字符没有含义。</li>
+<li>子词级：介于两者之间，常见词保持完整，生僻词拆成有意义的片段。BPE 和 BERT 用的 WordPiece 都属于这一类，是现在的主流。</li>
+<li>字节级：把文本当成字节流，任何语言都能处理，词表可控。</li>
+</ul>
+<h3 id="2-1-5-比较训练好的LLM分词器"><a href="#2-1-5-比较训练好的LLM分词器" class="headerlink" title="2.1.5 比较训练好的LLM分词器"></a>2.1.5 比较训练好的LLM分词器</h3><p>不同模型的分词器不一样。比较的指标是一段文本被切成了多少个词元：词元越少，同样长度的上下文能装的内容越多，推理也越快。英语通常最省，中文和其他语言要占用更多词元，代码的切分效果也各不相同。</p>
+<h3 id="2-1-6-分词器属性"><a href="#2-1-6-分词器属性" class="headerlink" title="2.1.6 分词器属性"></a>2.1.6 分词器属性</h3><p>词表大小是最重要的属性。词表越大，每个词越不容易被拆开，但嵌入矩阵也越大，模型要学的参数更多。每个模型还有一个上下文长度，表示一次最多能处理多少个词元，超出就得截断。</p>
+<h2 id="2-2-词元嵌入"><a href="#2-2-词元嵌入" class="headerlink" title="2.2 词元嵌入"></a>2.2 词元嵌入</h2><h3 id="2-2-1-语言模型为其分词器的词表保存嵌入"><a href="#2-2-1-语言模型为其分词器的词表保存嵌入" class="headerlink" title="2.2.1 语言模型为其分词器的词表保存嵌入"></a>2.2.1 语言模型为其分词器的词表保存嵌入</h3><p>分词器把词元换成编号之后，模型用一张查找表把编号换成向量。这张表就是嵌入矩阵，行数等于词表大小，列数等于模型的隐藏维度。它是模型参数的一部分，在预训练时学出来。</p>
+<h3 id="2-2-2-使用语言模型创建上下文相关的词嵌入"><a href="#2-2-2-使用语言模型创建上下文相关的词嵌入" class="headerlink" title="2.2.2 使用语言模型创建上下文相关的词嵌入"></a>2.2.2 使用语言模型创建上下文相关的词嵌入</h3><p>嵌入矩阵里的向量是固定的，但把它送进模型之后，每一层的输出都会带上上下文。取某一层的输出，就得到了这个词在当前句子里的表示。书里把同一个词放进两句意思不同的话，观察它的向量在模型各层里怎么逐渐带上句子的信息。</p>
+<h2 id="2-3-文本嵌入（用于句子和整篇文档）"><a href="#2-3-文本嵌入（用于句子和整篇文档）" class="headerlink" title="2.3 文本嵌入（用于句子和整篇文档）"></a>2.3 文本嵌入（用于句子和整篇文档）</h2><p>要比较的是整句话而不是单个词时，需要把整句话压成一个向量，叫文本嵌入或句子嵌入。SentenceTransformer 库提供了这类模型。它把一句话里的所有词元向量合起来（常用的是对所有位置取平均），得到一个固定长度的向量。语义相近的句子，向量的余弦相似度高。有了句子嵌入，做相似句子的检索、聚类、分类都变成了向量运算。</p>
+<h2 id="2-4-LLM之外的词嵌入"><a href="#2-4-LLM之外的词嵌入" class="headerlink" title="2.4 LLM之外的词嵌入"></a>2.4 LLM之外的词嵌入</h2><h3 id="2-4-1-使用预训练词嵌入"><a href="#2-4-1-使用预训练词嵌入" class="headerlink" title="2.4.1 使用预训练词嵌入"></a>2.4.1 使用预训练词嵌入</h3><p>word2vec 和 GloVe 都提供了训练好的词向量，可以用 gensim 加载。加载之后可以直接查和某个词最相近的词，也可以做向量运算。</p>
+<h3 id="2-4-2-word2vec算法与对比训练"><a href="#2-4-2-word2vec算法与对比训练" class="headerlink" title="2.4.2 word2vec算法与对比训练"></a>2.4.2 word2vec算法与对比训练</h3><p>word2vec 的训练思想是对比学习：一对出现在相似上下文里的词算正样本，随机配对的词算负样本，训练目标是让正样本的向量靠近，负样本的向量远离。它有两种写法：CBOW 用上下文预测中间的词，skip-gram 用中间的词预测上下文。</p>
+<h2 id="2-5-推荐系统中的嵌入"><a href="#2-5-推荐系统中的嵌入" class="headerlink" title="2.5 推荐系统中的嵌入"></a>2.5 推荐系统中的嵌入</h2><h3 id="2-5-1-基于嵌入的歌曲推荐"><a href="#2-5-1-基于嵌入的歌曲推荐" class="headerlink" title="2.5.1 基于嵌入的歌曲推荐"></a>2.5.1 基于嵌入的歌曲推荐</h3><p>嵌入不只用于文字。把用户播放列表里的歌曲当成”句子”，歌曲当成”词”，用同样的方法可以学出歌曲的嵌入向量。向量相近的歌曲，听众也相似，可以直接拿来做推荐。</p>
+<h3 id="2-5-2-训练歌曲嵌入模型"><a href="#2-5-2-训练歌曲嵌入模型" class="headerlink" title="2.5.2 训练歌曲嵌入模型"></a>2.5.2 训练歌曲嵌入模型</h3><p>用 gensim 的 Word2Vec 训练：输入是很多播放列表，输出是每首歌的向量。给出一首歌，找向量最近的几首歌推荐出去。</p>
+<h2 id="2-6-小结"><a href="#2-6-小结" class="headerlink" title="2.6 小结"></a>2.6 小结</h2><p>分词器把文本切成词元，词元再通过嵌入矩阵变成向量。子词级分词是主流，它平衡了词表大小和未知词的问题。模型中间层的输出是带上下文的词嵌入，整个句子的向量叫句子嵌入。word2vec 用对比训练学词向量，同样的方法可以用在推荐系统上。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>文本先切成词元再变成向量，词元不等于词，这会影响模型的能力。嵌入分三种：嵌入矩阵里的固定向量、模型中间层带上下文的向量、整句话的句子嵌入。对比训练是学嵌入的通用办法：让相似的东西靠近，不相似的远离。</p>
+</blockquote>
+<br/>
+
+<h1 id="第3章-LLM的内部机制"><a href="#第3章-LLM的内部机制" class="headerlink" title="第3章 LLM的内部机制"></a>第3章 LLM的内部机制</h1><h2 id="3-1-Transformer模型概述"><a href="#3-1-Transformer模型概述" class="headerlink" title="3.1 Transformer模型概述"></a>3.1 Transformer模型概述</h2><h3 id="3-1-1-已训练Transformer-LLM的输入和输出"><a href="#3-1-1-已训练Transformer-LLM的输入和输出" class="headerlink" title="3.1.1 已训练Transformer LLM的输入和输出"></a>3.1.1 已训练Transformer LLM的输入和输出</h3><p>输入是一串词元编号，输出是一个概率分布，表示下一个词元是词表里每个词的概率。生成就是把选中的词元接到输入后面，重复这个过程。</p>
+<h3 id="3-1-2-前向传播的组成"><a href="#3-1-2-前向传播的组成" class="headerlink" title="3.1.2 前向传播的组成"></a>3.1.2 前向传播的组成</h3><p>一次前向传播依次经过这些部件：词元嵌入、位置信息、若干个结构相同的 Transformer 块、最后的归一化层、输出层。输出层把隐藏向量映射到词表大小的分数，再经过 softmax 变成概率。</p>
+<h3 id="3-1-3-从概率分布中选择单个词元（采样-x2F-解码）"><a href="#3-1-3-从概率分布中选择单个词元（采样-x2F-解码）" class="headerlink" title="3.1.3 从概率分布中选择单个词元（采样&#x2F;解码）"></a>3.1.3 从概率分布中选择单个词元（采样&#x2F;解码）</h3><p>概率分布出来之后怎么选词元，有几种办法：</p>
+<ul>
+<li>贪心解码：永远选概率最高的。稳定，但容易重复、单调。</li>
+<li>温度：对概率分布做缩放。温度低分布更尖锐，温度高分布更平。</li>
+<li>top-k：只在概率最高的 k 个词元里选。</li>
+<li>核采样（top-p）：只在累计概率达到 p 的最小一组词元里选。</li>
+</ul>
+<p>采样带有随机性，所以同一个输入每次生成的结果可能不同。</p>
+<h3 id="3-1-4-并行词元处理和上下文长度"><a href="#3-1-4-并行词元处理和上下文长度" class="headerlink" title="3.1.4 并行词元处理和上下文长度"></a>3.1.4 并行词元处理和上下文长度</h3><p>Transformer 一次处理整个序列，所有位置同时计算，这是它比循环网络快的原因。代价是每对词元之间都要算注意力，计算量随序列长度的平方增长。所以每个模型都有上下文长度的上限。</p>
+<h3 id="3-1-5-通过缓存键-值加速生成过程"><a href="#3-1-5-通过缓存键-值加速生成过程" class="headerlink" title="3.1.5 通过缓存键-值加速生成过程"></a>3.1.5 通过缓存键-值加速生成过程</h3><p>生成时每多一个词元，前面的词元都要重新算一遍，这是浪费。注意力里的键和值只取决于前面已经出现的词元，可以缓存起来，每一步只算新词元的查询，再和缓存里的键值做注意力。这叫 KV 缓存，能大幅加快生成速度，代价是占用显存。</p>
+<h3 id="3-1-6-Transformer块的内部结构"><a href="#3-1-6-Transformer块的内部结构" class="headerlink" title="3.1.6 Transformer块的内部结构"></a>3.1.6 Transformer块的内部结构</h3><p>每个块有两条路径：注意力和前馈网络，每条路径都带残差连接和层归一化。注意力部分把每个词元的向量变成查询、键、值三个向量，用查询和所有键的相似度做权重，对值加权求和。多头注意力把这件事并行做多次，每一头关注不同的关系。前馈网络是一个两层的全连接网络，对每个位置单独处理。块重复很多次，越靠后的层表示越抽象。</p>
+<h2 id="3-2-Transformer架构的最新改进"><a href="#3-2-Transformer架构的最新改进" class="headerlink" title="3.2 Transformer架构的最新改进"></a>3.2 Transformer架构的最新改进</h2><h3 id="3-2-1-更高效的注意力机制"><a href="#3-2-1-更高效的注意力机制" class="headerlink" title="3.2.1 更高效的注意力机制"></a>3.2.1 更高效的注意力机制</h3><p>注意力是计算量和显存的大头，出现了很多优化。FlashAttention 改变了计算的顺序，避免把完整的注意力矩阵写进显存。多查询注意力（MQA）让所有头共用一组键值，组查询注意力（GQA）让每组头共用一组键值，两者都减少了 KV 缓存的大小。</p>
+<h3 id="3-2-2-Transformer块"><a href="#3-2-2-Transformer块" class="headerlink" title="3.2.2 Transformer块"></a>3.2.2 Transformer块</h3><p>块的结构也有一些变化：归一化放在块的开头而不是结尾，归一化方法从层归一化换成 RMSNorm，前馈网络的激活函数换成门控线性单元（GLU、SwiGLU）。这些改动在开源模型里已经很常见。</p>
+<h3 id="3-2-3-位置嵌入：RoPE"><a href="#3-2-3-位置嵌入：RoPE" class="headerlink" title="3.2.3 位置嵌入：RoPE"></a>3.2.3 位置嵌入：RoPE</h3><p>模型本身不知道词元的先后顺序，所以要加位置信息。早期的做法是加一个位置向量；现在常用旋转位置嵌入（RoPE）：按位置把查询和键向量旋转一个角度，两个向量的点积只和它们的相对位置有关。这样外推到更长的序列更容易。</p>
+<h3 id="3-2-4-其他架构实验和改进"><a href="#3-2-4-其他架构实验和改进" class="headerlink" title="3.2.4 其他架构实验和改进"></a>3.2.4 其他架构实验和改进</h3><p>有一些改动不是小修小补。混合专家模型（MoE）把前馈网络换成多个专家，每次只用其中几个，参数量大而计算量小。Mamba 这类状态空间模型则试图用线性复杂度的结构替代注意力。</p>
+<h2 id="3-3-小结"><a href="#3-3-小结" class="headerlink" title="3.3 小结"></a>3.3 小结</h2><p>一个生成式 Transformer 就是嵌入、位置信息、一串 Transformer 块和输出层的组合。从概率分布里选词元的策略决定了输出的多样性。KV 缓存是加速生成的关键。新的改进主要集中在注意力的效率、块的结构和位置编码上。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>大模型做的事只有一件：根据前面的词元给出下一个词元的概率分布。Transformer 块由注意力、前馈网络、残差连接和归一化组成，注意力让每个词元看到其他词元，前馈网络负责加工。采样策略（温度、top-k、top-p）控制输出的随机性。KV 缓存让生成不用重复计算。</p>
+</blockquote>
+<br/>
+# 第二部分 使用预训练语言模型
+
+<h1 id="第4章-文本分类"><a href="#第4章-文本分类" class="headerlink" title="第4章 文本分类"></a>第4章 文本分类</h1><h2 id="4-1-电影评论的情感分析"><a href="#4-1-电影评论的情感分析" class="headerlink" title="4.1 电影评论的情感分析"></a>4.1 电影评论的情感分析</h2><p>这一章的任务是判断一条电影评论是好评还是差评。文本分类有两条路：用表示模型把文本变成向量，再训练一个分类器；或者直接让生成模型回答”好评还是差评”。两条路各有所长，后面会分别尝试。</p>
+<h2 id="4-2-使用表示模型进行文本分类"><a href="#4-2-使用表示模型进行文本分类" class="headerlink" title="4.2 使用表示模型进行文本分类"></a>4.2 使用表示模型进行文本分类</h2><p>Transformers 库里的 <code>pipeline(&quot;sentiment-analysis&quot;)</code> 加载一个针对情感分析微调过的 BERT 类模型，输入文本，输出类别和置信度。不同模型输出的类别名和数量不一样，用之前要看模型卡片上的说明。</p>
+<h2 id="4-3-模型选择"><a href="#4-3-模型选择" class="headerlink" title="4.3 模型选择"></a>4.3 模型选择</h2><p>并不是模型越大越好。分类任务上，一个在相关数据上微调过的小模型，往往比通用的大模型更准、更快、更便宜。选模型可以看 MTEB 榜上对应任务的成绩，再用自己的数据验证。还要考虑语言是否匹配、能不能商用、是在线调用还是本地部署。</p>
+<h2 id="4-4-使用特定任务模型"><a href="#4-4-使用特定任务模型" class="headerlink" title="4.4 使用特定任务模型"></a>4.4 使用特定任务模型</h2><p>有一个任务叫零样本分类：没有标注数据，只给模型几个候选标签，让它判断文本属于哪一个。背后的模型是在自然语言推理数据上训练的，训练目标是判断”前提”和”假设”的关系是蕴含、矛盾还是中立。做分类时把”这段文本是关于 XX 的”当作假设，看模型是否认为它被文本蕴含。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> transformers <span class="keyword">import</span> pipeline</span><br><span class="line">classifier = pipeline(<span class="string">&quot;zero-shot-classification&quot;</span>)</span><br><span class="line">classifier(<span class="string">&quot;One day I will see the world&quot;</span>, candidate_labels=[<span class="string">&quot;travel&quot;</span>, <span class="string">&quot;cooking&quot;</span>, <span class="string">&quot;dance&quot;</span>])</span><br></pre></td></tr></table></figure>
+
+<h2 id="4-5-利用嵌入向量的分类任务"><a href="#4-5-利用嵌入向量的分类任务" class="headerlink" title="4.5 利用嵌入向量的分类任务"></a>4.5 利用嵌入向量的分类任务</h2><h3 id="4-5-1-监督分类"><a href="#4-5-1-监督分类" class="headerlink" title="4.5.1 监督分类"></a>4.5.1 监督分类</h3><p>把每条文本用 SentenceTransformer 转成向量，再把这些向量交给逻辑回归之类的普通分类器。嵌入模型不参与训练，训练分类器的成本很低，在标注数据不多的时候效果也不错。</p>
+<h3 id="4-5-2-没有标注数据怎么办"><a href="#4-5-2-没有标注数据怎么办" class="headerlink" title="4.5.2 没有标注数据怎么办"></a>4.5.2 没有标注数据怎么办</h3><p>一个标签也没有时，可以用嵌入做零样本分类：把每个标签的描述也转成向量，看文本向量和哪个标签向量最接近。书里的例子是把标签改写成”关于某主题的一段文字”，比只用一个词做标签更准。这种方法不需要任何训练，效果虽然比不上有标注数据，但作为起点已经够用。</p>
+<h2 id="4-6-使用生成模型进行文本分类"><a href="#4-6-使用生成模型进行文本分类" class="headerlink" title="4.6 使用生成模型进行文本分类"></a>4.6 使用生成模型进行文本分类</h2><h3 id="4-6-1-使用T5"><a href="#4-6-1-使用T5" class="headerlink" title="4.6.1 使用T5"></a>4.6.1 使用T5</h3><p>T5 是编码器-解码器模型，所有任务都统一成”输入一段文本，输出一段文本”。做情感分类时，输入 <code>classify: I love this movie</code>，输出 <code>positive</code>。给 T5 一组标注数据做微调，它就学会了这个任务。</p>
+<h3 id="4-6-2-使用ChatGPT进行分类"><a href="#4-6-2-使用ChatGPT进行分类" class="headerlink" title="4.6.2 使用ChatGPT进行分类"></a>4.6.2 使用ChatGPT进行分类</h3><p>ChatGPT 这类对话模型不用微调，直接用提示词说明任务，把评论放在后面，它就会回答好评或差评。优点是不需要标注数据，换任务只要换提示词；缺点是要把数据发给 API，成本和延迟都比小模型高。</p>
+<h2 id="4-7-小结"><a href="#4-7-小结" class="headerlink" title="4.7 小结"></a>4.7 小结</h2><p>文本分类可以用三种模型：微调过的表示模型，直接拿来用，又快又准；嵌入向量加分类器，适合标注数据少的情况；生成模型，用提示词描述任务，不需要训练。没有标注数据时，可以用零样本分类。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>分类不一定需要大模型，小模型在自己的数据上往往更准。有标注数据就微调或者训练分类器，没有就用零样本分类或者让生成模型来判断。嵌入向量是很多下游任务的通用入口。</p>
+</blockquote>
+<br/>
+
+<h1 id="第5章-文本聚类和主题建模"><a href="#第5章-文本聚类和主题建模" class="headerlink" title="第5章 文本聚类和主题建模"></a>第5章 文本聚类和主题建模</h1><h2 id="5-1-ArXiv文章：计算与语言"><a href="#5-1-ArXiv文章：计算与语言" class="headerlink" title="5.1 ArXiv文章：计算与语言"></a>5.1 ArXiv文章：计算与语言</h2><p>这一章用的是 arXiv 上计算机和语言方向的论文摘要，早些年每年只有几百篇，最近几年每年有上万篇。任务是把这些摘要自动分组，看看每篇文章在讲什么主题。</p>
+<h2 id="5-2-文本聚类的通用流程"><a href="#5-2-文本聚类的通用流程" class="headerlink" title="5.2 文本聚类的通用流程"></a>5.2 文本聚类的通用流程</h2><h3 id="5-2-1-嵌入文档"><a href="#5-2-1-嵌入文档" class="headerlink" title="5.2.1 嵌入文档"></a>5.2.1 嵌入文档</h3><p>第一步把每篇摘要转成向量，用的是 SentenceTransformer。</p>
+<h3 id="5-2-2-嵌入向量降维"><a href="#5-2-2-嵌入向量降维" class="headerlink" title="5.2.2 嵌入向量降维"></a>5.2.2 嵌入向量降维</h3><p>嵌入的维度很高，直接聚类既慢又容易受维度灾难影响。用 UMAP 把向量降到五个维度，同时尽量保留局部结构。UMAP 有两个参数：<code>n_neighbors</code> 控制看多远的邻居，<code>min_dist</code> 控制点之间的紧凑程度。</p>
+<h3 id="5-2-3-对降维后的嵌入向量进行聚类"><a href="#5-2-3-对降维后的嵌入向量进行聚类" class="headerlink" title="5.2.3 对降维后的嵌入向量进行聚类"></a>5.2.3 对降维后的嵌入向量进行聚类</h3><p>用 K 均值或者小批量 K 均值把向量分成若干簇。簇的数量需要指定，一个常用的做法是尝试多个值，用轮廓系数之类的指标选一个。</p>
+<h3 id="5-2-4-检查生成的簇"><a href="#5-2-4-检查生成的簇" class="headerlink" title="5.2.4 检查生成的簇"></a>5.2.4 检查生成的簇</h3><p>聚类结果要能解释才有用。给每个簇起名字的办法是找出簇里文档特有的词：把一个簇里的所有文档合成一篇，和全部文档的词频做比较，算出这个簇里明显偏高的词。书里还把每个簇按年份画出来，能看到主题随时间的兴衰。</p>
+<h2 id="5-3-从文本聚类到主题建模"><a href="#5-3-从文本聚类到主题建模" class="headerlink" title="5.3 从文本聚类到主题建模"></a>5.3 从文本聚类到主题建模</h2><h3 id="5-3-1-BERTopic：一个模块化主题建模框架"><a href="#5-3-1-BERTopic：一个模块化主题建模框架" class="headerlink" title="5.3.1 BERTopic：一个模块化主题建模框架"></a>5.3.1 BERTopic：一个模块化主题建模框架</h3><p>BERTopic 把上面的流程做成了现成的工具，并且分成几个可以替换的模块：嵌入模型、降维（UMAP）、聚类（HDBSCAN）、主题表示（c-TF-IDF）。HDBSCAN 不需要指定簇的数量，还会把不属于任何簇的点标为噪声。</p>
+<h3 id="5-3-2-添加特殊的“乐高积木块”"><a href="#5-3-2-添加特殊的“乐高积木块”" class="headerlink" title="5.3.2 添加特殊的“乐高积木块”"></a>5.3.2 添加特殊的“乐高积木块”</h3><p>每个模块都可以换。嵌入模型可以换成支持中文的，聚类可以换成 K 均值，降维可以做多步，先把维度降到 50 再降到 5。</p>
+<h3 id="5-3-3-文本生成的“乐高积木块”"><a href="#5-3-3-文本生成的“乐高积木块”" class="headerlink" title="5.3.3 文本生成的“乐高积木块”"></a>5.3.3 文本生成的“乐高积木块”</h3><p>主题的名字也可以交给生成模型来起：把一个簇里最有代表性的几篇文档交给 LLM，让它总结出主题，再用几个关键词描述。</p>
+<h2 id="5-4-小结"><a href="#5-4-小结" class="headerlink" title="5.4 小结"></a>5.4 小结</h2><p>主题建模的流程是：嵌入、降维、聚类、给簇起名。BERTopic 把它模块化，每一块都能替换。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>聚类前先降维，聚完类要解释。BERTopic 是嵌入 + UMAP + HDBSCAN + c-TF-IDF 的组合，每一块都能换成别的。</p>
+</blockquote>
+<br/>
+
+<h1 id="第6章-提示工程"><a href="#第6章-提示工程" class="headerlink" title="第6章 提示工程"></a>第6章 提示工程</h1><h2 id="6-1-使用文本生成模型"><a href="#6-1-使用文本生成模型" class="headerlink" title="6.1 使用文本生成模型"></a>6.1 使用文本生成模型</h2><h3 id="6-1-1-选择文本生成模型"><a href="#6-1-1-选择文本生成模型" class="headerlink" title="6.1.1 选择文本生成模型"></a>6.1.1 选择文本生成模型</h3><p>生成模型分基础模型和对话模型。基础模型只学过预测下一个词，给一段开头就往下续写；对话模型经过指令微调和偏好调优，能按指令回答。做应用一般用对话模型。开源的对话模型可以在 Hugging Face 上下载，用 LangChain 包装后调用。</p>
+<h3 id="6-1-2-加载文本生成模型"><a href="#6-1-2-加载文本生成模型" class="headerlink" title="6.1.2 加载文本生成模型"></a>6.1.2 加载文本生成模型</h3><p>用 <code>pipeline(&quot;text-generation&quot;)</code> 或者 LangChain 的封装加载模型，把提示词传进去，拿到生成的文本。</p>
+<h3 id="6-1-3-控制模型输出"><a href="#6-1-3-控制模型输出" class="headerlink" title="6.1.3 控制模型输出"></a>6.1.3 控制模型输出</h3><p>影响输出的参数：</p>
+<ul>
+<li><code>temperature</code>：温度，越高越随机。</li>
+<li><code>top_k</code>、<code>top_p</code>：采样的范围。</li>
+<li><code>do_sample</code>：是否随机采样，关闭就是贪心解码。</li>
+<li><code>max_new_tokens</code>：最多生成多少个词元。</li>
+<li><code>repetition_penalty</code>：对已经出现过的词元降权，减少重复。</li>
+</ul>
+<h2 id="6-2-提示工程简介"><a href="#6-2-提示工程简介" class="headerlink" title="6.2 提示工程简介"></a>6.2 提示工程简介</h2><h3 id="6-2-1-提示词的基本要素"><a href="#6-2-1-提示词的基本要素" class="headerlink" title="6.2.1 提示词的基本要素"></a>6.2.1 提示词的基本要素</h3><p>一条提示词通常包含四个部分：指令（要做什么）、上下文（背景信息）、输入数据、输出指示（希望的格式）。对话模型还把消息分成角色：系统消息设定整体行为，用户消息是提问，助手消息是模型的回答。</p>
+<h3 id="6-2-2-基于指令的提示词"><a href="#6-2-2-基于指令的提示词" class="headerlink" title="6.2.2 基于指令的提示词"></a>6.2.2 基于指令的提示词</h3><p>指令越清楚越好。把任务、范围、格式、限制都写出来，模型才不需要猜。指令里给出期望的输出格式，比如”只回答是或否”，比事后解析自由文本省事得多。</p>
+<h2 id="6-3-高级提示工程"><a href="#6-3-高级提示工程" class="headerlink" title="6.3 高级提示工程"></a>6.3 高级提示工程</h2><h3 id="6-3-1-提示词的潜在复杂性"><a href="#6-3-1-提示词的潜在复杂性" class="headerlink" title="6.3.1 提示词的潜在复杂性"></a>6.3.1 提示词的潜在复杂性</h3><p>提示词里微小的改动，比如换一个词、调一下顺序，都可能让输出变化很大。效果好的提示词没有固定的写法，要针对任务反复试。</p>
+<h3 id="6-3-2-上下文学习：提供示例"><a href="#6-3-2-上下文学习：提供示例" class="headerlink" title="6.3.2 上下文学习：提供示例"></a>6.3.2 上下文学习：提供示例</h3><p>在提示词里给几个输入输出的例子，模型就能照着做，不需要训练。不给例子叫零样本，给一个叫单样本，给几个叫少样本。例子的选择有讲究：例子要覆盖任务里的不同情况，格式要和期望的输出一致。</p>
+<h3 id="6-3-3-链式提示：分解问题"><a href="#6-3-3-链式提示：分解问题" class="headerlink" title="6.3.3 链式提示：分解问题"></a>6.3.3 链式提示：分解问题</h3><p>复杂任务拆成几步，每一步用一条提示词，前一步的输出作为后一步的输入。比如先让模型把问题拆成子问题，再逐个回答，最后汇总。每一步更简单，出错更少，也更容易调试。</p>
+<h2 id="6-4-使用生成模型进行推理"><a href="#6-4-使用生成模型进行推理" class="headerlink" title="6.4 使用生成模型进行推理"></a>6.4 使用生成模型进行推理</h2><h3 id="6-4-1-思维链：先思考再回答"><a href="#6-4-1-思维链：先思考再回答" class="headerlink" title="6.4.1 思维链：先思考再回答"></a>6.4.1 思维链：先思考再回答</h3><p>在提示词里加一句”请一步一步思考”，或者在例子里写出推理过程，模型就会先输出推理步骤再给答案。这在数学题和逻辑题上能明显提高正确率，因为模型每一步只需要做一小部分推理。</p>
+<h3 id="6-4-2-自洽性：采样输出"><a href="#6-4-2-自洽性：采样输出" class="headerlink" title="6.4.2 自洽性：采样输出"></a>6.4.2 自洽性：采样输出</h3><p>同一个问题用思维链采样多次，得到几个不同的推理过程和答案，把出现最多的答案作为结果。它的依据是：正确的推理更容易多次到达同一个答案。</p>
+<h3 id="6-4-3-思维树：探索中间步骤"><a href="#6-4-3-思维树：探索中间步骤" class="headerlink" title="6.4.3 思维树：探索中间步骤"></a>6.4.3 思维树：探索中间步骤</h3><p>思维链是一条线，思维树是一棵树。模型在每一步生成几个可能的中间想法，评估哪些更有希望，沿着有希望的继续，走不通就回头。它适合需要搜索和试错的问题，代价是要调用模型很多次。</p>
+<h2 id="6-5-输出验证"><a href="#6-5-输出验证" class="headerlink" title="6.5 输出验证"></a>6.5 输出验证</h2><h3 id="6-5-1-提供示例"><a href="#6-5-1-提供示例" class="headerlink" title="6.5.1 提供示例"></a>6.5.1 提供示例</h3><p>模型不按格式输出是常见问题。在提示词里给出符合格式的示例，能提高它遵守格式的概率。</p>
+<h3 id="6-5-2-语法：约束采样"><a href="#6-5-2-语法：约束采样" class="headerlink" title="6.5.2 语法：约束采样"></a>6.5.2 语法：约束采样</h3><p>更可靠的做法是在采样时直接限制：用 Outlines 或者 Guidance 这类库，给定一个正则表达式或者 JSON 模式，模型每一步只能从符合格式的词元里选。这样输出一定可以被解析。</p>
+<h2 id="6-6-小结"><a href="#6-6-小结" class="headerlink" title="6.6 小结"></a>6.6 小结</h2><p>提示工程是用自然语言给模型编程。基础是指令、上下文、输入、输出格式四个要素。高级技巧有提供示例、拆分任务、思维链、自洽性、思维树。需要严格的输出格式时用约束采样。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>把模型当成一个聪明但不了解你意图的新同事，指令要写清楚。例子比解释管用，复杂任务拆成几步。思维链让模型先推理再回答，需要稳定格式时用约束采样。</p>
+</blockquote>
+<br/>
+
+<h1 id="第7章-高级文本生成技术与工具"><a href="#第7章-高级文本生成技术与工具" class="headerlink" title="第7章 高级文本生成技术与工具"></a>第7章 高级文本生成技术与工具</h1><h2 id="7-1-模型输入-x2F-输出：基于LangChain加载量化模型"><a href="#7-1-模型输入-x2F-输出：基于LangChain加载量化模型" class="headerlink" title="7.1 模型输入&#x2F;输出：基于LangChain加载量化模型"></a>7.1 模型输入&#x2F;输出：基于LangChain加载量化模型</h2><p>这一章用 LangChain 把大模型接进应用。开源模型可以用量化后的版本（GGUF 格式），显存不够的时候在 CPU 上也能跑。LangChain 提供了统一的接口，调用本地模型和调用 API 的写法基本一样。</p>
+<h2 id="7-2-链：扩展LLM的能力"><a href="#7-2-链：扩展LLM的能力" class="headerlink" title="7.2 链：扩展LLM的能力"></a>7.2 链：扩展LLM的能力</h2><h3 id="7-2-1-链式架构的关键节点：提示词模板"><a href="#7-2-1-链式架构的关键节点：提示词模板" class="headerlink" title="7.2.1 链式架构的关键节点：提示词模板"></a>7.2.1 链式架构的关键节点：提示词模板</h3><p>链是把几个步骤串起来，提示词模板是其中最常见的节点。<code>PromptTemplate</code> 把变量填进模板，生成最终的提示词，再交给模型。这样提示词的写法和调用代码分开了，改提示词不用改代码。</p>
+<h3 id="7-2-2-多提示词链式架构"><a href="#7-2-2-多提示词链式架构" class="headerlink" title="7.2.2 多提示词链式架构"></a>7.2.2 多提示词链式架构</h3><p>多个提示词节点可以串起来。书里的例子是先把一段文本总结成几条要点，再把这几条要点翻译成另一种语言，每一步的输出都是下一步的输入。LangChain 用 <code>LLMChain</code> 和顺序链 <code>SequentialChain</code> 来表达这种结构。</p>
+<h2 id="7-3-记忆：构建LLM的对话回溯能力"><a href="#7-3-记忆：构建LLM的对话回溯能力" class="headerlink" title="7.3 记忆：构建LLM的对话回溯能力"></a>7.3 记忆：构建LLM的对话回溯能力</h2><p>模型本身不记得前面的对话，每次调用都要把历史一起发过去。记忆模块负责保存和组装这些历史。</p>
+<h3 id="7-3-1-对话缓冲区"><a href="#7-3-1-对话缓冲区" class="headerlink" title="7.3.1 对话缓冲区"></a>7.3.1 对话缓冲区</h3><p>最简单的做法是把所有历史消息原样保存，每次全部放进提示词。缺点是越聊越长，很快就超过上下文长度，费用也越来越高。</p>
+<h3 id="7-3-2-窗口式对话缓冲区"><a href="#7-3-2-窗口式对话缓冲区" class="headerlink" title="7.3.2 窗口式对话缓冲区"></a>7.3.2 窗口式对话缓冲区</h3><p>只保留最近 k 轮对话，更早的丢掉。它限制了长度，代价是记不住很早之前说过的事。</p>
+<h3 id="7-3-3-对话摘要"><a href="#7-3-3-对话摘要" class="headerlink" title="7.3.3 对话摘要"></a>7.3.3 对话摘要</h3><p>用一个模型在对话过程中不断生成摘要，把摘要而不是原始消息放进提示词。长度可控，又能保留较早的信息，代价是每次都要多调用一次模型。</p>
+<h2 id="7-4-智能体：构建LLM系统"><a href="#7-4-智能体：构建LLM系统" class="headerlink" title="7.4 智能体：构建LLM系统"></a>7.4 智能体：构建LLM系统</h2><h3 id="7-4-1-智能体的核心机制：递进式推理"><a href="#7-4-1-智能体的核心机制：递进式推理" class="headerlink" title="7.4.1 智能体的核心机制：递进式推理"></a>7.4.1 智能体的核心机制：递进式推理</h3><p>链是事先写好的固定流程，智能体则让模型自己决定下一步做什么。核心机制是让模型反复做三件事：思考现在该做什么，选择一个工具并执行，观察工具返回的结果，然后再思考。直到它认为任务完成。这样模型可以使用它本身不会的能力，比如搜索、计算器、数据库查询。</p>
+<h3 id="7-4-2-LangChain中的ReAct实现"><a href="#7-4-2-LangChain中的ReAct实现" class="headerlink" title="7.4.2 LangChain中的ReAct实现"></a>7.4.2 LangChain中的ReAct实现</h3><p>ReAct 是这种机制的一个具体写法，提示词里交替出现”想法”和”行动”。用 LangChain 实现要准备三样东西：一个 LLM，一组工具（每个工具有名字和描述，模型根据描述选择），一个指定了 agent 类型的执行器。<code>initialize_agent(tools, llm, agent=&quot;zero-shot-react-description&quot;)</code> 之后，用 <code>agent.run()</code> 交给它一个任务。</p>
+<h2 id="7-5-小结"><a href="#7-5-小结" class="headerlink" title="7.5 小结"></a>7.5 小结</h2><p>LangChain 提供了搭建大模型应用的基础零件：提示词模板、链、记忆、智能体。链是固定流程，智能体让模型自己决定流程。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>链把提示词、模型和其他步骤串成固定流程；记忆负责对话历史，可以全存、只存最近几轮、或者存摘要；智能体让模型在循环里自己选工具，ReAct 是最常见的写法。</p>
+</blockquote>
+<br/>
+# 第8章 语义搜索与RAG
+
+<h2 id="8-1-语义搜索与RAG技术全景"><a href="#8-1-语义搜索与RAG技术全景" class="headerlink" title="8.1 语义搜索与RAG技术全景"></a>8.1 语义搜索与RAG技术全景</h2><p>关键词搜索只能匹配字面，语义搜索按意思找。做法是把文档转成向量，查询也转成向量，找距离最近的文档。在搜索结果的基础上再让大模型根据找到的内容回答问题，就是检索增强生成（RAG）。</p>
+<h2 id="8-2-语言模型驱动的语义搜索实践"><a href="#8-2-语言模型驱动的语义搜索实践" class="headerlink" title="8.2 语言模型驱动的语义搜索实践"></a>8.2 语言模型驱动的语义搜索实践</h2><h3 id="8-2-1-稠密检索"><a href="#8-2-1-稠密检索" class="headerlink" title="8.2.1 稠密检索"></a>8.2.1 稠密检索</h3><p>用 SentenceTransformer 把语料库里的每条文档转成向量，查询向量算余弦相似度，取最高的几条。因为比的是向量，”cars”的查询能找到写着”automobile”的文档，这是关键词搜索做不到的。</p>
+<h3 id="8-2-2-重排序"><a href="#8-2-2-重排序" class="headerlink" title="8.2.2 重排序"></a>8.2.2 重排序</h3><p>嵌入模型把文档压成一个向量，细节会丢。重排序用另一种模型：把查询和文档拼在一起送进模型，模型直接输出两者的匹配分数。这样更准，但每对都要算一次，所以只用在前面的检索取回的前几十条结果上。两步结合，既快又准。</p>
+<h3 id="8-2-3-检索评估指标体系"><a href="#8-2-3-检索评估指标体系" class="headerlink" title="8.2.3 检索评估指标体系"></a>8.2.3 检索评估指标体系</h3><p>评估检索质量的常用指标：</p>
+<ul>
+<li>精确率@k：前 k 条结果里相关的占多少。</li>
+<li>召回率@k：所有相关文档里，有多少出现在前 k 条。</li>
+<li>平均精度均值（MAP）：考虑相关文档排在第几位。</li>
+<li>平均倒数排名（MRR）：第一条相关结果排在第几位，取倒数再平均。</li>
+</ul>
+<p>没有标注数据时，可以拿文档里的句子当查询，原所属的文档当作正确答案，构造一个评估集。</p>
+<h2 id="8-3-RAG"><a href="#8-3-RAG" class="headerlink" title="8.3 RAG"></a>8.3 RAG</h2><h3 id="8-3-1-从搜索到RAG"><a href="#8-3-1-从搜索到RAG" class="headerlink" title="8.3.1 从搜索到RAG"></a>8.3.1 从搜索到RAG</h3><p>大模型不知道你的私有数据，直接问它会编。RAG 的做法是先检索出相关的几段文档，把它们和问题一起放进提示词，让模型”根据这些资料回答”。回答有依据，还能标出出处。</p>
+<h3 id="8-3-2-示例：使用LLM-API进行基于知识的生成"><a href="#8-3-2-示例：使用LLM-API进行基于知识的生成" class="headerlink" title="8.3.2 示例：使用LLM API进行基于知识的生成"></a>8.3.2 示例：使用LLM API进行基于知识的生成</h3><p>流程是：嵌入文档 → 向量存储 → 按问题检索 → 把检索结果和问题拼进提示词 → 调用 API 生成回答。书里用的是 OpenAI 的 API 加 Chroma 向量库，LangChain 把这些步骤封装好了。</p>
+<h3 id="8-3-3-示例：使用本地模型的RAG"><a href="#8-3-3-示例：使用本地模型的RAG" class="headerlink" title="8.3.3 示例：使用本地模型的RAG"></a>8.3.3 示例：使用本地模型的RAG</h3><p>不想把数据发出去时，生成模型可以换成本地量化的模型，其他步骤不变。</p>
+<h3 id="8-3-4-高级RAG技术"><a href="#8-3-4-高级RAG技术" class="headerlink" title="8.3.4 高级RAG技术"></a>8.3.4 高级RAG技术</h3><p>基础 RAG 的效果有限，可以从几个方向改进：</p>
+<ul>
+<li>切分：文档怎么切块，块多大，块之间要不要重叠，对效果影响很大。</li>
+<li>元数据过滤：先按时间、来源等字段筛一遍，再做向量检索。</li>
+<li>混合检索：关键词检索和向量检索一起做，合并结果。</li>
+<li>重排序：检索之后用重排序模型再筛一次。</li>
+<li>查询改写：让模型把用户的问题改写成更适合检索的形式，或者拆成几个问题。</li>
+</ul>
+<h3 id="8-3-5-RAG效果评估"><a href="#8-3-5-RAG效果评估" class="headerlink" title="8.3.5 RAG效果评估"></a>8.3.5 RAG效果评估</h3><p>评估 RAG 要看两头：检索到的内容对不对，回答有没有忠实于检索到的内容。书里用的 RAGAS 框架给出几个指标：忠实度（回答里有多少内容能在检索结果里找到依据）、答案相关性（回答和问题是否相关）、上下文精确率和召回率。大部分指标可以让大模型来打分。</p>
+<h2 id="8-4-小结"><a href="#8-4-小结" class="headerlink" title="8.4 小结"></a>8.4 小结</h2><p>语义搜索靠嵌入向量，重排序用更准的模型处理少量候选。RAG 是在搜索之后加一步生成，让模型根据找到的资料回答。切分、混合检索、重排序、查询改写是常用的改进手段，效果要用检索和生成两方面的指标来评估。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>先检索再生成，这就是 RAG。检索可以用向量，也可以加上关键词，取回的结果再用重排序模型筛一次。评估要分开看：检索到的对不对，回答有没有依据。</p>
+</blockquote>
+<br/>
+
+<h1 id="第9章-多模态LLM"><a href="#第9章-多模态LLM" class="headerlink" title="第9章 多模态LLM"></a>第9章 多模态LLM</h1><h2 id="9-1-视觉Transformer"><a href="#9-1-视觉Transformer" class="headerlink" title="9.1 视觉Transformer"></a>9.1 视觉Transformer</h2><p>图片也可以用 Transformer 处理。把图片切成固定大小的小块，每块拉平成一个向量，当作一个词元送进编码器，这就是视觉 Transformer（ViT）。它输出的是图片的嵌入向量，之后就可以像处理文本一样处理图片。</p>
+<h2 id="9-2-多模态嵌入模型"><a href="#9-2-多模态嵌入模型" class="headerlink" title="9.2 多模态嵌入模型"></a>9.2 多模态嵌入模型</h2><h3 id="9-2-1-CLIP：构建跨模态桥梁"><a href="#9-2-1-CLIP：构建跨模态桥梁" class="headerlink" title="9.2.1 CLIP：构建跨模态桥梁"></a>9.2.1 CLIP：构建跨模态桥梁</h3><p>要让图片和文字的向量能比较，需要在同一个空间里。CLIP 用两个编码器，一个处理图片，一个处理文字，用对比训练把配对的图片和描述拉近，不配对的推远。</p>
+<h3 id="9-2-2-CLIP的跨模态嵌入生成机制"><a href="#9-2-2-CLIP的跨模态嵌入生成机制" class="headerlink" title="9.2.2 CLIP的跨模态嵌入生成机制"></a>9.2.2 CLIP的跨模态嵌入生成机制</h3><p>训练数据是几亿张带有文字说明的图片。一个批次里，每张图片和它的说明是正样本，和其他说明是负样本，用对比损失训练。训练完之后，图片向量和文字向量在同一个空间里，可以直接算相似度。</p>
+<h3 id="9-2-3-OpenCLIP"><a href="#9-2-3-OpenCLIP" class="headerlink" title="9.2.3 OpenCLIP"></a>9.2.3 OpenCLIP</h3><p>OpenCLIP 是 CLIP 的开源实现。它不需要训练就能做零样本图片分类：把每个类别的名称写成 <code>a photo of a &#123;类别&#125;</code> 转成向量，看图片向量和哪个最接近。</p>
+<h2 id="9-3-让文本生成模型具备多模态能力"><a href="#9-3-让文本生成模型具备多模态能力" class="headerlink" title="9.3 让文本生成模型具备多模态能力"></a>9.3 让文本生成模型具备多模态能力</h2><h3 id="9-3-1-BLIP-2：跨越模态鸿沟"><a href="#9-3-1-BLIP-2：跨越模态鸿沟" class="headerlink" title="9.3.1 BLIP-2：跨越模态鸿沟"></a>9.3.1 BLIP-2：跨越模态鸿沟</h3><p>BLIP-2 让一个只会文字的 LLM 能”看懂”图片。它由三部分组成：冻结的图片编码器、可训练的查询变换器（Q-Former）、冻结的语言模型。Q-Former 把图片编码器的输出压成少量向量，再送给语言模型，像是语言模型看到的几个”视觉词元”。只训练中间这一部分，成本很低。</p>
+<h3 id="9-3-2-多模态输入预处理"><a href="#9-3-2-多模态输入预处理" class="headerlink" title="9.3.2 多模态输入预处理"></a>9.3.2 多模态输入预处理</h3><p>图片要经过和图片编码器一致的预处理：缩放、裁剪、归一化。文本部分要按语言模型的分词器处理。</p>
+<h3 id="9-3-3-用例1：图像描述"><a href="#9-3-3-用例1：图像描述" class="headerlink" title="9.3.3 用例1：图像描述"></a>9.3.3 用例1：图像描述</h3><p>给一张图片，BLIP-2 生成一段文字描述。这时不需要文字提示，图片本身就是全部输入。</p>
+<h3 id="9-3-4-用例2：基于聊天的多模态提示词"><a href="#9-3-4-用例2：基于聊天的多模态提示词" class="headerlink" title="9.3.4 用例2：基于聊天的多模态提示词"></a>9.3.4 用例2：基于聊天的多模态提示词</h3><p>也可以像对话一样提问：”这张图里有什么？”或者”用这张图写一段广告文案”。模型把图片和问题一起处理，生成回答。</p>
+<h2 id="9-4-小结"><a href="#9-4-小结" class="headerlink" title="9.4 小结"></a>9.4 小结</h2><p>多模态的关键是把不同模态放到同一个向量空间里。CLIP 用对比训练连接图片和文字，BLIP-2 用 Q-Former 把图片信息交给语言模型。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>图片切成小块就是视觉词元。CLIP 让图片和文字的向量可比，可以用来做零样本图片分类和以文搜图。BLIP-2 把图片编码器的输出接到一个现成的语言模型上，就能回答关于图片的问题。</p>
+</blockquote>
+<br/>
+
+<h1 id="第三部分-训练和微调语言模型"><a href="#第三部分-训练和微调语言模型" class="headerlink" title="第三部分 训练和微调语言模型"></a>第三部分 训练和微调语言模型</h1><h1 id="第10章-构建文本嵌入模型"><a href="#第10章-构建文本嵌入模型" class="headerlink" title="第10章 构建文本嵌入模型"></a>第10章 构建文本嵌入模型</h1><h2 id="10-1-嵌入模型"><a href="#10-1-嵌入模型" class="headerlink" title="10.1 嵌入模型"></a>10.1 嵌入模型</h2><p>前面用的 SentenceTransformer 是现成的嵌入模型。这一章讲它是怎么训练出来的，以及怎么为自己的领域训练一个。</p>
+<h2 id="10-2-什么是对比学习"><a href="#10-2-什么是对比学习" class="headerlink" title="10.2 什么是对比学习"></a>10.2 什么是对比学习</h2><p>对比学习不告诉模型”这是什么”，只告诉它”这两个像，那两个不像”。训练数据是成对的样本，模型学到的是把相似的样本映射到相近的向量。嵌入模型几乎都是这样训练的。</p>
+<h2 id="10-3-SBERT"><a href="#10-3-SBERT" class="headerlink" title="10.3 SBERT"></a>10.3 SBERT</h2><p>SBERT 是把 BERT 改造成句子嵌入模型的经典方法。它用同一个 BERT 分别编码两句话，得到两个向量，再用余弦相似度或者对比损失来训练。在预训练的 BERT 上做这件事，比直接用 BERT 输出的向量效果好得多，因为 BERT 的原始输出并不是为了比较句子而训练的。</p>
+<h2 id="10-4-构建嵌入模型"><a href="#10-4-构建嵌入模型" class="headerlink" title="10.4 构建嵌入模型"></a>10.4 构建嵌入模型</h2><h3 id="10-4-1-生成对比样本"><a href="#10-4-1-生成对比样本" class="headerlink" title="10.4.1 生成对比样本"></a>10.4.1 生成对比样本</h3><p>训练数据从哪里来？书里用的是 Stack Exchange 的问题：被标记为重复的两个问题是正样本对，随机配对的是负样本。这种数据在网上有很多，不需要人工标注。</p>
+<h3 id="10-4-2-训练模型"><a href="#10-4-2-训练模型" class="headerlink" title="10.4.2 训练模型"></a>10.4.2 训练模型</h3><p>用 SentenceTransformer 库：加载预训练的 BERT，指定一个池化方式，用 <code>MultipleNegativesRankingLoss</code> 训练。这个损失只需要正样本对，批次里的其他样本自动当作负样本，用起来最简单。</p>
+<h3 id="10-4-3-深入评估"><a href="#10-4-3-深入评估" class="headerlink" title="10.4.3 深入评估"></a>10.4.3 深入评估</h3><p>训练过程中用 <code>InformationRetrievalEvaluator</code> 监控：给一批查询，看正确文档在检索结果里排第几。评估数据要从训练数据里分出来。</p>
+<h3 id="10-4-4-损失函数"><a href="#10-4-4-损失函数" class="headerlink" title="10.4.4 损失函数"></a>10.4.4 损失函数</h3><p>常用的损失：</p>
+<ul>
+<li><code>CosineSimilarityLoss</code>：输入两句话和一个相似度分数，让预测的余弦相似度接近它。</li>
+<li><code>MultipleNegativesRankingLoss</code>：只需要正样本对，批次内其他样本当负样本，适合检索任务。</li>
+<li><code>ContrastiveLoss</code>：输入两句话和一个是否相似的标签。</li>
+</ul>
+<h2 id="10-5-微调嵌入模型"><a href="#10-5-微调嵌入模型" class="headerlink" title="10.5 微调嵌入模型"></a>10.5 微调嵌入模型</h2><h3 id="10-5-1-监督学习"><a href="#10-5-1-监督学习" class="headerlink" title="10.5.1 监督学习"></a>10.5.1 监督学习</h3><p>有标注数据时，在自己的数据上继续训练预训练的嵌入模型，哪怕只有几百条，也能明显提高在自己任务上的效果。</p>
+<h3 id="10-5-2-增强型SBERT"><a href="#10-5-2-增强型SBERT" class="headerlink" title="10.5.2 增强型SBERT"></a>10.5.2 增强型SBERT</h3><p>没有标注数据时，可以先用一个更慢但更准的交叉编码器给样本对打分，再用这些分数去训练双编码器。交叉编码器只用在训练阶段，推理时用的还是快的双编码器。</p>
+<h2 id="10-6-无监督学习"><a href="#10-6-无监督学习" class="headerlink" title="10.6 无监督学习"></a>10.6 无监督学习</h2><h3 id="10-6-1-TSDAE"><a href="#10-6-1-TSDAE" class="headerlink" title="10.6.1 TSDAE"></a>10.6.1 TSDAE</h3><p>完全没有标注数据时，可以用去噪自编码器的思路：把一句话随机遮掉一些词，让模型根据剩下的词重建原句。重建得好的前提是理解了句子的意思，这样学到的嵌入也能表示句子的含义。</p>
+<h3 id="10-6-2-使用TSDAE进行领域适配"><a href="#10-6-2-使用TSDAE进行领域适配" class="headerlink" title="10.6.2 使用TSDAE进行领域适配"></a>10.6.2 使用TSDAE进行领域适配</h3><p>通用领域训练的嵌入模型，在专业领域（比如法律、医学）上表现会下降。拿领域内的无标注文本用 TSDAE 继续训练，能适应该领域的用词。</p>
+<h2 id="10-7-小结"><a href="#10-7-小结" class="headerlink" title="10.7 小结"></a>10.7 小结</h2><p>嵌入模型用对比学习训练，关键是构造正负样本对。有标注数据就微调，没有标注数据可以用交叉编码器造标签，或者用 TSDAE 做无监督训练。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>嵌入模型的目标是让相似的句子向量相近。训练数据是成对的样本，正样本从数据里自然产生，负样本可以用随机配对。在自己的领域上微调一下，通常比换一个更大的模型管用。</p>
+</blockquote>
+<br/>
+
+<h1 id="第11章-为分类任务微调表示模型"><a href="#第11章-为分类任务微调表示模型" class="headerlink" title="第11章 为分类任务微调表示模型"></a>第11章 为分类任务微调表示模型</h1><h2 id="11-1-监督分类"><a href="#11-1-监督分类" class="headerlink" title="11.1 监督分类"></a>11.1 监督分类</h2><h3 id="11-1-1-微调预训练的BERT模型"><a href="#11-1-1-微调预训练的BERT模型" class="headerlink" title="11.1.1 微调预训练的BERT模型"></a>11.1.1 微调预训练的BERT模型</h3><p>有标注数据时，最准的办法是把整个 BERT 拿来微调：在它上面加一个分类头，用自己的数据一起训练。用 Transformers 库的 <code>Trainer</code>，需要准备分词后的数据、模型、训练参数，然后调用 <code>train()</code>。数据量几百到几千条就能有效果。</p>
+<h3 id="11-1-2-冻结层"><a href="#11-1-2-冻结层" class="headerlink" title="11.1.2 冻结层"></a>11.1.2 冻结层</h3><p>BERT 的低层学到的是通用的语言特征，微调时可以把它们冻结，只训练上面几层和分类头。这样训练更快，显存占用更少，也更不容易过拟合。冻结多少层是一个可以调的超参数。</p>
+<h2 id="11-2-少样本分类"><a href="#11-2-少样本分类" class="headerlink" title="11.2 少样本分类"></a>11.2 少样本分类</h2><h3 id="11-2-1-SetFit：少样本场景下的高效微调方案"><a href="#11-2-1-SetFit：少样本场景下的高效微调方案" class="headerlink" title="11.2.1 SetFit：少样本场景下的高效微调方案"></a>11.2.1 SetFit：少样本场景下的高效微调方案</h3><p>只有几条标注数据时，普通的微调容易过拟合。SetFit 的做法是：用这几条数据造出很多句子对，同类的句子对算正样本，不同类的算负样本，用它们对比训练一个 SentenceTransformer，然后在嵌入向量上训练一个简单的分类器。它每类只需要 8 条左右的数据，比微调 BERT 和让生成模型做少样本分类都更准。</p>
+<h3 id="11-2-2-少样本分类的微调"><a href="#11-2-2-少样本分类的微调" class="headerlink" title="11.2.2 少样本分类的微调"></a>11.2.2 少样本分类的微调</h3><p>SetFit 的两个阶段都不需要提示词，训练成本低，模型也小，推理快。</p>
+<h2 id="11-3-基于掩码语言建模的继续预训练"><a href="#11-3-基于掩码语言建模的继续预训练" class="headerlink" title="11.3 基于掩码语言建模的继续预训练"></a>11.3 基于掩码语言建模的继续预训练</h2><p>还有一种利用无标注数据的办法：先在自己的领域数据上用掩码语言模型（随机遮词让模型猜）继续预训练 BERT，让它熟悉这个领域的用词，再在有标注数据上做分类微调。当领域数据和通用文本差别很大时，这一步很有帮助。</p>
+<h2 id="11-4-命名实体识别"><a href="#11-4-命名实体识别" class="headerlink" title="11.4 命名实体识别"></a>11.4 命名实体识别</h2><p>命名实体识别是给每个词元分配一个标签，比如人名、地名、机构名。</p>
+<h3 id="11-4-1-数据准备"><a href="#11-4-1-数据准备" class="headerlink" title="11.4.1 数据准备"></a>11.4.1 数据准备</h3><p>数据的形式是每个词元对应一个标签。分词器会把一个词切成多个词元，要让标签和切分后的词元对齐，通常的做法是把切出来的词元标成同样的标签，特殊符号标成忽略。</p>
+<h3 id="11-4-2-命名实体识别的微调"><a href="#11-4-2-命名实体识别的微调" class="headerlink" title="11.4.2 命名实体识别的微调"></a>11.4.2 命名实体识别的微调</h3><p>用 <code>AutoModelForTokenClassification</code> 加载模型，分类头给每个词元输出一个标签。训练方法和文本分类一样，评估时用词元级别的精确率、召回率和 F1。</p>
+<h2 id="11-5-小结"><a href="#11-5-小结" class="headerlink" title="11.5 小结"></a>11.5 小结</h2><p>表示模型的微调看数据量：数据多就微调整个 BERT，数据很少用 SetFit，有大量无标注数据时先做领域内的继续预训练。命名实体识别是词元级别的分类，多一步标签对齐。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>分类任务上，在自己的数据上微调小模型是最准的路线。数据少用 SetFit，没标注数据先做掩码语言建模的领域适配。冻结低层能加快训练。</p>
+</blockquote>
+<br/>
+
+<h1 id="第12章-微调生成模型"><a href="#第12章-微调生成模型" class="headerlink" title="第12章 微调生成模型"></a>第12章 微调生成模型</h1><h2 id="12-1-LLM训练三步走：预训练、监督微调和偏好调优"><a href="#12-1-LLM训练三步走：预训练、监督微调和偏好调优" class="headerlink" title="12.1 LLM训练三步走：预训练、监督微调和偏好调优"></a>12.1 LLM训练三步走：预训练、监督微调和偏好调优</h2><p>生成模型的训练分三步。预训练学语言，监督微调学按指令回答，偏好调优学让回答更符合人的喜好。这一章做后两步，用的工具是 Hugging Face 的 TRL 库和参数高效微调。</p>
+<h2 id="12-2-监督微调"><a href="#12-2-监督微调" class="headerlink" title="12.2 监督微调"></a>12.2 监督微调</h2><h3 id="12-2-1-全量微调"><a href="#12-2-1-全量微调" class="headerlink" title="12.2.1 全量微调"></a>12.2.1 全量微调</h3><p>全量微调是更新模型的所有参数，效果最好，但显存需求很大，消费级显卡跑不动大一点的模型。</p>
+<h3 id="12-2-2-参数高效微调"><a href="#12-2-2-参数高效微调" class="headerlink" title="12.2.2 参数高效微调"></a>12.2.2 参数高效微调</h3><p>参数高效微调只训练少量新增的参数，原来的模型保持冻结。最常用的是 LoRA：在权重矩阵旁边加两个小的低秩矩阵，只训练它们，参数量能减少到原来的千分之一以下。QLoRA 在此基础上把冻结的模型量化成 4 位存储，显存又降了一大截，一张消费级显卡就能微调几十亿参数的模型。</p>
+<h2 id="12-3-使用QLoRA进行指令微调"><a href="#12-3-使用QLoRA进行指令微调" class="headerlink" title="12.3 使用QLoRA进行指令微调"></a>12.3 使用QLoRA进行指令微调</h2><h3 id="12-3-1-模板化指令数据"><a href="#12-3-1-模板化指令数据" class="headerlink" title="12.3.1 模板化指令数据"></a>12.3.1 模板化指令数据</h3><p>指令数据一般是”指令、输入、输出”三元组，训练前要套成模型的对话模板，比如 Alpaca 格式。模型学会的是：看到这样的提示词，生成后面的输出。</p>
+<h3 id="12-3-2-模型量化"><a href="#12-3-2-模型量化" class="headerlink" title="12.3.2 模型量化"></a>12.3.2 模型量化</h3><p>用 bitsandbytes 以 4 位（NF4 格式）加载模型，所有线性层都量化。</p>
+<h3 id="12-3-3-LoRA配置"><a href="#12-3-3-LoRA配置" class="headerlink" title="12.3.3 LoRA配置"></a>12.3.3 LoRA配置</h3><p><code>LoraConfig</code> 里的主要参数：<code>r</code> 是低秩矩阵的秩，<code>lora_alpha</code> 是缩放系数，<code>target_modules</code> 指定在哪些层上加 LoRA，通常是注意力的查询和值矩阵。</p>
+<h3 id="12-3-4-训练配置"><a href="#12-3-4-训练配置" class="headerlink" title="12.3.4 训练配置"></a>12.3.4 训练配置</h3><p>用 TRL 的 <code>SFTTrainer</code>，指定分词后的数据集、LoRA 配置、学习率、批大小、最大序列长度等。</p>
+<h3 id="12-3-5-训练"><a href="#12-3-5-训练" class="headerlink" title="12.3.5 训练"></a>12.3.5 训练</h3><p>启动训练，观察损失下降。数据量不大时，几十分钟到几个小时就能完成。</p>
+<h3 id="12-3-6-合并权重"><a href="#12-3-6-合并权重" class="headerlink" title="12.3.6 合并权重"></a>12.3.6 合并权重</h3><p>训练完的 LoRA 权重可以合并回原模型，推理时就没有额外的开销了。</p>
+<h2 id="12-4-评估生成模型"><a href="#12-4-评估生成模型" class="headerlink" title="12.4 评估生成模型"></a>12.4 评估生成模型</h2><p>生成模型的输出是自由文本，没有唯一正确的答案，评估比分类难得多。</p>
+<h3 id="12-4-1-词级指标"><a href="#12-4-1-词级指标" class="headerlink" title="12.4.1 词级指标"></a>12.4.1 词级指标</h3><p>把生成的文本和参考答案比较用词的重合度：BLEU 看精确率，ROUGE 看召回率，困惑度看模型对参考文本的预测概率。这些指标计算便宜，但只能反映表面的相似，不能说明意思对不对。</p>
+<h3 id="12-4-2-基准测试"><a href="#12-4-2-基准测试" class="headerlink" title="12.4.2 基准测试"></a>12.4.2 基准测试</h3><p>用一组固定的题目考模型：MMLU 考知识，GSM8K 考数学，HumanEval 考代码，TruthfulQA 考是否说真话。</p>
+<h3 id="12-4-3-排行榜"><a href="#12-4-3-排行榜" class="headerlink" title="12.4.3 排行榜"></a>12.4.3 排行榜</h3><p>Open LLM Leaderboard 把各个开源模型在几个基准上的成绩汇总排名。</p>
+<h3 id="12-4-4-自动评估"><a href="#12-4-4-自动评估" class="headerlink" title="12.4.4 自动评估"></a>12.4.4 自动评估</h3><p>让另一个更强的模型给生成的回答打分，或者比较两个回答哪个更好。MT-Bench 就是这样做的。它和人的判断比较一致，成本比人工评估低。</p>
+<h3 id="12-4-5-人工评估"><a href="#12-4-5-人工评估" class="headerlink" title="12.4.5 人工评估"></a>12.4.5 人工评估</h3><p>让人按流畅度、有用性、准确性等维度打分。最可靠，但慢而且贵。</p>
+<h2 id="12-5-偏好调优、对齐"><a href="#12-5-偏好调优、对齐" class="headerlink" title="12.5 偏好调优、对齐"></a>12.5 偏好调优、对齐</h2><p>监督微调只教模型”应该怎么回答”，没有教它”哪个回答更好”。人更偏好哪种回答，要用成对的数据来训练：同一个问题给两个回答，标出哪个更好。</p>
+<h2 id="12-6-使用奖励模型实现偏好评估自动化"><a href="#12-6-使用奖励模型实现偏好评估自动化" class="headerlink" title="12.6 使用奖励模型实现偏好评估自动化"></a>12.6 使用奖励模型实现偏好评估自动化</h2><h3 id="12-6-1-奖励模型的输入和输出"><a href="#12-6-1-奖励模型的输入和输出" class="headerlink" title="12.6.1 奖励模型的输入和输出"></a>12.6.1 奖励模型的输入和输出</h3><p>奖励模型的输入是一个问题和它的一个回答，输出是一个分数。训练数据是问题加上优选和劣选两个回答。</p>
+<h3 id="12-6-2-训练奖励模型"><a href="#12-6-2-训练奖励模型" class="headerlink" title="12.6.2 训练奖励模型"></a>12.6.2 训练奖励模型</h3><p>在语言模型上加一个打分头，训练目标是让优选回答的分数高于劣选回答。训练好之后，它可以给任意回答打分，再用强化学习让模型生成的回答得分更高，这就是 RLHF。</p>
+<h3 id="12-6-3-训练无奖励模型"><a href="#12-6-3-训练无奖励模型" class="headerlink" title="12.6.3 训练无奖励模型"></a>12.6.3 训练无奖励模型</h3><p>直接偏好优化（DPO）不需要奖励模型，也不需要强化学习，直接用成对的偏好数据调整模型：提高优选回答的概率，降低劣选回答的概率。它比 RLHF 简单得多，训练也更稳定。</p>
+<h2 id="12-7-使用DPO进行偏好调优"><a href="#12-7-使用DPO进行偏好调优" class="headerlink" title="12.7 使用DPO进行偏好调优"></a>12.7 使用DPO进行偏好调优</h2><h3 id="12-7-1-对齐数据的模板化"><a href="#12-7-1-对齐数据的模板化" class="headerlink" title="12.7.1 对齐数据的模板化"></a>12.7.1 对齐数据的模板化</h3><p>偏好数据要先套成对话模板，优选和劣选的回答分别和同一个问题拼成两组序列。</p>
+<h3 id="12-7-2-模型量化"><a href="#12-7-2-模型量化" class="headerlink" title="12.7.2 模型量化"></a>12.7.2 模型量化</h3><p>和监督微调一样，用量化后的模型做基础。</p>
+<h3 id="12-7-3-训练配置"><a href="#12-7-3-训练配置" class="headerlink" title="12.7.3 训练配置"></a>12.7.3 训练配置</h3><p>用 TRL 的 <code>DPOTrainer</code>，指定模型、LoRA 配置、成对的数据集和 <code>beta</code> 参数。<code>beta</code> 控制模型偏离原模型的程度，太大调不动，太小容易训坏。</p>
+<h3 id="12-7-4-训练"><a href="#12-7-4-训练" class="headerlink" title="12.7.4 训练"></a>12.7.4 训练</h3><p>训练过程中会记录优选和劣选回答的隐式奖励，两者的差距变大，说明模型学到了偏好。</p>
+<h2 id="12-8-小结"><a href="#12-8-小结" class="headerlink" title="12.8 小结"></a>12.8 小结</h2><p>微调生成模型的标准做法是 QLoRA：用量化的模型加 LoRA 适配器。监督微调教模型按指令回答，偏好调优教模型按人的喜好回答。评估生成模型可以看词级指标和基准测试，更可靠的是让模型打分或者人工评估。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>微调不是重新训练，QLoRA 让一张消费级显卡就能微调。监督微调用”指令—回答”数据，偏好调优用”优选—劣选”成对的数据，DPO 比 RLHF 简单。生成文本的评估没有标准答案，自动评估和人工评估要结合着用。</p>
+</blockquote>
+<br/>
+
+<h1 id="附录A-图解DeepSeek-R1"><a href="#附录A-图解DeepSeek-R1" class="headerlink" title="附录A 图解DeepSeek-R1"></a>附录A 图解DeepSeek-R1</h1><p>这是中文版新增的内容，由译者编写，用图解的方式拆解 DeepSeek-R1 是怎么训练出来的。</p>
+<p><strong>基础模型 DeepSeek-V3。</strong> 它是一个混合专家模型，总参数量很大，但每次推理只激活一小部分专家。注意力部分用了多头潜在注意力（MLA），把键值压缩到低维空间，减少 KV 缓存。训练时用 FP8 精度，降低了显存和算力需求。它还用了多词元预测作为辅助训练目标。</p>
+<p><strong>R1-Zero：不用监督数据做推理强化学习。</strong> 直接在基础模型上做强化学习，奖励只看结果：答案对不对，格式是否符合要求（推理过程放在指定的标签里）。不需要人工标注推理步骤，模型在训练中自己学会了先思考再回答，而且随着训练会出现”顿悟”：推理变长，会自我检查和反思。问题是可读性差，中英文混杂。</p>
+<p><strong>R1：用少量数据冷启动。</strong> 先用少量人工写好的带推理过程的示例做一轮监督微调，再做和 R1-Zero 一样的强化学习，之后用训练好的模型生成大量答案、筛选出正确的做第二轮监督微调，最后做一轮偏好调优。这样得到的模型既有很强的推理能力，回答又清楚。</p>
+<p><strong>蒸馏到小模型。</strong> 用 R1 生成的推理数据去微调一系列小的模型，这些小模型的推理能力接近 R1，而成本远低于对小模型直接做强化学习。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>R1-Zero 证明了只要奖励看结果，基础模型就能通过强化学习自己学会推理。R1 加上冷启动和多轮训练，让推理能力变得可用。推理能力可以通过微调蒸馏给小模型。</p>
+</blockquote>
+
+    </div>
+    
+    <div class="post-footer">
+        <div>
+            
+            转载声明：
+            商业转载请联系作者获得授权,非商业转载请注明出处 © <a href="" target="_blank">cxx</a>
+            
+            
+        </div>
+        <div>
+            
+        </div>
+    </div>
+</article>
+<div class="article-nav prev-next-wrap clearfix">
+    
+    <a href="/2026/12/08/AI/%E4%BB%8E%E9%9B%B6%E6%9E%84%E5%BB%BA%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="pre-post btn btn-default" title='《从零构建大模型》全书内容提炼总结'>
+        <i class="fa fa-angle-left fa-fw"></i><span class="hidden-lg">上一篇</span>
+        <span class="hidden-xs">
+            《从零构建大模型》全书内容提炼总结</span>
+    </a>
+    
+    
+    <a href="/2026/12/08/AI/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%AE%9E%E6%88%98/" class="next-post btn btn-default" title='《机器学习实战：基于Scikit-Learn、Keras和TensorFlow》全书内容提炼总结'>
+        <span class="hidden-lg">下一篇</span>
+        <span class="hidden-xs">
+            《机器学习实战：基于Scikit-Learn、Keras和TensorFlow》全书内容提炼总结</span><i class="fa fa-angle-right fa-fw"></i>
+    </a>
+    
+</div>
+
+<div id="comments">
+    
+    <script src="https://giscus.app/client.js"
+        data-repo="cxxlog/myblog-comment"
+        data-repo-id="R_kgDOVzxsBw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVzxsB84DLdxb"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+
+</div>
+
+                </main>
+                
+                    <aside id="article-toc" role="navigation" class="col-md-4">
+    <div class="widget">
+        <h3 class="title">
+            文章目录
+        </h3>
+        
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86-%E7%90%86%E8%A7%A3%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">第一部分 理解语言模型</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC1%E7%AB%A0-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%AE%80%E4%BB%8B"><span class="toc-text">第1章 大语言模型简介</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%AF%AD%E8%A8%80%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD"><span class="toc-text">1.1 什么是语言人工智能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-2-%E8%AF%AD%E8%A8%80%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%9A%84%E8%BF%91%E6%9C%9F%E5%8F%91%E5%B1%95%E5%8F%B2"><span class="toc-text">1.2 语言人工智能的近期发展史</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-1-%E5%B0%86%E8%AF%AD%E8%A8%80%E8%A1%A8%E7%A4%BA%E4%B8%BA%E8%AF%8D%E8%A2%8B%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.2.1 将语言表示为词袋模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-2-%E7%94%A8%E7%A8%A0%E5%AF%86%E5%90%91%E9%87%8F%E5%B5%8C%E5%85%A5%E8%8E%B7%E5%BE%97%E6%9B%B4%E5%A5%BD%E7%9A%84%E8%A1%A8%E7%A4%BA"><span class="toc-text">1.2.2 用稠密向量嵌入获得更好的表示</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-3-%E5%B5%8C%E5%85%A5%E7%9A%84%E7%B1%BB%E5%9E%8B"><span class="toc-text">1.2.3 嵌入的类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-4-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E7%BC%96%E8%A7%A3%E7%A0%81%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text">1.2.4 使用注意力机制编解码上下文</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-5-%E2%80%9CAttention-Is-All-You-Need%E2%80%9D"><span class="toc-text">1.2.5 “Attention Is All You Need”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-6-%E8%A1%A8%E7%A4%BA%E6%A8%A1%E5%9E%8B%EF%BC%9A%E4%BB%85%E7%BC%96%E7%A0%81%E5%99%A8%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.2.6 表示模型：仅编码器模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-7-%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B%EF%BC%9A%E4%BB%85%E8%A7%A3%E7%A0%81%E5%99%A8%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.2.7 生成模型：仅解码器模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-8-%E7%94%9F%E6%88%90%E5%BC%8F-AI-%E5%85%83%E5%B9%B4"><span class="toc-text">1.2.8 生成式 AI 元年</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-3-%E2%80%9CLLM%E2%80%9D%E5%AE%9A%E4%B9%89%E7%9A%84%E6%BC%94%E5%8F%98"><span class="toc-text">1.3 “LLM”定义的演变</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-4-LLM%E7%9A%84%E8%AE%AD%E7%BB%83%E8%8C%83%E5%BC%8F"><span class="toc-text">1.4 LLM的训练范式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-5-LLM%E7%9A%84%E5%BA%94%E7%94%A8"><span class="toc-text">1.5 LLM的应用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-6-%E5%BC%80%E5%8F%91%E5%92%8C%E4%BD%BF%E7%94%A8%E8%B4%9F%E8%B4%A3%E4%BB%BB%E7%9A%84LLM"><span class="toc-text">1.6 开发和使用负责任的LLM</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-7-%E6%9C%89%E9%99%90%E7%9A%84%E8%B5%84%E6%BA%90%E5%B0%B1%E5%A4%9F%E4%BA%86"><span class="toc-text">1.7 有限的资源就够了</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-8-%E4%B8%8ELLM%E4%BA%A4%E4%BA%92"><span class="toc-text">1.8 与LLM交互</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-8-1-%E4%B8%93%E6%9C%89%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.8.1 专有模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-8-2-%E5%BC%80%E6%BA%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.8.2 开源模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-8-3-%E5%BC%80%E6%BA%90%E6%A1%86%E6%9E%B6"><span class="toc-text">1.8.3 开源框架</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-9-%E7%94%9F%E6%88%90%E4%BD%A0%E7%9A%84%E7%AC%AC%E4%B8%80%E6%AE%B5%E6%96%87%E6%9C%AC"><span class="toc-text">1.9 生成你的第一段文本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-10-%E5%B0%8F%E7%BB%93"><span class="toc-text">1.10 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC2%E7%AB%A0-%E8%AF%8D%E5%85%83%E5%92%8C%E5%B5%8C%E5%85%A5"><span class="toc-text">第2章 词元和嵌入</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-LLM%E7%9A%84%E5%88%86%E8%AF%8D"><span class="toc-text">2.1 LLM的分词</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-1-%E5%88%86%E8%AF%8D%E5%99%A8%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%BE%93%E5%85%A5"><span class="toc-text">2.1.1 分词器如何处理语言模型的输入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-2-%E4%B8%8B%E8%BD%BD%E5%92%8C%E8%BF%90%E8%A1%8CLLM"><span class="toc-text">2.1.2 下载和运行LLM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-3-%E5%88%86%E8%AF%8D%E5%99%A8%E5%A6%82%E4%BD%95%E5%88%86%E8%A7%A3%E6%96%87%E6%9C%AC"><span class="toc-text">2.1.3 分词器如何分解文本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-4-%E8%AF%8D%E7%BA%A7%E3%80%81%E5%AD%90%E8%AF%8D%E7%BA%A7%E3%80%81%E5%AD%97%E7%AC%A6%E7%BA%A7%E4%B8%8E%E5%AD%97%E8%8A%82%E7%BA%A7%E5%88%86%E8%AF%8D"><span class="toc-text">2.1.4 词级、子词级、字符级与字节级分词</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-5-%E6%AF%94%E8%BE%83%E8%AE%AD%E7%BB%83%E5%A5%BD%E7%9A%84LLM%E5%88%86%E8%AF%8D%E5%99%A8"><span class="toc-text">2.1.5 比较训练好的LLM分词器</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-1-6-%E5%88%86%E8%AF%8D%E5%99%A8%E5%B1%9E%E6%80%A7"><span class="toc-text">2.1.6 分词器属性</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-2-%E8%AF%8D%E5%85%83%E5%B5%8C%E5%85%A5"><span class="toc-text">2.2 词元嵌入</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-1-%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E4%B8%BA%E5%85%B6%E5%88%86%E8%AF%8D%E5%99%A8%E7%9A%84%E8%AF%8D%E8%A1%A8%E4%BF%9D%E5%AD%98%E5%B5%8C%E5%85%A5"><span class="toc-text">2.2.1 语言模型为其分词器的词表保存嵌入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-2-2-%E4%BD%BF%E7%94%A8%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%88%9B%E5%BB%BA%E4%B8%8A%E4%B8%8B%E6%96%87%E7%9B%B8%E5%85%B3%E7%9A%84%E8%AF%8D%E5%B5%8C%E5%85%A5"><span class="toc-text">2.2.2 使用语言模型创建上下文相关的词嵌入</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-3-%E6%96%87%E6%9C%AC%E5%B5%8C%E5%85%A5%EF%BC%88%E7%94%A8%E4%BA%8E%E5%8F%A5%E5%AD%90%E5%92%8C%E6%95%B4%E7%AF%87%E6%96%87%E6%A1%A3%EF%BC%89"><span class="toc-text">2.3 文本嵌入（用于句子和整篇文档）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-4-LLM%E4%B9%8B%E5%A4%96%E7%9A%84%E8%AF%8D%E5%B5%8C%E5%85%A5"><span class="toc-text">2.4 LLM之外的词嵌入</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-1-%E4%BD%BF%E7%94%A8%E9%A2%84%E8%AE%AD%E7%BB%83%E8%AF%8D%E5%B5%8C%E5%85%A5"><span class="toc-text">2.4.1 使用预训练词嵌入</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-4-2-word2vec%E7%AE%97%E6%B3%95%E4%B8%8E%E5%AF%B9%E6%AF%94%E8%AE%AD%E7%BB%83"><span class="toc-text">2.4.2 word2vec算法与对比训练</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-5-%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F%E4%B8%AD%E7%9A%84%E5%B5%8C%E5%85%A5"><span class="toc-text">2.5 推荐系统中的嵌入</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-1-%E5%9F%BA%E4%BA%8E%E5%B5%8C%E5%85%A5%E7%9A%84%E6%AD%8C%E6%9B%B2%E6%8E%A8%E8%8D%90"><span class="toc-text">2.5.1 基于嵌入的歌曲推荐</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-5-2-%E8%AE%AD%E7%BB%83%E6%AD%8C%E6%9B%B2%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B"><span class="toc-text">2.5.2 训练歌曲嵌入模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-6-%E5%B0%8F%E7%BB%93"><span class="toc-text">2.6 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC3%E7%AB%A0-LLM%E7%9A%84%E5%86%85%E9%83%A8%E6%9C%BA%E5%88%B6"><span class="toc-text">第3章 LLM的内部机制</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#3-1-Transformer%E6%A8%A1%E5%9E%8B%E6%A6%82%E8%BF%B0"><span class="toc-text">3.1 Transformer模型概述</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-1-%E5%B7%B2%E8%AE%AD%E7%BB%83Transformer-LLM%E7%9A%84%E8%BE%93%E5%85%A5%E5%92%8C%E8%BE%93%E5%87%BA"><span class="toc-text">3.1.1 已训练Transformer LLM的输入和输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-2-%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD%E7%9A%84%E7%BB%84%E6%88%90"><span class="toc-text">3.1.2 前向传播的组成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-3-%E4%BB%8E%E6%A6%82%E7%8E%87%E5%88%86%E5%B8%83%E4%B8%AD%E9%80%89%E6%8B%A9%E5%8D%95%E4%B8%AA%E8%AF%8D%E5%85%83%EF%BC%88%E9%87%87%E6%A0%B7-x2F-%E8%A7%A3%E7%A0%81%EF%BC%89"><span class="toc-text">3.1.3 从概率分布中选择单个词元（采样&#x2F;解码）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-4-%E5%B9%B6%E8%A1%8C%E8%AF%8D%E5%85%83%E5%A4%84%E7%90%86%E5%92%8C%E4%B8%8A%E4%B8%8B%E6%96%87%E9%95%BF%E5%BA%A6"><span class="toc-text">3.1.4 并行词元处理和上下文长度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-5-%E9%80%9A%E8%BF%87%E7%BC%93%E5%AD%98%E9%94%AE-%E5%80%BC%E5%8A%A0%E9%80%9F%E7%94%9F%E6%88%90%E8%BF%87%E7%A8%8B"><span class="toc-text">3.1.5 通过缓存键-值加速生成过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-1-6-Transformer%E5%9D%97%E7%9A%84%E5%86%85%E9%83%A8%E7%BB%93%E6%9E%84"><span class="toc-text">3.1.6 Transformer块的内部结构</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-2-Transformer%E6%9E%B6%E6%9E%84%E7%9A%84%E6%9C%80%E6%96%B0%E6%94%B9%E8%BF%9B"><span class="toc-text">3.2 Transformer架构的最新改进</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-1-%E6%9B%B4%E9%AB%98%E6%95%88%E7%9A%84%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6"><span class="toc-text">3.2.1 更高效的注意力机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-2-Transformer%E5%9D%97"><span class="toc-text">3.2.2 Transformer块</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-3-%E4%BD%8D%E7%BD%AE%E5%B5%8C%E5%85%A5%EF%BC%9ARoPE"><span class="toc-text">3.2.3 位置嵌入：RoPE</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-2-4-%E5%85%B6%E4%BB%96%E6%9E%B6%E6%9E%84%E5%AE%9E%E9%AA%8C%E5%92%8C%E6%94%B9%E8%BF%9B"><span class="toc-text">3.2.4 其他架构实验和改进</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-3-%E5%B0%8F%E7%BB%93"><span class="toc-text">3.3 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC4%E7%AB%A0-%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB"><span class="toc-text">第4章 文本分类</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#4-1-%E7%94%B5%E5%BD%B1%E8%AF%84%E8%AE%BA%E7%9A%84%E6%83%85%E6%84%9F%E5%88%86%E6%9E%90"><span class="toc-text">4.1 电影评论的情感分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2-%E4%BD%BF%E7%94%A8%E8%A1%A8%E7%A4%BA%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB"><span class="toc-text">4.2 使用表示模型进行文本分类</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-3-%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9"><span class="toc-text">4.3 模型选择</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-4-%E4%BD%BF%E7%94%A8%E7%89%B9%E5%AE%9A%E4%BB%BB%E5%8A%A1%E6%A8%A1%E5%9E%8B"><span class="toc-text">4.4 使用特定任务模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-5-%E5%88%A9%E7%94%A8%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F%E7%9A%84%E5%88%86%E7%B1%BB%E4%BB%BB%E5%8A%A1"><span class="toc-text">4.5 利用嵌入向量的分类任务</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-1-%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB"><span class="toc-text">4.5.1 监督分类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-5-2-%E6%B2%A1%E6%9C%89%E6%A0%87%E6%B3%A8%E6%95%B0%E6%8D%AE%E6%80%8E%E4%B9%88%E5%8A%9E"><span class="toc-text">4.5.2 没有标注数据怎么办</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-6-%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB"><span class="toc-text">4.6 使用生成模型进行文本分类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-1-%E4%BD%BF%E7%94%A8T5"><span class="toc-text">4.6.1 使用T5</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-6-2-%E4%BD%BF%E7%94%A8ChatGPT%E8%BF%9B%E8%A1%8C%E5%88%86%E7%B1%BB"><span class="toc-text">4.6.2 使用ChatGPT进行分类</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-7-%E5%B0%8F%E7%BB%93"><span class="toc-text">4.7 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC5%E7%AB%A0-%E6%96%87%E6%9C%AC%E8%81%9A%E7%B1%BB%E5%92%8C%E4%B8%BB%E9%A2%98%E5%BB%BA%E6%A8%A1"><span class="toc-text">第5章 文本聚类和主题建模</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#5-1-ArXiv%E6%96%87%E7%AB%A0%EF%BC%9A%E8%AE%A1%E7%AE%97%E4%B8%8E%E8%AF%AD%E8%A8%80"><span class="toc-text">5.1 ArXiv文章：计算与语言</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-2-%E6%96%87%E6%9C%AC%E8%81%9A%E7%B1%BB%E7%9A%84%E9%80%9A%E7%94%A8%E6%B5%81%E7%A8%8B"><span class="toc-text">5.2 文本聚类的通用流程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-1-%E5%B5%8C%E5%85%A5%E6%96%87%E6%A1%A3"><span class="toc-text">5.2.1 嵌入文档</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-2-%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F%E9%99%8D%E7%BB%B4"><span class="toc-text">5.2.2 嵌入向量降维</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-3-%E5%AF%B9%E9%99%8D%E7%BB%B4%E5%90%8E%E7%9A%84%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F%E8%BF%9B%E8%A1%8C%E8%81%9A%E7%B1%BB"><span class="toc-text">5.2.3 对降维后的嵌入向量进行聚类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-2-4-%E6%A3%80%E6%9F%A5%E7%94%9F%E6%88%90%E7%9A%84%E7%B0%87"><span class="toc-text">5.2.4 检查生成的簇</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-3-%E4%BB%8E%E6%96%87%E6%9C%AC%E8%81%9A%E7%B1%BB%E5%88%B0%E4%B8%BB%E9%A2%98%E5%BB%BA%E6%A8%A1"><span class="toc-text">5.3 从文本聚类到主题建模</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-1-BERTopic%EF%BC%9A%E4%B8%80%E4%B8%AA%E6%A8%A1%E5%9D%97%E5%8C%96%E4%B8%BB%E9%A2%98%E5%BB%BA%E6%A8%A1%E6%A1%86%E6%9E%B6"><span class="toc-text">5.3.1 BERTopic：一个模块化主题建模框架</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-2-%E6%B7%BB%E5%8A%A0%E7%89%B9%E6%AE%8A%E7%9A%84%E2%80%9C%E4%B9%90%E9%AB%98%E7%A7%AF%E6%9C%A8%E5%9D%97%E2%80%9D"><span class="toc-text">5.3.2 添加特殊的“乐高积木块”</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-3-%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E7%9A%84%E2%80%9C%E4%B9%90%E9%AB%98%E7%A7%AF%E6%9C%A8%E5%9D%97%E2%80%9D"><span class="toc-text">5.3.3 文本生成的“乐高积木块”</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-4-%E5%B0%8F%E7%BB%93"><span class="toc-text">5.4 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC6%E7%AB%A0-%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B"><span class="toc-text">第6章 提示工程</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#6-1-%E4%BD%BF%E7%94%A8%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">6.1 使用文本生成模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-1-%E9%80%89%E6%8B%A9%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">6.1.1 选择文本生成模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-2-%E5%8A%A0%E8%BD%BD%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">6.1.2 加载文本生成模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-1-3-%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9E%8B%E8%BE%93%E5%87%BA"><span class="toc-text">6.1.3 控制模型输出</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-2-%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B%E7%AE%80%E4%BB%8B"><span class="toc-text">6.2 提示工程简介</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-1-%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%A6%81%E7%B4%A0"><span class="toc-text">6.2.1 提示词的基本要素</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-2-2-%E5%9F%BA%E4%BA%8E%E6%8C%87%E4%BB%A4%E7%9A%84%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-text">6.2.2 基于指令的提示词</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-3-%E9%AB%98%E7%BA%A7%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B"><span class="toc-text">6.3 高级提示工程</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-1-%E6%8F%90%E7%A4%BA%E8%AF%8D%E7%9A%84%E6%BD%9C%E5%9C%A8%E5%A4%8D%E6%9D%82%E6%80%A7"><span class="toc-text">6.3.1 提示词的潜在复杂性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-2-%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0%EF%BC%9A%E6%8F%90%E4%BE%9B%E7%A4%BA%E4%BE%8B"><span class="toc-text">6.3.2 上下文学习：提供示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-3-3-%E9%93%BE%E5%BC%8F%E6%8F%90%E7%A4%BA%EF%BC%9A%E5%88%86%E8%A7%A3%E9%97%AE%E9%A2%98"><span class="toc-text">6.3.3 链式提示：分解问题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-4-%E4%BD%BF%E7%94%A8%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E6%8E%A8%E7%90%86"><span class="toc-text">6.4 使用生成模型进行推理</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-1-%E6%80%9D%E7%BB%B4%E9%93%BE%EF%BC%9A%E5%85%88%E6%80%9D%E8%80%83%E5%86%8D%E5%9B%9E%E7%AD%94"><span class="toc-text">6.4.1 思维链：先思考再回答</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-2-%E8%87%AA%E6%B4%BD%E6%80%A7%EF%BC%9A%E9%87%87%E6%A0%B7%E8%BE%93%E5%87%BA"><span class="toc-text">6.4.2 自洽性：采样输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-4-3-%E6%80%9D%E7%BB%B4%E6%A0%91%EF%BC%9A%E6%8E%A2%E7%B4%A2%E4%B8%AD%E9%97%B4%E6%AD%A5%E9%AA%A4"><span class="toc-text">6.4.3 思维树：探索中间步骤</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-5-%E8%BE%93%E5%87%BA%E9%AA%8C%E8%AF%81"><span class="toc-text">6.5 输出验证</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-1-%E6%8F%90%E4%BE%9B%E7%A4%BA%E4%BE%8B"><span class="toc-text">6.5.1 提供示例</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-5-2-%E8%AF%AD%E6%B3%95%EF%BC%9A%E7%BA%A6%E6%9D%9F%E9%87%87%E6%A0%B7"><span class="toc-text">6.5.2 语法：约束采样</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-6-%E5%B0%8F%E7%BB%93"><span class="toc-text">6.6 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC7%E7%AB%A0-%E9%AB%98%E7%BA%A7%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%8A%80%E6%9C%AF%E4%B8%8E%E5%B7%A5%E5%85%B7"><span class="toc-text">第7章 高级文本生成技术与工具</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#7-1-%E6%A8%A1%E5%9E%8B%E8%BE%93%E5%85%A5-x2F-%E8%BE%93%E5%87%BA%EF%BC%9A%E5%9F%BA%E4%BA%8ELangChain%E5%8A%A0%E8%BD%BD%E9%87%8F%E5%8C%96%E6%A8%A1%E5%9E%8B"><span class="toc-text">7.1 模型输入&#x2F;输出：基于LangChain加载量化模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-2-%E9%93%BE%EF%BC%9A%E6%89%A9%E5%B1%95LLM%E7%9A%84%E8%83%BD%E5%8A%9B"><span class="toc-text">7.2 链：扩展LLM的能力</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-1-%E9%93%BE%E5%BC%8F%E6%9E%B6%E6%9E%84%E7%9A%84%E5%85%B3%E9%94%AE%E8%8A%82%E7%82%B9%EF%BC%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E6%A8%A1%E6%9D%BF"><span class="toc-text">7.2.1 链式架构的关键节点：提示词模板</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-2-2-%E5%A4%9A%E6%8F%90%E7%A4%BA%E8%AF%8D%E9%93%BE%E5%BC%8F%E6%9E%B6%E6%9E%84"><span class="toc-text">7.2.2 多提示词链式架构</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-3-%E8%AE%B0%E5%BF%86%EF%BC%9A%E6%9E%84%E5%BB%BALLM%E7%9A%84%E5%AF%B9%E8%AF%9D%E5%9B%9E%E6%BA%AF%E8%83%BD%E5%8A%9B"><span class="toc-text">7.3 记忆：构建LLM的对话回溯能力</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-1-%E5%AF%B9%E8%AF%9D%E7%BC%93%E5%86%B2%E5%8C%BA"><span class="toc-text">7.3.1 对话缓冲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-2-%E7%AA%97%E5%8F%A3%E5%BC%8F%E5%AF%B9%E8%AF%9D%E7%BC%93%E5%86%B2%E5%8C%BA"><span class="toc-text">7.3.2 窗口式对话缓冲区</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-3-3-%E5%AF%B9%E8%AF%9D%E6%91%98%E8%A6%81"><span class="toc-text">7.3.3 对话摘要</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-4-%E6%99%BA%E8%83%BD%E4%BD%93%EF%BC%9A%E6%9E%84%E5%BB%BALLM%E7%B3%BB%E7%BB%9F"><span class="toc-text">7.4 智能体：构建LLM系统</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-1-%E6%99%BA%E8%83%BD%E4%BD%93%E7%9A%84%E6%A0%B8%E5%BF%83%E6%9C%BA%E5%88%B6%EF%BC%9A%E9%80%92%E8%BF%9B%E5%BC%8F%E6%8E%A8%E7%90%86"><span class="toc-text">7.4.1 智能体的核心机制：递进式推理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-4-2-LangChain%E4%B8%AD%E7%9A%84ReAct%E5%AE%9E%E7%8E%B0"><span class="toc-text">7.4.2 LangChain中的ReAct实现</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-5-%E5%B0%8F%E7%BB%93"><span class="toc-text">7.5 小结</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-1-%E8%AF%AD%E4%B9%89%E6%90%9C%E7%B4%A2%E4%B8%8ERAG%E6%8A%80%E6%9C%AF%E5%85%A8%E6%99%AF"><span class="toc-text">8.1 语义搜索与RAG技术全景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-2-%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E9%A9%B1%E5%8A%A8%E7%9A%84%E8%AF%AD%E4%B9%89%E6%90%9C%E7%B4%A2%E5%AE%9E%E8%B7%B5"><span class="toc-text">8.2 语言模型驱动的语义搜索实践</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-1-%E7%A8%A0%E5%AF%86%E6%A3%80%E7%B4%A2"><span class="toc-text">8.2.1 稠密检索</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-2-%E9%87%8D%E6%8E%92%E5%BA%8F"><span class="toc-text">8.2.2 重排序</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-2-3-%E6%A3%80%E7%B4%A2%E8%AF%84%E4%BC%B0%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB"><span class="toc-text">8.2.3 检索评估指标体系</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-3-RAG"><span class="toc-text">8.3 RAG</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-1-%E4%BB%8E%E6%90%9C%E7%B4%A2%E5%88%B0RAG"><span class="toc-text">8.3.1 从搜索到RAG</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-2-%E7%A4%BA%E4%BE%8B%EF%BC%9A%E4%BD%BF%E7%94%A8LLM-API%E8%BF%9B%E8%A1%8C%E5%9F%BA%E4%BA%8E%E7%9F%A5%E8%AF%86%E7%9A%84%E7%94%9F%E6%88%90"><span class="toc-text">8.3.2 示例：使用LLM API进行基于知识的生成</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-3-%E7%A4%BA%E4%BE%8B%EF%BC%9A%E4%BD%BF%E7%94%A8%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E7%9A%84RAG"><span class="toc-text">8.3.3 示例：使用本地模型的RAG</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-4-%E9%AB%98%E7%BA%A7RAG%E6%8A%80%E6%9C%AF"><span class="toc-text">8.3.4 高级RAG技术</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#8-3-5-RAG%E6%95%88%E6%9E%9C%E8%AF%84%E4%BC%B0"><span class="toc-text">8.3.5 RAG效果评估</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#8-4-%E5%B0%8F%E7%BB%93"><span class="toc-text">8.4 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC9%E7%AB%A0-%E5%A4%9A%E6%A8%A1%E6%80%81LLM"><span class="toc-text">第9章 多模态LLM</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#9-1-%E8%A7%86%E8%A7%89Transformer"><span class="toc-text">9.1 视觉Transformer</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-2-%E5%A4%9A%E6%A8%A1%E6%80%81%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B"><span class="toc-text">9.2 多模态嵌入模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-1-CLIP%EF%BC%9A%E6%9E%84%E5%BB%BA%E8%B7%A8%E6%A8%A1%E6%80%81%E6%A1%A5%E6%A2%81"><span class="toc-text">9.2.1 CLIP：构建跨模态桥梁</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-2-CLIP%E7%9A%84%E8%B7%A8%E6%A8%A1%E6%80%81%E5%B5%8C%E5%85%A5%E7%94%9F%E6%88%90%E6%9C%BA%E5%88%B6"><span class="toc-text">9.2.2 CLIP的跨模态嵌入生成机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-2-3-OpenCLIP"><span class="toc-text">9.2.3 OpenCLIP</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-3-%E8%AE%A9%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B%E5%85%B7%E5%A4%87%E5%A4%9A%E6%A8%A1%E6%80%81%E8%83%BD%E5%8A%9B"><span class="toc-text">9.3 让文本生成模型具备多模态能力</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-1-BLIP-2%EF%BC%9A%E8%B7%A8%E8%B6%8A%E6%A8%A1%E6%80%81%E9%B8%BF%E6%B2%9F"><span class="toc-text">9.3.1 BLIP-2：跨越模态鸿沟</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-2-%E5%A4%9A%E6%A8%A1%E6%80%81%E8%BE%93%E5%85%A5%E9%A2%84%E5%A4%84%E7%90%86"><span class="toc-text">9.3.2 多模态输入预处理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-3-%E7%94%A8%E4%BE%8B1%EF%BC%9A%E5%9B%BE%E5%83%8F%E6%8F%8F%E8%BF%B0"><span class="toc-text">9.3.3 用例1：图像描述</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#9-3-4-%E7%94%A8%E4%BE%8B2%EF%BC%9A%E5%9F%BA%E4%BA%8E%E8%81%8A%E5%A4%A9%E7%9A%84%E5%A4%9A%E6%A8%A1%E6%80%81%E6%8F%90%E7%A4%BA%E8%AF%8D"><span class="toc-text">9.3.4 用例2：基于聊天的多模态提示词</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#9-4-%E5%B0%8F%E7%BB%93"><span class="toc-text">9.4 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E9%83%A8%E5%88%86-%E8%AE%AD%E7%BB%83%E5%92%8C%E5%BE%AE%E8%B0%83%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">第三部分 训练和微调语言模型</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC10%E7%AB%A0-%E6%9E%84%E5%BB%BA%E6%96%87%E6%9C%AC%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B"><span class="toc-text">第10章 构建文本嵌入模型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#10-1-%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B"><span class="toc-text">10.1 嵌入模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-2-%E4%BB%80%E4%B9%88%E6%98%AF%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0"><span class="toc-text">10.2 什么是对比学习</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-3-SBERT"><span class="toc-text">10.3 SBERT</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-4-%E6%9E%84%E5%BB%BA%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B"><span class="toc-text">10.4 构建嵌入模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-1-%E7%94%9F%E6%88%90%E5%AF%B9%E6%AF%94%E6%A0%B7%E6%9C%AC"><span class="toc-text">10.4.1 生成对比样本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-2-%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9E%8B"><span class="toc-text">10.4.2 训练模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-3-%E6%B7%B1%E5%85%A5%E8%AF%84%E4%BC%B0"><span class="toc-text">10.4.3 深入评估</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-4-4-%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0"><span class="toc-text">10.4.4 损失函数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-5-%E5%BE%AE%E8%B0%83%E5%B5%8C%E5%85%A5%E6%A8%A1%E5%9E%8B"><span class="toc-text">10.5 微调嵌入模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-5-1-%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0"><span class="toc-text">10.5.1 监督学习</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-5-2-%E5%A2%9E%E5%BC%BA%E5%9E%8BSBERT"><span class="toc-text">10.5.2 增强型SBERT</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-6-%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0"><span class="toc-text">10.6 无监督学习</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-1-TSDAE"><span class="toc-text">10.6.1 TSDAE</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#10-6-2-%E4%BD%BF%E7%94%A8TSDAE%E8%BF%9B%E8%A1%8C%E9%A2%86%E5%9F%9F%E9%80%82%E9%85%8D"><span class="toc-text">10.6.2 使用TSDAE进行领域适配</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#10-7-%E5%B0%8F%E7%BB%93"><span class="toc-text">10.7 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC11%E7%AB%A0-%E4%B8%BA%E5%88%86%E7%B1%BB%E4%BB%BB%E5%8A%A1%E5%BE%AE%E8%B0%83%E8%A1%A8%E7%A4%BA%E6%A8%A1%E5%9E%8B"><span class="toc-text">第11章 为分类任务微调表示模型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#11-1-%E7%9B%91%E7%9D%A3%E5%88%86%E7%B1%BB"><span class="toc-text">11.1 监督分类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#11-1-1-%E5%BE%AE%E8%B0%83%E9%A2%84%E8%AE%AD%E7%BB%83%E7%9A%84BERT%E6%A8%A1%E5%9E%8B"><span class="toc-text">11.1.1 微调预训练的BERT模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-1-2-%E5%86%BB%E7%BB%93%E5%B1%82"><span class="toc-text">11.1.2 冻结层</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-2-%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%88%86%E7%B1%BB"><span class="toc-text">11.2 少样本分类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-1-SetFit%EF%BC%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%9C%BA%E6%99%AF%E4%B8%8B%E7%9A%84%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83%E6%96%B9%E6%A1%88"><span class="toc-text">11.2.1 SetFit：少样本场景下的高效微调方案</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-2-2-%E5%B0%91%E6%A0%B7%E6%9C%AC%E5%88%86%E7%B1%BB%E7%9A%84%E5%BE%AE%E8%B0%83"><span class="toc-text">11.2.2 少样本分类的微调</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-3-%E5%9F%BA%E4%BA%8E%E6%8E%A9%E7%A0%81%E8%AF%AD%E8%A8%80%E5%BB%BA%E6%A8%A1%E7%9A%84%E7%BB%A7%E7%BB%AD%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="toc-text">11.3 基于掩码语言建模的继续预训练</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-4-%E5%91%BD%E5%90%8D%E5%AE%9E%E4%BD%93%E8%AF%86%E5%88%AB"><span class="toc-text">11.4 命名实体识别</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-1-%E6%95%B0%E6%8D%AE%E5%87%86%E5%A4%87"><span class="toc-text">11.4.1 数据准备</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#11-4-2-%E5%91%BD%E5%90%8D%E5%AE%9E%E4%BD%93%E8%AF%86%E5%88%AB%E7%9A%84%E5%BE%AE%E8%B0%83"><span class="toc-text">11.4.2 命名实体识别的微调</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#11-5-%E5%B0%8F%E7%BB%93"><span class="toc-text">11.5 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC12%E7%AB%A0-%E5%BE%AE%E8%B0%83%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">第12章 微调生成模型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#12-1-LLM%E8%AE%AD%E7%BB%83%E4%B8%89%E6%AD%A5%E8%B5%B0%EF%BC%9A%E9%A2%84%E8%AE%AD%E7%BB%83%E3%80%81%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83%E5%92%8C%E5%81%8F%E5%A5%BD%E8%B0%83%E4%BC%98"><span class="toc-text">12.1 LLM训练三步走：预训练、监督微调和偏好调优</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-2-%E7%9B%91%E7%9D%A3%E5%BE%AE%E8%B0%83"><span class="toc-text">12.2 监督微调</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-1-%E5%85%A8%E9%87%8F%E5%BE%AE%E8%B0%83"><span class="toc-text">12.2.1 全量微调</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-2-2-%E5%8F%82%E6%95%B0%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83"><span class="toc-text">12.2.2 参数高效微调</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-3-%E4%BD%BF%E7%94%A8QLoRA%E8%BF%9B%E8%A1%8C%E6%8C%87%E4%BB%A4%E5%BE%AE%E8%B0%83"><span class="toc-text">12.3 使用QLoRA进行指令微调</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-1-%E6%A8%A1%E6%9D%BF%E5%8C%96%E6%8C%87%E4%BB%A4%E6%95%B0%E6%8D%AE"><span class="toc-text">12.3.1 模板化指令数据</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-2-%E6%A8%A1%E5%9E%8B%E9%87%8F%E5%8C%96"><span class="toc-text">12.3.2 模型量化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-3-LoRA%E9%85%8D%E7%BD%AE"><span class="toc-text">12.3.3 LoRA配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-4-%E8%AE%AD%E7%BB%83%E9%85%8D%E7%BD%AE"><span class="toc-text">12.3.4 训练配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-5-%E8%AE%AD%E7%BB%83"><span class="toc-text">12.3.5 训练</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-3-6-%E5%90%88%E5%B9%B6%E6%9D%83%E9%87%8D"><span class="toc-text">12.3.6 合并权重</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-4-%E8%AF%84%E4%BC%B0%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">12.4 评估生成模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-4-1-%E8%AF%8D%E7%BA%A7%E6%8C%87%E6%A0%87"><span class="toc-text">12.4.1 词级指标</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-4-2-%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95"><span class="toc-text">12.4.2 基准测试</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-4-3-%E6%8E%92%E8%A1%8C%E6%A6%9C"><span class="toc-text">12.4.3 排行榜</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-4-4-%E8%87%AA%E5%8A%A8%E8%AF%84%E4%BC%B0"><span class="toc-text">12.4.4 自动评估</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-4-5-%E4%BA%BA%E5%B7%A5%E8%AF%84%E4%BC%B0"><span class="toc-text">12.4.5 人工评估</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-5-%E5%81%8F%E5%A5%BD%E8%B0%83%E4%BC%98%E3%80%81%E5%AF%B9%E9%BD%90"><span class="toc-text">12.5 偏好调优、对齐</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-6-%E4%BD%BF%E7%94%A8%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B%E5%AE%9E%E7%8E%B0%E5%81%8F%E5%A5%BD%E8%AF%84%E4%BC%B0%E8%87%AA%E5%8A%A8%E5%8C%96"><span class="toc-text">12.6 使用奖励模型实现偏好评估自动化</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-6-1-%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%BE%93%E5%85%A5%E5%92%8C%E8%BE%93%E5%87%BA"><span class="toc-text">12.6.1 奖励模型的输入和输出</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-6-2-%E8%AE%AD%E7%BB%83%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B"><span class="toc-text">12.6.2 训练奖励模型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-6-3-%E8%AE%AD%E7%BB%83%E6%97%A0%E5%A5%96%E5%8A%B1%E6%A8%A1%E5%9E%8B"><span class="toc-text">12.6.3 训练无奖励模型</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-7-%E4%BD%BF%E7%94%A8DPO%E8%BF%9B%E8%A1%8C%E5%81%8F%E5%A5%BD%E8%B0%83%E4%BC%98"><span class="toc-text">12.7 使用DPO进行偏好调优</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#12-7-1-%E5%AF%B9%E9%BD%90%E6%95%B0%E6%8D%AE%E7%9A%84%E6%A8%A1%E6%9D%BF%E5%8C%96"><span class="toc-text">12.7.1 对齐数据的模板化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-7-2-%E6%A8%A1%E5%9E%8B%E9%87%8F%E5%8C%96"><span class="toc-text">12.7.2 模型量化</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-7-3-%E8%AE%AD%E7%BB%83%E9%85%8D%E7%BD%AE"><span class="toc-text">12.7.3 训练配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#12-7-4-%E8%AE%AD%E7%BB%83"><span class="toc-text">12.7.4 训练</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#12-8-%E5%B0%8F%E7%BB%93"><span class="toc-text">12.8 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95A-%E5%9B%BE%E8%A7%A3DeepSeek-R1"><span class="toc-text">附录A 图解DeepSeek-R1</span></a></li></ol>
+        
+    </div>
+</aside>
+                
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+<a id="back-to-top" class="icon-btn hide">
+    <i class="fa fa-chevron-up"></i>
+</a>
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="busuanzi">
+    
+    访问量:
+    <strong id="busuanzi_value_site_pv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    &nbsp; | &nbsp;
+    访客数:
+    <strong id="busuanzi_value_site_uv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    
+</div>
+            </div>
+            <div class="col-sm-12">
+                <span>Copyright &copy;
+                    2022
+                    
+                </span> |
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> |
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script async src="//vercount.one/js"></script>
+
+
+<script src="/js/app.js?rev=mxfnxk0b.js"></script>
+
+
+<div class="hide">
+    <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");
+    document.write(unescape("%3Cspan class='cnzz_stat_icon_1263868967 hide' %3E%3Cscript%20src%3D%22https%3A%2F%2Fs95.cnzz.com%2Fz_stat.php%3Fweb_id%3D1272564536%22%3E%3C%2Fscript%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s19.cnzz.com/z_stat.php%3Fid%3D1263868967%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script>
+</div>
+
+
+
+
+</body>
+</html>

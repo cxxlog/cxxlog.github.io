@@ -1,0 +1,728 @@
+<!DOCTYPE HTML>
+<html lang="zh-CN">
+
+<head>
+    <!--Setting-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+    <meta http-equiv="Cache-Control" content="no-siteapp">
+    <meta http-equiv="Cache-Control" content="no-transform">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta name="apple-mobile-web-app-capable" content="Hexo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no,email=no,adress=no">
+    <meta name="browsermode" content="application">
+    <meta name="screen-orientation" content="portrait">
+    <meta name="theme-version" content="1.0.0">
+    <meta name="root" content="/">
+    <link rel="dns-prefetch" href="https://cxxlog.github.io">
+    
+    <link rel="preconnect" href="https://giscus.app">
+    
+    
+    <link rel="preconnect" href="https://vercount.one">
+    
+    
+    <link rel="preload" as="image" href="/img/banner.jpg">
+    
+    <!--SEO-->
+
+<meta name="keywords" content="大模型,微调,GPT,PyTorch,注意力机制" />
+
+
+<meta name="description" content="
+前言《从零构建大模型》（英文书名 *Build a Large Language Model (From Scratch)*）是 Sebastian Raschka 写的，人民邮电出版社 20..." />
+
+
+<meta name="robots" content="all" />
+<meta name="google" content="all" />
+<meta name="googlebot" content="all" />
+<meta name="verify" content="all" />
+    <!--Title-->
+
+<title>
+    
+    《从零构建大模型》全书内容提炼总结 |
+    
+    Hexo
+</title>
+
+<link rel="alternate" href="/atom.xml" title="Hexo" type="application/atom+xml">
+
+
+<link rel="icon" href="/favicon.ico">
+
+    
+
+
+<link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
+<link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
+<link rel="stylesheet" href="/css/style.css?rev=mxfnxjxb.css">
+
+    
+
+<meta name="generator" content="Hexo 6.2.0"></head>
+<!--[if lte IE 8]>
+<style>
+    html{ font-size: 1em }
+</style>
+<![endif]-->
+<!--[if lte IE 9]>
+<div style="ie">你使用的浏览器版本过低，为了你更好的阅读体验，请更新浏览器的版本或者使用其他现代浏览器，比如Chrome、Firefox、Safari等。</div>
+<![endif]-->
+<body>
+    <header class="main-header"  style="background-image:url(
+    /img/banner.jpg)"
+     >
+    <div class="main-header-box">
+        <a class="header-avatar" href="/" title='cxx'>
+            <img src="/img/avatar.jpg" alt="logo头像" class="img-responsive center-block">
+        </a>
+        <div class="branding">
+            <!--<h2 class="text-hide">Snippet主题,从未如此简单有趣</h2>-->
+            
+            <img src="/img/branding.png" alt="Snippet 博客主题" class="img-responsive center-block">
+            
+        </div>
+    </div>
+</header>
+    <nav class="main-navigation">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="navbar-header"><span class="nav-toggle-button collapsed pull-right" data-toggle="collapse" data-target="#main-menu" id="mnav">
+                        <span class="sr-only"></span>
+                        <i class="fa fa-bars"></i>
+                    </span>
+                    <a class="navbar-brand" href="https://cxxlog.github.io">
+                        Hexo</a>
+                </div>
+                <div class="collapse navbar-collapse" id="main-menu">
+                    <ul class="menu">
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/"><i class="fa "></i>
+                                首页</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/archives/"><i class="fa "></i>
+                                时间轴</a>
+                        </li>
+                        
+                        <li role="presentation" class="text-center">
+                            <a href="/guestbook/"><i class="fa "></i>
+                                留言</a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+    <section class="content-wrap">
+        <div class="container">
+            <div class="row">
+                <main class="col-md-8 main-content m-post">
+                    <p id="process"></p>
+<article class="post">
+    <div class="post-head">
+        <h1 id="《从零构建大模型》全书内容提炼总结">
+            
+            《从零构建大模型》全书内容提炼总结
+            
+        </h1>
+        <div class="post-meta">
+    
+    <span class="categories-meta fa-wrap">
+        <i class="fa fa-folder-open-o"></i>
+        <a class="category-link" href="/categories/AI/">AI</a>
+    </span>
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-tags"></i>
+        <span class="tags-meta">
+            
+            <a class="tag-none-link" href="/tags/GPT/" rel="tag">GPT</a> <a class="tag-none-link" href="/tags/PyTorch/" rel="tag">PyTorch</a> <a class="tag-none-link" href="/tags/%E5%A4%A7%E6%A8%A1%E5%9E%8B/" rel="tag">大模型</a> <a class="tag-none-link" href="/tags/%E5%BE%AE%E8%B0%83/" rel="tag">微调</a> <a class="tag-none-link" href="/tags/%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6/" rel="tag">注意力机制</a>
+            
+        </span>
+    </span>
+    
+    
+    
+    <span class="fa-wrap">
+        <i class="fa fa-clock-o"></i>
+        <span class="date-meta">
+            2026/12/08</span>
+    </span>
+    
+    <span class="fa-wrap">
+        <i class="fa fa-eye"></i>
+        <span id="busuanzi_value_page_pv"></span>
+    </span>
+    
+    
+</div>
+        
+        
+    </div>
+    
+    <div class="post-body post-content">
+        <p><img decoding="async" src="/2026/12/08/AI/%E4%BB%8E%E9%9B%B6%E6%9E%84%E5%BB%BA%E5%A4%A7%E6%A8%A1%E5%9E%8B/cover.jpg" alt="从零构建大模型"></p>
+<h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>《从零构建大模型》（英文书名 *Build a Large Language Model (From Scratch)*）是 Sebastian Raschka 写的，人民邮电出版社 2025 年出了中文版，覃立波、冯骁骋、刘乾译。全书只做一件事：用 PyTorch 一步步写出一个 GPT-2 风格的模型，先预训练，再做分类微调和指令微调。代码都尽量短，不看公式也能跟着敲完。配套代码的仓库是 <a target="_blank" rel="noopener" href="https://github.com/rasbt/LLMs-from-scratch">https://github.com/rasbt/LLMs-from-scratch</a> 。</p>
+<p>正文共 7 章。第 1 章介绍大模型和 GPT 架构，第 2 章处理文本数据，第 3 章实现注意力，第 4 章拼出完整的 GPT 模型，第 5 章预训练并加载 OpenAI 的权重，第 6 章微调做垃圾短信分类，第 7 章微调让模型按指令回答。附录 A 是 PyTorch 入门，附录 D 是训练技巧，附录 E 是 LoRA 微调，附录 F 是中文版新增的推理模型介绍。</p>
+<ul>
+<li><strong>读法</strong>：按顺序通读，敲完所有代码。附录 A 的 PyTorch 入门要先看。</li>
+<li><strong>学完能力</strong>：会用 PyTorch；亲手写出多头注意力和 GPT 模块；理解预训练损失、微调、LoRA 和指令数据集如何影响模型的行为；看 Hugging Face 这类框架时，知道封装下面是什么。</li>
+<li><strong>检验</strong>：脱离书本写出简化版自注意力并训练一个小模型；能解释 LoRA 为什么省显存。</li>
+</ul>
+<h1 id="第1章-理解大语言模型"><a href="#第1章-理解大语言模型" class="headerlink" title="第1章 理解大语言模型"></a>第1章 理解大语言模型</h1><h2 id="1-1-什么是大语言模型"><a href="#1-1-什么是大语言模型" class="headerlink" title="1.1 什么是大语言模型"></a>1.1 什么是大语言模型</h2><p>大语言模型（LLM）是参数很多的神经网络，在海量文本上训练，学的是预测序列里的下一个词。目标看起来简单，但参数够多、数据够大时，翻译、写作、问答这些能力就出来了。”大”主要指参数规模，从几十亿到上千亿，训练数据也到了万亿字的级别。</p>
+<p>和传统的语言模型相比，区别在上下文。n 元模型只看前面几个词，大模型的上下文窗口有几千到几十万个词元，所以能照顾到整段话的意思。</p>
+<h2 id="1-2-大语言模型的应用"><a href="#1-2-大语言模型的应用" class="headerlink" title="1.2 大语言模型的应用"></a>1.2 大语言模型的应用</h2><p>常见的用途有翻译、摘要、问答、情感分类、写代码。按结构分，Transformer 有三类用法：</p>
+<ul>
+<li>只用编码器（BERT）：擅长理解文本，常用来提取嵌入向量或者做分类。</li>
+<li>只用解码器（GPT）：擅长生成文本，翻译、摘要、对话都是它在逐词生成。</li>
+<li>编码器和解码器都用（T5）：两类任务都能做。</li>
+</ul>
+<p>本书关注 GPT 这种解码器架构，ChatGPT 这类对话模型就是在它的基础上做的。</p>
+<h2 id="1-3-构建和使用大语言模型的各个阶段"><a href="#1-3-构建和使用大语言模型的各个阶段" class="headerlink" title="1.3 构建和使用大语言模型的各个阶段"></a>1.3 构建和使用大语言模型的各个阶段</h2><p>构建一个大模型分三个阶段。</p>
+<ol>
+<li>预训练：在无标注的海量文本上练习预测下一个词，得到基础模型。这一步最耗算力，通常要几千块 GPU 训练几周到几个月，花费从几百万到几千万美元不等。</li>
+<li>有监督微调：用标注好的数据让基础模型适应具体任务。本书讲其中两种：指令微调，让模型学会按指令回答，得到聊天模型；分类微调，给文本打标签。</li>
+<li>对齐：用 RLHF 这类偏好微调，让输出更符合人的喜好，比如更有礼貌、更安全。</li>
+</ol>
+<p>本书的重点是第一阶段和第二阶段，第三阶段只做介绍。</p>
+<h2 id="1-4-Transformer架构介绍"><a href="#1-4-Transformer架构介绍" class="headerlink" title="1.4 Transformer架构介绍"></a>1.4 Transformer架构介绍</h2><p>Transformer 之前的语言模型主要用循环神经网络，它按顺序逐词处理，前面的信息要一路传到后面，离得远的词就照顾不到，而且没法并行，训练慢。2017 年提出的 Transformer 用注意力机制解决了这两个问题：每个词直接去看序列里所有的词，自己决定该关注谁，整句话可以一起算。</p>
+<p>完整的 Transformer 由编码器和解码器组成。编码器把输入文本变成一组向量表示，解码器根据这些表示逐词生成输出。GPT 只保留了解码器部分，并且做了改动，让它靠因果注意力只看前面的词。</p>
+<h2 id="1-5-利用大型数据集"><a href="#1-5-利用大型数据集" class="headerlink" title="1.5 利用大型数据集"></a>1.5 利用大型数据集</h2><p>模型的参数越多，需要的数据也越多，否则训练不充分。按论文里的数字，GPT-1 用了约 5 GB 的书籍文本，参数 1.17 亿；GPT-2 用了约 40 GB 的网页文本，参数 15 亿；GPT-3 从 45 TB 的原始网页里筛出约 570 GB，参数 1750 亿。</p>
+<p>预训练数据一般比微调数据大好几个数量级。公开的预训练数据集可以在 Hugging Face Hub 上找到，用 <code>datasets</code> 库加载。</p>
+<h2 id="1-6-深入剖析GPT架构"><a href="#1-6-深入剖析GPT架构" class="headerlink" title="1.6 深入剖析GPT架构"></a>1.6 深入剖析GPT架构</h2><p>GPT 的结构从下往上是这样：</p>
+<ol>
+<li>文本先切成词元，再转成词元 ID。</li>
+<li>词元嵌入把 ID 变成向量，位置嵌入告诉模型每个词元在第几位，两者相加。</li>
+<li>相加后的向量进入一串相同的 Transformer 块。每个块里有多头自注意力、前馈网络、层归一化和快捷连接。</li>
+<li>最后再过一次层归一化，用输出层映射到词表上的分数，每个词元对应一个分数，表示下一个词是它的可能性。</li>
+</ol>
+<p>注意力的计算方式是每个词元生成查询、键、值三个向量，用查询和所有键的点积算权重，再对值加权求和。因果掩码保证每个位置只能看到它前面的内容，这是生成文本的前提。</p>
+<h2 id="1-7-构建大语言模型"><a href="#1-7-构建大语言模型" class="headerlink" title="1.7 构建大语言模型"></a>1.7 构建大语言模型</h2><p>后面各章的安排是：第 2 章处理文本数据，把文字变成词元和向量；第 3 章实现注意力；第 4 章把各个部件拼成 GPT 模型；第 5 章预训练，并加载 OpenAI 公开的权重；第 6 章微调做文本分类；第 7 章微调让模型遵循指令。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>大模型学的只是预测下一个词，能力来自参数和数据规模。构建分预训练、有监督微调、对齐三个阶段。GPT 是只有解码器的 Transformer，靠因果注意力只看前文。</p>
+</blockquote>
+<br/>
+
+<h1 id="第2章-处理文本数据"><a href="#第2章-处理文本数据" class="headerlink" title="第2章 处理文本数据"></a>第2章 处理文本数据</h1><p>这一章把一段英文文本变成模型能用的张量。用的是公版短篇小说《The Verdict》，约一万个字符。</p>
+<h2 id="2-1-理解词嵌入"><a href="#2-1-理解词嵌入" class="headerlink" title="2.1 理解词嵌入"></a>2.1 理解词嵌入</h2><p>模型只能处理数字，所以词要先变成向量。早期用独热编码，词表有多大向量就有多长，而且任意两个词的距离都一样，体现不出词义。</p>
+<p>词嵌入把每个词映射成一个短的稠密向量，比如三维的 <code>[0.2, 1.0, 0.5]</code>。向量是模型在训练中学出来的，意思相近的词向量也接近。word2vec 和 GloVe 是预先训练好的静态词嵌入；大模型的嵌入层是模型的一部分，会随任务一起训练，而且同一个词在不同句子里会得到不同的表示。</p>
+<h2 id="2-2-文本分词"><a href="#2-2-文本分词" class="headerlink" title="2.2 文本分词"></a>2.2 文本分词</h2><p>分词是把文本切成单个单元（词元），本书先用按词切分的办法：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&quot;the-verdict.txt&quot;</span>, <span class="string">&quot;r&quot;</span>, encoding=<span class="string">&quot;utf-8&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">    raw_text = f.read()</span><br><span class="line"></span><br><span class="line">preprocessed = re.split(<span class="string">r&#x27;([,.:;?_!&quot;()\&#x27;]|--|\s)&#x27;</span>, raw_text)</span><br><span class="line">preprocessed = [item.strip() <span class="keyword">for</span> item <span class="keyword">in</span> preprocessed <span class="keyword">if</span> item.strip()]</span><br></pre></td></tr></table></figure>
+
+<p>正则把标点和空白单独切出来，再去掉空白和首尾空格。这篇小说切出来 4690 个词元，去掉重复后是 1130 个，这就是词表大小。</p>
+<p>按词切分的缺点是词表会很大，而且标点、大小写的变化都会产生新词，比如 <code>&quot;Hello!&quot;</code> 和 <code>&quot;Hello&quot;</code> 会被当成不同的词。简单处理办法是全部转成小写，但会丢失大小写信息。</p>
+<h2 id="2-3-将词元转换为词元ID"><a href="#2-3-将词元转换为词元ID" class="headerlink" title="2.3 将词元转换为词元ID"></a>2.3 将词元转换为词元ID</h2><p>把词表里的每个词按字母顺序编号，做成词到整数的字典，再写两个互逆的函数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">vocab = &#123;token: integer <span class="keyword">for</span> integer, token <span class="keyword">in</span> <span class="built_in">enumerate</span>(all_words)&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">encoder</span>(<span class="params">text</span>):</span><br><span class="line">    <span class="keyword">return</span> [vocab[token] <span class="keyword">for</span> token <span class="keyword">in</span> tokenizer(text)]</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">decoder</span>(<span class="params">ids</span>):</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot; &quot;</span>.join([inverse_vocab[<span class="built_in">id</span>] <span class="keyword">for</span> <span class="built_in">id</span> <span class="keyword">in</span> ids])</span><br></pre></td></tr></table></figure>
+
+<p>编码把文本变成 ID 列表，解码把 ID 变回文本。遇到词表里没有的词，上面的编码会直接报错。</p>
+<h2 id="2-4-引入特殊上下文词元"><a href="#2-4-引入特殊上下文词元" class="headerlink" title="2.4 引入特殊上下文词元"></a>2.4 引入特殊上下文词元</h2><p>为了处理没见过的词，在词表里加两个特殊词元：</p>
+<ul>
+<li><code>&lt;|unk|&gt;</code>：代替词表里没有的词。</li>
+<li><code>&lt;|endoftext|&gt;</code>：加在两篇文档之间，表示一篇结束、另一篇开始，模型就不会把两篇文档连成一句。</li>
+</ul>
+<p>特殊词元加在词表末尾，所以它们的 ID 是最大的两个数。</p>
+<h2 id="2-5-BPE"><a href="#2-5-BPE" class="headerlink" title="2.5 BPE"></a>2.5 BPE</h2><p>更实用的分词办法是字节对编码（BPE）。它从单个字符开始，统计哪一对相邻符号出现得最多，就把它合并成一个新符号，重复到词表达到指定大小。这样常见的词是一个词元，少见的词会拆成几段，而最坏情况能拆到单个字符，所以永远不会出现真正的未登录词，不需要 <code>&lt;|unk|&gt;</code>。</p>
+<p>GPT-2 用的是 tiktoken 这个库里的 BPE：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> tiktoken</span><br><span class="line"></span><br><span class="line">tokenizer = tiktoken.get_encoding(<span class="string">&quot;gpt2&quot;</span>)</span><br><span class="line">ids = tokenizer.encode(<span class="string">&quot;Hello, do you like tea?&quot;</span>, allowed_special=&#123;<span class="string">&quot;&lt;|endoftext|&gt;&quot;</span>&#125;)</span><br></pre></td></tr></table></figure>
+
+<p>GPT-2 的词表有 50257 个词元，常用的词一个词元，生僻词拆成多个。和按词切分相比，它的词表大小可控，处理未登录词也更自然，代价是文本预处理稍微复杂一点。</p>
+<h2 id="2-6-使用滑动窗口进行数据采样"><a href="#2-6-使用滑动窗口进行数据采样" class="headerlink" title="2.6 使用滑动窗口进行数据采样"></a>2.6 使用滑动窗口进行数据采样</h2><p>训练数据的形式是：给模型一段词元，让它预测下一段。输入 <code>x</code> 和目标 <code>y</code> 来自同一段文本，只是错开一位：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">context_size = <span class="number">4</span></span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">2</span>):</span><br><span class="line">    x = token_ids[i:i + context_size]</span><br><span class="line">    y = token_ids[i + <span class="number">1</span>:i + context_size + <span class="number">1</span>]</span><br></pre></td></tr></table></figure>
+
+<p>输入的前四个词元对应目标的后四个词元，也就是每个位置都要预测下一个词。滑动窗口每次向后移若干位，用 PyTorch 的 <code>Dataset</code> 和 <code>DataLoader</code> 来批量取数据：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">GPTDatasetV1</span>(<span class="title class_ inherited__">Dataset</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, txt, tokenizer, max_length, stride</span>):</span><br><span class="line">        self.input_ids = []</span><br><span class="line">        self.target_ids = []</span><br><span class="line">        token_ids = tokenizer.encode(txt, allowed_special=&#123;<span class="string">&quot;&lt;|endoftext|&gt;&quot;</span>&#125;)</span><br><span class="line">        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="built_in">len</span>(token_ids) - max_length, stride):</span><br><span class="line">            input_chunk = token_ids[i:i + max_length]</span><br><span class="line">            target_chunk = token_ids[i + <span class="number">1</span>:i + max_length + <span class="number">1</span>]</span><br><span class="line">            self.input_ids.append(torch.tensor(input_chunk))</span><br><span class="line">            self.target_ids.append(torch.tensor(target_chunk))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__len__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">len</span>(self.input_ids)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__getitem__</span>(<span class="params">self, idx</span>):</span><br><span class="line">        <span class="keyword">return</span> self.input_ids[idx], self.target_ids[idx]</span><br></pre></td></tr></table></figure>
+
+<p><code>max_length</code> 是窗口长度，<code>stride</code> 是每次移动的距离。<code>stride</code> 小于窗口长度时相邻样本有重叠，样本更多，但过拟合的风险也更大。</p>
+<h2 id="2-7-创建词元嵌入"><a href="#2-7-创建词元嵌入" class="headerlink" title="2.7 创建词元嵌入"></a>2.7 创建词元嵌入</h2><p>词元 ID 还只是编号，要再变成向量。PyTorch 的 <code>nn.Embedding</code> 层就是一张查找表，行数等于词表大小，列数是嵌入维度，第 i 行就是第 i 个词元的向量。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">vocab_size = <span class="number">50257</span></span><br><span class="line">output_dim = <span class="number">256</span></span><br><span class="line">token_embedding_layer = torch.nn.Embedding(vocab_size, output_dim)</span><br><span class="line">token_embeddings = token_embedding_layer(inputs)</span><br></pre></td></tr></table></figure>
+
+<p>输入是形状 <code>(batch, num_tokens)</code> 的 ID，输出是 <code>(batch, num_tokens, output_dim)</code> 的向量。嵌入层的权重一开始是随机的，训练中会不断调整。</p>
+<h2 id="2-8-编码单词位置信息"><a href="#2-8-编码单词位置信息" class="headerlink" title="2.8 编码单词位置信息"></a>2.8 编码单词位置信息</h2><p>词元嵌入对同一个词永远给出同一个向量，和它在句子的第几位无关，而注意力本身也不区分位置，打乱词序结果不变。所以要把位置信息加进去。</p>
+<p>GPT-2 的做法是再加一个位置嵌入层，行数等于上下文长度：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">context_length = max_length</span><br><span class="line">pos_embedding_layer = torch.nn.Embedding(context_length, output_dim)</span><br><span class="line">pos_embeddings = pos_embedding_layer(torch.arange(context_length))</span><br><span class="line">input_embeddings = token_embeddings + pos_embeddings</span><br></pre></td></tr></table></figure>
+
+<p>第 i 个位置的向量直接加到第 i 个词元的向量上，模型就同时知道了”是什么词”和”在第几位”。这是绝对位置编码，原版 Transformer 用的是固定的正弦位置编码，Llama 等模型用的是相对位置编码 RoPE。</p>
+<h2 id="2-9-小结"><a href="#2-9-小结" class="headerlink" title="2.9 小结"></a>2.9 小结</h2><p>这一章把文本变成了带位置信息的向量：分词、编号、滑动窗口采样、词元嵌入加位置嵌入。这是后面所有计算的输入。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>文本先分词再变成词元 ID，BPE 不怕生僻词。训练数据是同一段文本错开一位的输入和目标。词元嵌入加位置嵌入，模型才知道每个词是什么、在第几位。</p>
+</blockquote>
+<br/>
+
+<h1 id="第3章-编码注意力机制"><a href="#第3章-编码注意力机制" class="headerlink" title="第3章 编码注意力机制"></a>第3章 编码注意力机制</h1><p>这一章只写注意力，从没有可训练参数的简化版开始，一步步改成 GPT 里的多头因果注意力。</p>
+<h2 id="3-1-长序列建模中的问题"><a href="#3-1-长序列建模中的问题" class="headerlink" title="3.1 长序列建模中的问题"></a>3.1 长序列建模中的问题</h2><p>第 2 章的词元嵌入对每个词给出固定的向量，和上下文无关。但同一个词在不同句子里意思不同，比如”这只动物没有过马路，因为它太累了”里的”它”指的是动物，而”因为它太宽了”里的”它”指的是马路。模型要生成下一个词，必须结合整句话来理解每个词，这就是注意力要解决的问题。</p>
+<h2 id="3-2-使用注意力机制捕捉数据依赖关系"><a href="#3-2-使用注意力机制捕捉数据依赖关系" class="headerlink" title="3.2 使用注意力机制捕捉数据依赖关系"></a>3.2 使用注意力机制捕捉数据依赖关系</h2><p>自注意力的做法是：让每个词元去看序列里的所有词元，给它们各打一个权重，再把所有词元的向量按权重加起来，作为这个词元新的表示。这个新向量叫上下文向量，它包含了整个句子的信息。</p>
+<p>计算分三步：</p>
+<ol>
+<li>每一对词元之间算一个注意力分数，表示两者的相关程度。</li>
+<li>把一个词元对所有词元的分数归一化成加起来等于 1 的权重。</li>
+<li>用这些权重对所有词元的向量加权求和，得到上下文向量。</li>
+</ol>
+<h2 id="3-3-通过自注意力机制关注输入的不同部分"><a href="#3-3-通过自注意力机制关注输入的不同部分" class="headerlink" title="3.3 通过自注意力机制关注输入的不同部分"></a>3.3 通过自注意力机制关注输入的不同部分</h2><h3 id="3-3-1-无可训练权重的简单自注意力机制"><a href="#3-3-1-无可训练权重的简单自注意力机制" class="headerlink" title="3.3.1 无可训练权重的简单自注意力机制"></a>3.3.1 无可训练权重的简单自注意力机制</h3><p>先用一个没有任何可训练参数的版本理解流程。三个输入向量，每个三维：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">inputs = torch.tensor(</span><br><span class="line">    [[<span class="number">0.43</span>, <span class="number">0.15</span>, <span class="number">0.05</span>],   <span class="comment"># 词元 1</span></span><br><span class="line">     [<span class="number">0.55</span>, <span class="number">0.87</span>, <span class="number">0.05</span>],   <span class="comment"># 词元 2</span></span><br><span class="line">     [<span class="number">0.05</span>, <span class="number">0.57</span>, <span class="number">0.02</span>]]   <span class="comment"># 词元 3</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>算第二个词元的上下文向量。分数用点积，点积越大表示两个向量越相近：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">query = inputs[<span class="number">1</span>]</span><br><span class="line">attn_scores_2 = torch.empty(inputs.shape[<span class="number">0</span>])</span><br><span class="line"><span class="keyword">for</span> i, x_i <span class="keyword">in</span> <span class="built_in">enumerate</span>(inputs):</span><br><span class="line">    attn_scores_2[i] = torch.dot(x_i, query)</span><br><span class="line"></span><br><span class="line">attn_weights_2 = attn_scores_2 / attn_scores_2.<span class="built_in">sum</span>()</span><br><span class="line">context_vec_2 = attn_weights_2 @ inputs</span><br></pre></td></tr></table></figure>
+
+<p>得到三个权重，加起来等于 1，再用它们对三个输入向量加权求和，就是词元 2 的上下文向量。</p>
+<h3 id="3-3-2-计算所有输入词元的注意力权重"><a href="#3-3-2-计算所有输入词元的注意力权重" class="headerlink" title="3.3.2 计算所有输入词元的注意力权重"></a>3.3.2 计算所有输入词元的注意力权重</h3><p>上面的做法只算了一个词元，而且可以推广到所有词元。把每个词元都当作查询，和所有词元做点积，用矩阵乘法一次算出全部分数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">attn_scores = inputs @ inputs.T</span><br><span class="line">attn_weights = torch.softmax(attn_scores, dim=-<span class="number">1</span>)</span><br><span class="line">all_context_vecs = attn_weights @ inputs</span><br></pre></td></tr></table></figure>
+
+<p>归一化用 softmax，它比直接除以总和更好：指数放大了分数之间的差距，让模型更看重相关的词元，而且结果始终为正。为了数值稳定，softmax 计算前会先减去每行的最大值，结果不变。</p>
+<p>每一行的权重加起来等于 1，所有上下文向量也是一次矩阵乘法得到的。这时的分数只反映两个向量本身的相似度，还没有可以学习的东西。</p>
+<h2 id="3-4-实现带可训练权重的自注意力机制"><a href="#3-4-实现带可训练权重的自注意力机制" class="headerlink" title="3.4 实现带可训练权重的自注意力机制"></a>3.4 实现带可训练权重的自注意力机制</h2><h3 id="3-4-1-逐步计算注意力权重"><a href="#3-4-1-逐步计算注意力权重" class="headerlink" title="3.4.1 逐步计算注意力权重"></a>3.4.1 逐步计算注意力权重</h3><p>为了让模型自己决定关注什么，引入三个可训练的权重矩阵：<code>W_query</code>、<code>W_key</code>、<code>W_value</code>。每个词元分别和这三个矩阵相乘，得到查询、键、值三个向量：</p>
+<ul>
+<li>查询表示”我在找什么”。</li>
+<li>键表示”我有什么，能不能被找到”。</li>
+<li>值表示”找到我之后，我实际提供的内容”。</li>
+</ul>
+<p>分数用查询和键的点积计算，上下文向量由值加权得到：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">x_2 = inputs[<span class="number">1</span>]</span><br><span class="line">d_in = inputs.shape[<span class="number">1</span>]</span><br><span class="line">d_out = <span class="number">2</span></span><br><span class="line"></span><br><span class="line">torch.manual_seed(<span class="number">123</span>)</span><br><span class="line">W_query = torch.nn.Parameter(torch.rand(d_in, d_out), requires_grad=<span class="literal">False</span>)</span><br><span class="line">W_key = torch.nn.Parameter(torch.rand(d_in, d_out), requires_grad=<span class="literal">False</span>)</span><br><span class="line">W_value = torch.nn.Parameter(torch.rand(d_in, d_out), requires_grad=<span class="literal">False</span>)</span><br><span class="line"></span><br><span class="line">query_2 = x_2 @ W_query</span><br><span class="line">key_2 = x_2 @ W_key</span><br><span class="line">value_2 = x_2 @ W_value</span><br></pre></td></tr></table></figure>
+
+<p>把第二个词元的查询和所有词元的键做点积，得到它的注意力分数。分数还要除以键维度的平方根，这叫缩放点积注意力：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">keys = inputs @ W_key</span><br><span class="line">queries = inputs @ W_query</span><br><span class="line">values = inputs @ W_value</span><br><span class="line"></span><br><span class="line">attn_scores_2 = query_2 @ keys.T</span><br><span class="line">d_k = keys.shape[-<span class="number">1</span>]</span><br><span class="line">attn_weights_2 = torch.softmax(attn_scores_2 / d_k**<span class="number">0.5</span>, dim=-<span class="number">1</span>)</span><br><span class="line">context_vec_2 = attn_weights_2 @ values</span><br></pre></td></tr></table></figure>
+
+<p>除以平方根的原因是点积随维度增大会变大，值一大 softmax 的输出就接近独热，梯度几乎为零，训练很慢。缩放之后分数保持在合理范围。</p>
+<p>GPT-2 用的键、值、查询维度都和输入维度相同，都是 768。</p>
+<h3 id="3-4-2-实现一个简化的自注意力Python类"><a href="#3-4-2-实现一个简化的自注意力Python类" class="headerlink" title="3.4.2 实现一个简化的自注意力Python类"></a>3.4.2 实现一个简化的自注意力Python类</h3><p>把上面的步骤封装成一个类，就是自注意力层：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">SelfAttention_v2</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, d_in, d_out</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.W_query = nn.Linear(d_in, d_out, bias=<span class="literal">False</span>)</span><br><span class="line">        self.W_key = nn.Linear(d_in, d_out, bias=<span class="literal">False</span>)</span><br><span class="line">        self.W_value = nn.Linear(d_in, d_out, bias=<span class="literal">False</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        queries = self.W_query(x)</span><br><span class="line">        keys = self.W_key(x)</span><br><span class="line">        values = self.W_value(x)</span><br><span class="line">        attn_scores = queries @ keys.T</span><br><span class="line">        attn_weights = torch.softmax(attn_scores / keys.shape[-<span class="number">1</span>]**<span class="number">0.5</span>, dim=-<span class="number">1</span>)</span><br><span class="line">        <span class="keyword">return</span> attn_weights @ values</span><br></pre></td></tr></table></figure>
+
+<p>这里用 <code>nn.Linear</code> 代替手写的参数矩阵，效果相同，只是权重的初始化方式不同。输出是一个形状 <code>(num_tokens, d_out)</code> 的矩阵，每一行是一个词元的上下文向量。</p>
+<h2 id="3-5-利用因果注意力隐藏未来词汇"><a href="#3-5-利用因果注意力隐藏未来词汇" class="headerlink" title="3.5 利用因果注意力隐藏未来词汇"></a>3.5 利用因果注意力隐藏未来词汇</h2><p>用于生成文本时，模型只能看前面的词。如果训练时某个位置能看到后面的词，预测下一个词就成了作弊。因果注意力在普通自注意力上加了一个掩码，把每个位置和后面位置的连接去掉。</p>
+<h3 id="3-5-1-因果注意力的掩码实现"><a href="#3-5-1-因果注意力的掩码实现" class="headerlink" title="3.5.1 因果注意力的掩码实现"></a>3.5.1 因果注意力的掩码实现</h3><p>做法是算出注意力分数后，把对角线上方的分数全部换成一个极大的负数，再过 softmax：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">context_length = attn_scores.shape[<span class="number">0</span>]</span><br><span class="line">mask_simple = torch.triu(torch.ones(context_length, context_length), diagonal=<span class="number">1</span>)</span><br><span class="line">masked_simple = attn_scores.masked_fill(mask_simple.<span class="built_in">bool</span>(), -torch.inf)</span><br><span class="line">attn_weights = torch.softmax(masked_simple / keys.shape[-<span class="number">1</span>]**<span class="number">0.5</span>, dim=-<span class="number">1</span>)</span><br></pre></td></tr></table></figure>
+
+<p><code>torch.triu</code> 生成对角线以上为 1 的上三角矩阵，<code>diagonal=1</code> 表示不含对角线。负无穷经过 softmax 后变成 0，所以每个位置的权重只分布在它自己和前面的位置上。每一行的权重仍然加起来等于 1。</p>
+<h3 id="3-5-2-利用dropout掩码额外的注意力权重"><a href="#3-5-2-利用dropout掩码额外的注意力权重" class="headerlink" title="3.5.2 利用dropout掩码额外的注意力权重"></a>3.5.2 利用dropout掩码额外的注意力权重</h3><p>为进一步减少过拟合，在注意力权重上加 dropout。dropout 在训练时随机把一部分权重置为 0，再把剩下的权重按比例放大，保持总和不变；推理时关闭 dropout。GPT-2 里注意力权重和嵌入层之后都用了 dropout，比例是 0.1。</p>
+<p>注意 dropout 要加在因果掩码之后。如果先 dropout 再掩码，置零的位置可能又被掩码覆盖，比例就不准了。</p>
+<h3 id="3-5-3-实现一个简化的因果注意力类"><a href="#3-5-3-实现一个简化的因果注意力类" class="headerlink" title="3.5.3 实现一个简化的因果注意力类"></a>3.5.3 实现一个简化的因果注意力类</h3><p>前面都只处理单个序列，实际训练一次输入一批。二维矩阵变成三维张量 <code>(batch, num_tokens, d_out)</code> 后，<code>keys.T</code> 不能再用，要改成 <code>keys.transpose(1, 2)</code>。掩码用 <code>register_buffer</code> 登记，它不参与训练，但会随模型保存和转移设备：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">CausalAttention</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, d_in, d_out, context_length, dropout, qkv_bias=<span class="literal">False</span></span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.d_out = d_out</span><br><span class="line">        self.W_query = nn.Linear(d_in, d_out, bias=qkv_bias)</span><br><span class="line">        self.W_key = nn.Linear(d_in, d_out, bias=qkv_bias)</span><br><span class="line">        self.W_value = nn.Linear(d_in, d_out, bias=qkv_bias)</span><br><span class="line">        self.dropout = nn.Dropout(dropout)</span><br><span class="line">        self.register_buffer(</span><br><span class="line">            <span class="string">&quot;mask&quot;</span>, torch.triu(torch.ones(context_length, context_length), diagonal=<span class="number">1</span>)</span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        b, num_tokens, d_in = x.shape</span><br><span class="line">        keys = self.W_key(x)</span><br><span class="line">        queries = self.W_query(x)</span><br><span class="line">        values = self.W_value(x)</span><br><span class="line"></span><br><span class="line">        attn_scores = queries @ keys.transpose(<span class="number">1</span>, <span class="number">2</span>)</span><br><span class="line">        attn_scores.masked_fill_(</span><br><span class="line">            self.mask.<span class="built_in">bool</span>()[:num_tokens, :num_tokens], -torch.inf</span><br><span class="line">        )</span><br><span class="line">        attn_weights = torch.softmax(attn_scores / keys.shape[-<span class="number">1</span>]**<span class="number">0.5</span>, dim=-<span class="number">1</span>)</span><br><span class="line">        attn_weights = self.dropout(attn_weights)</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> attn_weights @ values</span><br></pre></td></tr></table></figure>
+
+<p>输出形状是 <code>(batch, num_tokens, d_out)</code>。掩码按实际词元数切片，所以序列短于上下文长度时也能用。</p>
+<h2 id="3-6-将单头注意力扩展到多头注意力"><a href="#3-6-将单头注意力扩展到多头注意力" class="headerlink" title="3.6 将单头注意力扩展到多头注意力"></a>3.6 将单头注意力扩展到多头注意力</h2><p>前面的注意力只有一组权重矩阵，叫单头注意力。多头注意力把它拆成多组并行运行，每组叫一个头，各自有自己的查询、键、值矩阵，所以能关注句子里的不同关系，比如一个头盯语法结构，另一个头盯指代关系。各头的结果最后拼在一起。</p>
+<h3 id="3-6-1-叠加多个单头注意力层"><a href="#3-6-1-叠加多个单头注意力层" class="headerlink" title="3.6.1 叠加多个单头注意力层"></a>3.6.1 叠加多个单头注意力层</h3><p>第一种实现是直接堆叠：把嵌入维度分给各个头，每个头做一个小的因果注意力，输出在最后一个维度上拼接，再过一个线性层做输出投影：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">MultiHeadAttentionWrapper</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, d_in, d_out, context_length, dropout, num_heads, qkv_bias=<span class="literal">False</span></span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.heads = nn.ModuleList(</span><br><span class="line">            [CausalAttention(d_in, d_out // num_heads, context_length, dropout, qkv_bias)</span><br><span class="line">             <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(num_heads)]</span><br><span class="line">        )</span><br><span class="line">        self.out_proj = nn.Linear(d_out, d_out)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        <span class="keyword">return</span> self.out_proj(torch.cat([head(x) <span class="keyword">for</span> head <span class="keyword">in</span> self.heads], dim=-<span class="number">1</span>))</span><br></pre></td></tr></table></figure>
+
+<p>比如 768 维的嵌入、12 个头，每个头的维度是 64，拼起来还是 768。这种写法直观，但头多时要循环很多次小矩阵乘法，效率不高。</p>
+<h3 id="3-6-2-通过权重划分实现多头注意力"><a href="#3-6-2-通过权重划分实现多头注意力" class="headerlink" title="3.6.2 通过权重划分实现多头注意力"></a>3.6.2 通过权重划分实现多头注意力</h3><p>更高效的写法是所有头共用一个大矩阵，算完再按头切开。查询、键、值矩阵的形状都是 <code>(d_in, d_out)</code>，输出用 <code>view</code> 变成 <code>(batch, num_tokens, num_heads, head_dim)</code>，再把头和词元两维交换，注意力计算就能对所有的头同时进行：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">MultiHeadAttention</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, d_in, d_out, context_length, dropout, num_heads, qkv_bias=<span class="literal">False</span></span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        <span class="keyword">assert</span> d_out % num_heads == <span class="number">0</span>, <span class="string">&quot;d_out must be divisible by num_heads&quot;</span></span><br><span class="line">        self.d_out = d_out</span><br><span class="line">        self.num_heads = num_heads</span><br><span class="line">        self.head_dim = d_out // num_heads</span><br><span class="line">        self.W_query = nn.Linear(d_in, d_out, bias=qkv_bias)</span><br><span class="line">        self.W_key = nn.Linear(d_in, d_out, bias=qkv_bias)</span><br><span class="line">        self.W_value = nn.Linear(d_in, d_out, bias=qkv_bias)</span><br><span class="line">        self.out_proj = nn.Linear(d_out, d_out)</span><br><span class="line">        self.dropout = nn.Dropout(dropout)</span><br><span class="line">        self.register_buffer(</span><br><span class="line">            <span class="string">&quot;mask&quot;</span>, torch.triu(torch.ones(context_length, context_length), diagonal=<span class="number">1</span>)</span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        b, num_tokens, d_in = x.shape</span><br><span class="line">        keys = self.W_key(x)</span><br><span class="line">        queries = self.W_query(x)</span><br><span class="line">        values = self.W_value(x)</span><br><span class="line"></span><br><span class="line">        keys = keys.view(b, num_tokens, self.num_heads, self.head_dim).transpose(<span class="number">1</span>, <span class="number">2</span>)</span><br><span class="line">        queries = queries.view(b, num_tokens, self.num_heads, self.head_dim).transpose(<span class="number">1</span>, <span class="number">2</span>)</span><br><span class="line">        values = values.view(b, num_tokens, self.num_heads, self.head_dim).transpose(<span class="number">1</span>, <span class="number">2</span>)</span><br><span class="line"></span><br><span class="line">        attn_scores = queries @ keys.transpose(<span class="number">2</span>, <span class="number">3</span>)</span><br><span class="line">        mask_bool = self.mask.<span class="built_in">bool</span>()[:num_tokens, :num_tokens]</span><br><span class="line">        attn_scores.masked_fill_(mask_bool, -torch.inf)</span><br><span class="line"></span><br><span class="line">        attn_weights = torch.softmax(attn_scores / keys.shape[-<span class="number">1</span>]**<span class="number">0.5</span>, dim=-<span class="number">1</span>)</span><br><span class="line">        attn_weights = self.dropout(attn_weights)</span><br><span class="line"></span><br><span class="line">        context_vec = (attn_weights @ values).transpose(<span class="number">1</span>, <span class="number">2</span>)</span><br><span class="line">        context_vec = context_vec.contiguous().view(b, num_tokens, self.d_out)</span><br><span class="line">        <span class="keyword">return</span> self.out_proj(context_vec)</span><br></pre></td></tr></table></figure>
+
+<p><code>transpose(2, 3)</code> 把键的最后两维交换，相当于每个头做一次转置。算完再换回来，用 <code>contiguous()</code> 保证内存连续后 <code>view</code> 成 <code>(batch, num_tokens, d_out)</code>。结果和堆叠的写法相同，但只需要一次大矩阵乘法，速度更快。</p>
+<h2 id="3-7-小结"><a href="#3-7-小结" class="headerlink" title="3.7 小结"></a>3.7 小结</h2><p>注意力从简单的点积开始，加上查询、键、值三个可训练矩阵，再加上因果掩码和 dropout，最后拆成多头。这一章的 <code>MultiHeadAttention</code> 就是 GPT 里用的版本。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>注意力用查询和键的点积算权重，对值加权求和，得到带上下文的表示。点积要除以维度的平方根。因果掩码把对角线以上设为负无穷，模型就看不到后面的词。多头是拆成几组并行算，再拼起来。</p>
+</blockquote>
+<br/>
+
+<h1 id="第4章-从头实现GPT模型进行文本生成"><a href="#第4章-从头实现GPT模型进行文本生成" class="headerlink" title="第4章 从头实现GPT模型进行文本生成"></a>第4章 从头实现GPT模型进行文本生成</h1><p>这一章把前面的部件拼成完整的 GPT 模型，并写出根据文本生成下一个词的函数。</p>
+<h2 id="4-1-构建一个大语言模型架构"><a href="#4-1-构建一个大语言模型架构" class="headerlink" title="4.1 构建一个大语言模型架构"></a>4.1 构建一个大语言模型架构</h2><p>先看整体骨架。GPT 模型由词元嵌入、位置嵌入、一串 Transformer 块、最终的层归一化和输出层组成：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line">GPT_CONFIG_124M = &#123;</span><br><span class="line">    <span class="string">&quot;vocab_size&quot;</span>: <span class="number">50257</span>,     <span class="comment"># 词表大小</span></span><br><span class="line">    <span class="string">&quot;context_length&quot;</span>: <span class="number">1024</span>,  <span class="comment"># 上下文长度</span></span><br><span class="line">    <span class="string">&quot;emb_dim&quot;</span>: <span class="number">768</span>,          <span class="comment"># 嵌入维度</span></span><br><span class="line">    <span class="string">&quot;n_heads&quot;</span>: <span class="number">12</span>,           <span class="comment"># 注意力头数</span></span><br><span class="line">    <span class="string">&quot;n_layers&quot;</span>: <span class="number">12</span>,          <span class="comment"># Transformer 块数</span></span><br><span class="line">    <span class="string">&quot;drop_rate&quot;</span>: <span class="number">0.1</span>,        <span class="comment"># dropout 比例</span></span><br><span class="line">    <span class="string">&quot;qkv_bias&quot;</span>: <span class="literal">False</span>        <span class="comment"># 查询、键、值是否使用偏置</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">DummyGPTModel</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, cfg</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.tok_emb = nn.Embedding(cfg[<span class="string">&quot;vocab_size&quot;</span>], cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.pos_emb = nn.Embedding(cfg[<span class="string">&quot;context_length&quot;</span>], cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.drop_emb = nn.Dropout(cfg[<span class="string">&quot;drop_rate&quot;</span>])</span><br><span class="line">        self.trf_blocks = nn.Sequential(</span><br><span class="line">            *[DummyTransformerBlock(cfg) <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(cfg[<span class="string">&quot;n_layers&quot;</span>])]</span><br><span class="line">        )</span><br><span class="line">        self.final_norm = LayerNorm(cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.out_head = nn.Linear(cfg[<span class="string">&quot;emb_dim&quot;</span>], cfg[<span class="string">&quot;vocab_size&quot;</span>], bias=<span class="literal">False</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, in_idx</span>):</span><br><span class="line">        batch_size, seq_len = in_idx.shape</span><br><span class="line">        tok_embeds = self.tok_emb(in_idx)</span><br><span class="line">        pos_embeds = self.pos_emb(torch.arange(seq_len, device=in_idx.device))</span><br><span class="line">        x = tok_embeds + pos_embeds</span><br><span class="line">        x = self.drop_emb(x)</span><br><span class="line">        x = self.trf_blocks(x)</span><br><span class="line">        x = self.final_norm(x)</span><br><span class="line">        <span class="keyword">return</span> self.out_head(x)</span><br></pre></td></tr></table></figure>
+
+<p>这组配置对应 GPT-2 最小的那个版本，参数量约 1.24 亿。输入是词元 ID，形状 <code>(batch, num_tokens)</code>，输出形状是 <code>(batch, num_tokens, vocab_size)</code>，每个位置都给出词表上每个词的分数。<code>DummyTransformerBlock</code> 先用占位实现代替，下面几节把它填满。</p>
+<h2 id="4-2-使用层归一化进行归一化激活值"><a href="#4-2-使用层归一化进行归一化激活值" class="headerlink" title="4.2 使用层归一化进行归一化激活值"></a>4.2 使用层归一化进行归一化激活值</h2><p>层归一化把每个词元的向量调整成均值为 0、方差为 1，再乘一个可学习的缩放、加一个可学习的偏移。作用是稳定训练，让各层的输入分布不至于越走越偏，收敛更快。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">LayerNorm</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, emb_dim</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.eps = <span class="number">1e-5</span></span><br><span class="line">        self.scale = nn.Parameter(torch.ones(emb_dim))</span><br><span class="line">        self.shift = nn.Parameter(torch.zeros(emb_dim))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        mean = x.mean(dim=-<span class="number">1</span>, keepdim=<span class="literal">True</span>)</span><br><span class="line">        var = x.var(dim=-<span class="number">1</span>, keepdim=<span class="literal">True</span>, unbiased=<span class="literal">False</span>)</span><br><span class="line">        norm_x = (x - mean) / torch.sqrt(var + self.eps)</span><br><span class="line">        <span class="keyword">return</span> self.scale * norm_x + self.shift</span><br></pre></td></tr></table></figure>
+
+<p>归一化是在最后一个维度（嵌入维度）上做的，每个词元独立计算，和词元数量无关。<code>eps</code> 是一个很小的数，防止除以零。</p>
+<p>层归一化放在哪里有讲究。原版 Transformer 把它放在每个子层之后，叫后归一化；GPT-2 放在每个 Transformer 块的最前面，并且在输出层之前再加一次，叫前归一化。前归一化训练更稳定，现在的大模型基本都用它。</p>
+<h2 id="4-3-实现具有GELU激活函数的前馈神经网络"><a href="#4-3-实现具有GELU激活函数的前馈神经网络" class="headerlink" title="4.3 实现具有GELU激活函数的前馈神经网络"></a>4.3 实现具有GELU激活函数的前馈神经网络</h2><p>每个 Transformer 块里，注意力之后是一个前馈网络：两个线性层夹一个激活函数，中间维度放大到 4 倍，再缩回来。GPT 用的激活函数是 GELU，它是 ReLU 的平滑版本，在 0 附近不是硬拐弯，而是平滑过渡，负值也会保留一点点：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">GELU</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="number">0.5</span> * x * (<span class="number">1</span> + torch.tanh(</span><br><span class="line">            torch.sqrt(torch.tensor(<span class="number">2.0</span> / torch.pi)) *</span><br><span class="line">            (x + <span class="number">0.044715</span> * torch.<span class="built_in">pow</span>(x, <span class="number">3</span>))</span><br><span class="line">        ))</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">FeedForward</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, cfg</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.layers = nn.Sequential(</span><br><span class="line">            nn.Linear(cfg[<span class="string">&quot;emb_dim&quot;</span>], <span class="number">4</span> * cfg[<span class="string">&quot;emb_dim&quot;</span>]),</span><br><span class="line">            GELU(),</span><br><span class="line">            nn.Linear(<span class="number">4</span> * cfg[<span class="string">&quot;emb_dim&quot;</span>], cfg[<span class="string">&quot;emb_dim&quot;</span>]),</span><br><span class="line">        )</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        <span class="keyword">return</span> self.layers(x)</span><br></pre></td></tr></table></figure>
+
+<p>GELU 的精确表达式要用到误差函数，这里用 tanh 近似，计算更省事，效果几乎一样。先放大到 4 倍再缩回，相当于让模型在更高维的空间里对每个词元的表示做一次加工，这一步是 GPT 里参数最多的部分。</p>
+<h2 id="4-4-添加快捷连接"><a href="#4-4-添加快捷连接" class="headerlink" title="4.4 添加快捷连接"></a>4.4 添加快捷连接</h2><p>快捷连接（也叫残差连接）就是把一个层的输入直接加到它的输出上：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">ExampleDeepNeuralNetwork</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, layer_sizes, use_shortcut</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.use_shortcut = use_shortcut</span><br><span class="line">        self.layers = nn.ModuleList([</span><br><span class="line">            nn.Sequential(nn.Linear(layer_sizes[<span class="number">0</span>], layer_sizes[<span class="number">1</span>]), GELU()),</span><br><span class="line">            nn.Sequential(nn.Linear(layer_sizes[<span class="number">1</span>], layer_sizes[<span class="number">2</span>]), GELU()),</span><br><span class="line">            nn.Sequential(nn.Linear(layer_sizes[<span class="number">2</span>], layer_sizes[<span class="number">3</span>]), GELU()),</span><br><span class="line">            nn.Sequential(nn.Linear(layer_sizes[<span class="number">3</span>], layer_sizes[<span class="number">4</span>]), GELU()),</span><br><span class="line">            nn.Sequential(nn.Linear(layer_sizes[<span class="number">4</span>], layer_sizes[<span class="number">5</span>]), GELU())</span><br><span class="line">        ])</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        <span class="keyword">for</span> layer <span class="keyword">in</span> self.layers:</span><br><span class="line">            layer_output = layer(x)</span><br><span class="line">            <span class="keyword">if</span> self.use_shortcut <span class="keyword">and</span> x.shape == layer_output.shape:</span><br><span class="line">                x = x + layer_output</span><br><span class="line">            <span class="keyword">else</span>:</span><br><span class="line">                x = layer_output</span><br><span class="line">        <span class="keyword">return</span> x</span><br></pre></td></tr></table></figure>
+
+<p>没有快捷连接时，信号每经过一层都会变小，层数一深，输出的值接近零，梯度在反向传播时也跟着消失，前面的层几乎学不到东西。加上快捷连接后，信号有一条直接通路，梯度可以顺利传回浅层。书里的例子是 5 层网络，不带快捷连接时最后一层输出几乎全是零附近的数，带上之后输出的分布保持正常。</p>
+<h2 id="4-5-连接Transformer块中的注意力层和线性层"><a href="#4-5-连接Transformer块中的注意力层和线性层" class="headerlink" title="4.5 连接Transformer块中的注意力层和线性层"></a>4.5 连接Transformer块中的注意力层和线性层</h2><p>把层归一化、多头注意力、前馈网络、快捷连接和 dropout 组合起来，就是一个 Transformer 块：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">TransformerBlock</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, cfg</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.att = MultiHeadAttention(</span><br><span class="line">            d_in=cfg[<span class="string">&quot;emb_dim&quot;</span>],</span><br><span class="line">            d_out=cfg[<span class="string">&quot;emb_dim&quot;</span>],</span><br><span class="line">            context_length=cfg[<span class="string">&quot;context_length&quot;</span>],</span><br><span class="line">            num_heads=cfg[<span class="string">&quot;n_heads&quot;</span>],</span><br><span class="line">            dropout=cfg[<span class="string">&quot;drop_rate&quot;</span>],</span><br><span class="line">            qkv_bias=cfg[<span class="string">&quot;qkv_bias&quot;</span>]</span><br><span class="line">        )</span><br><span class="line">        self.ff = FeedForward(cfg)</span><br><span class="line">        self.norm1 = LayerNorm(cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.norm2 = LayerNorm(cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.drop_shortcut = nn.Dropout(cfg[<span class="string">&quot;drop_rate&quot;</span>])</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line">        shortcut = x</span><br><span class="line">        x = self.norm1(x)</span><br><span class="line">        x = self.att(x)</span><br><span class="line">        x = self.drop_shortcut(x)</span><br><span class="line">        x = x + shortcut</span><br><span class="line"></span><br><span class="line">        shortcut = x</span><br><span class="line">        x = self.norm2(x)</span><br><span class="line">        x = self.ff(x)</span><br><span class="line">        x = self.drop_shortcut(x)</span><br><span class="line">        x = x + shortcut</span><br><span class="line">        <span class="keyword">return</span> x</span><br></pre></td></tr></table></figure>
+
+<p>顺序是先归一化再进注意力，加上快捷连接，然后再归一化进前馈网络，再加快捷连接。输入和输出的形状完全一样，都是 <code>(batch, num_tokens, emb_dim)</code>，所以可以一个块接一个块地叠下去。</p>
+<h2 id="4-6-实现GPT模型"><a href="#4-6-实现GPT模型" class="headerlink" title="4.6 实现GPT模型"></a>4.6 实现GPT模型</h2><p>把占位的块换成真正的 <code>TransformerBlock</code>，就得到完整的 GPT 模型：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">GPTModel</span>(nn.Module):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, cfg</span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        self.tok_emb = nn.Embedding(cfg[<span class="string">&quot;vocab_size&quot;</span>], cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.pos_emb = nn.Embedding(cfg[<span class="string">&quot;context_length&quot;</span>], cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.drop_emb = nn.Dropout(cfg[<span class="string">&quot;drop_rate&quot;</span>])</span><br><span class="line">        self.trf_blocks = nn.Sequential(</span><br><span class="line">            *[TransformerBlock(cfg) <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(cfg[<span class="string">&quot;n_layers&quot;</span>])]</span><br><span class="line">        )</span><br><span class="line">        self.final_norm = LayerNorm(cfg[<span class="string">&quot;emb_dim&quot;</span>])</span><br><span class="line">        self.out_head = nn.Linear(cfg[<span class="string">&quot;emb_dim&quot;</span>], cfg[<span class="string">&quot;vocab_size&quot;</span>], bias=<span class="literal">False</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, in_idx</span>):</span><br><span class="line">        batch_size, seq_len = in_idx.shape</span><br><span class="line">        tok_embeds = self.tok_emb(in_idx)</span><br><span class="line">        pos_embeds = self.pos_emb(torch.arange(seq_len, device=in_idx.device))</span><br><span class="line">        x = tok_embeds + pos_embeds</span><br><span class="line">        x = self.drop_emb(x)</span><br><span class="line">        x = self.trf_blocks(x)</span><br><span class="line">        x = self.final_norm(x)</span><br><span class="line">        <span class="keyword">return</span> self.out_head(x)</span><br></pre></td></tr></table></figure>
+
+<p>输入两个各含 4 个词元的样本，输出形状是 <code>(2, 4, 50257)</code>。词元嵌入和输出层的权重形状相同，都是词表大小乘嵌入维度，有些实现会让两者共用一份权重，叫权重绑定，可以省下一大块参数，这里为了清楚没有共用。</p>
+<h2 id="4-7-生成文本"><a href="#4-7-生成文本" class="headerlink" title="4.7 生成文本"></a>4.7 生成文本</h2><p>生成文本的过程是一个词一个词往外蹦：把现有的词元送进模型，取最后一个位置的输出，选出下一个词元，接到输入后面，再重复：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">generate_text_simple</span>(<span class="params">model, idx, max_new_tokens, context_size</span>):</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(max_new_tokens):</span><br><span class="line">        idx_cond = idx[:, -context_size:]</span><br><span class="line">        <span class="keyword">with</span> torch.no_grad():</span><br><span class="line">            logits = model(idx_cond)</span><br><span class="line">        logits = logits[:, -<span class="number">1</span>, :]</span><br><span class="line">        idx_next = torch.argmax(logits, dim=-<span class="number">1</span>, keepdim=<span class="literal">True</span>)</span><br><span class="line">        idx = torch.cat((idx, idx_next), dim=<span class="number">1</span>)</span><br><span class="line">    <span class="keyword">return</span> idx</span><br></pre></td></tr></table></figure>
+
+<p>每次只截取最后 <code>context_size</code> 个词元，防止输入超过模型支持的最大长度。<code>logits[:, -1, :]</code> 取的是最后一个词元的输出，因为因果注意力，它是唯一看过了全部前文的位置。<code>argmax</code> 挑分数最高的词元，这种选法叫贪心解码，每次的结果都一样。模型还没训练时，生成的是一串互不相关的词。</p>
+<h2 id="4-8-小结"><a href="#4-8-小结" class="headerlink" title="4.8 小结"></a>4.8 小结</h2><p>到这里模型的结构就齐了：嵌入层、12 个 Transformer 块、最终的层归一化、输出层。生成的文本还是乱码，因为权重是随机的，下一章开始训练。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>GPT-2 最小版本的配置：词表 50257，上下文 1024，嵌入 768 维，12 个头，12 层。Transformer 块的顺序是归一化、注意力、残差，再归一化、前馈网络、残差。生成文本就是反复预测最后一个位置的下一个词元，再拼回输入。</p>
+</blockquote>
+<br/>
+
+<h1 id="第5章-在无标签数据上进行预训练"><a href="#第5章-在无标签数据上进行预训练" class="headerlink" title="第5章 在无标签数据上进行预训练"></a>第5章 在无标签数据上进行预训练</h1><p>这一章给模型定一个衡量好坏的损失，写训练循环，再加上控制生成随机性的采样方法，最后加载 OpenAI 公开的 GPT-2 权重。</p>
+<h2 id="5-1-评估文本生成模型"><a href="#5-1-评估文本生成模型" class="headerlink" title="5.1 评估文本生成模型"></a>5.1 评估文本生成模型</h2><p>评估语言模型好坏，标准是它给正确的下一个词的概率有多高。这个概率在训练集和验证集上都要看，验证集上的损失才能反映模型的泛化能力。</p>
+<h3 id="5-1-1-使用GPT来生成文本"><a href="#5-1-1-使用GPT来生成文本" class="headerlink" title="5.1.1 使用GPT来生成文本"></a>5.1.1 使用GPT来生成文本</h3><p>先把第 4 章的模型跑起来。写两个辅助函数，在文本和词元 ID 之间转换，再生成一段文本：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">text_to_token_ids</span>(<span class="params">text, tokenizer</span>):</span><br><span class="line">    encoded = tokenizer.encode(text, allowed_special=&#123;<span class="string">&#x27;&lt;|endoftext|&gt;&#x27;</span>&#125;)</span><br><span class="line">    <span class="keyword">return</span> torch.tensor(encoded).unsqueeze(<span class="number">0</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">token_ids_to_text</span>(<span class="params">token_ids, tokenizer</span>):</span><br><span class="line">    flat = token_ids.squeeze(<span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> tokenizer.decode(flat.tolist())</span><br><span class="line"></span><br><span class="line">start_context = <span class="string">&quot;Every effort moves you&quot;</span></span><br><span class="line">token_ids = generate_text_simple(</span><br><span class="line">    model=model, idx=text_to_token_ids(start_context, tokenizer),</span><br><span class="line">    max_new_tokens=<span class="number">10</span>, context_size=GPT_CONFIG_124M[<span class="string">&quot;context_length&quot;</span>]</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>模型权重是随机的，生成的是一串毫无意义的词。</p>
+<h3 id="5-1-2-计算文本生成损失"><a href="#5-1-2-计算文本生成损失" class="headerlink" title="5.1.2 计算文本生成损失"></a>5.1.2 计算文本生成损失</h3><p>预测下一个词可以看成一个分类问题：每个位置要在 50257 个词里挑出正确的那一个。模型输出的分数经过 softmax 变成概率，训练目标是让正确词元的概率尽量大。</p>
+<p>先看怎么从概率得到损失。对输入 <code>&quot;every effort moves you&quot;</code>，目标是 <code>&quot;effort moves you pizza robot&quot;</code>，两个序列错开一位。把目标词元的概率取出来，取对数，再求平均并取负数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">probas = torch.softmax(logits, dim=-<span class="number">1</span>)</span><br><span class="line">token_ids = torch.argmax(logits, dim=-<span class="number">1</span>, keepdim=<span class="literal">True</span>)</span><br><span class="line">target_probas = probas[torch.arange(num_tokens), targets]</span><br><span class="line">neg_avg_log_prob = torch.log(target_probas).mean() * -<span class="number">1</span></span><br></pre></td></tr></table></figure>
+
+<p>这个值就是交叉熵损失。概率越接近 1，对数越接近 0，损失越小；概率越小，损失越大。PyTorch 可以直接从分数算：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">loss = torch.nn.functional.cross_entropy(logits.flatten(<span class="number">0</span>, <span class="number">1</span>), targets.flatten())</span><br></pre></td></tr></table></figure>
+
+<p><code>cross_entropy</code> 内部自己做了 softmax 和对数，并且做了数值稳定的处理，不需要手动先 softmax。书里的例子中，训练前的模型给正确词元的概率在万分之一左右，损失接近 10；训练后概率会接近 1，损失接近 0。</p>
+<h3 id="5-1-3-计算训练集和验证集的损失"><a href="#5-1-3-计算训练集和验证集的损失" class="headerlink" title="5.1.3 计算训练集和验证集的损失"></a>5.1.3 计算训练集和验证集的损失</h3><p>把《The Verdict》的词元按 9:1 分成训练集和验证集，前 90% 训练，后 10% 验证。验证集的作用是判断模型是在学习规律还是在死记训练数据。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">calc_loss_batch</span>(<span class="params">input_batch, target_batch, model, device</span>):</span><br><span class="line">    input_batch = input_batch.to(device)</span><br><span class="line">    target_batch = target_batch.to(device)</span><br><span class="line">    logits = model(input_batch)</span><br><span class="line">    loss = torch.nn.functional.cross_entropy(</span><br><span class="line">        logits.flatten(<span class="number">0</span>, <span class="number">1</span>), target_batch.flatten()</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">return</span> loss</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">calc_loss_loader</span>(<span class="params">data_loader, model, device, num_batches=<span class="literal">None</span></span>):</span><br><span class="line">    total_loss = <span class="number">0.</span></span><br><span class="line">    <span class="keyword">if</span> num_batches <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        num_batches = <span class="built_in">len</span>(data_loader)</span><br><span class="line">    <span class="keyword">for</span> i, (input_batch, target_batch) <span class="keyword">in</span> <span class="built_in">enumerate</span>(data_loader):</span><br><span class="line">        <span class="keyword">if</span> i &lt; num_batches:</span><br><span class="line">            loss = calc_loss_batch(input_batch, target_batch, model, device)</span><br><span class="line">            total_loss += loss.item()</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line">    <span class="keyword">return</span> total_loss / num_batches</span><br></pre></td></tr></table></figure>
+
+<p>数据集只有一个文件，所以用两个 <code>DataLoader</code> 分别从两段词元里取样，各算一次损失，得到训练损失和验证损失。<code>num_batches</code> 可以限制只算前几个批次，加快评估速度。</p>
+<h2 id="5-2-训练大语言模型"><a href="#5-2-训练大语言模型" class="headerlink" title="5.2 训练大语言模型"></a>5.2 训练大语言模型</h2><p>训练循环和普通神经网络一样：前向算损失，反向传播，优化器更新参数。每个 epoch 结束时打印训练损失和验证损失，再生成一段文本看效果：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">train_model_simple</span>(<span class="params">model, train_loader, val_loader, optimizer, device,</span></span><br><span class="line"><span class="params">                       num_epochs, eval_freq, eval_iter, start_context, tokenizer</span>):</span><br><span class="line">    train_losses, val_losses, track_tokens_seen = [], [], []</span><br><span class="line">    tokens_seen, global_step = <span class="number">0</span>, -<span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="built_in">range</span>(num_epochs):</span><br><span class="line">        model.train()</span><br><span class="line">        <span class="keyword">for</span> input_batch, target_batch <span class="keyword">in</span> train_loader:</span><br><span class="line">            optimizer.zero_grad()</span><br><span class="line">            loss = calc_loss_batch(input_batch, target_batch, model, device)</span><br><span class="line">            loss.backward()</span><br><span class="line">            optimizer.step()</span><br><span class="line">            tokens_seen += input_batch.numel()</span><br><span class="line">            global_step += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">            <span class="keyword">if</span> global_step % eval_freq == <span class="number">0</span>:</span><br><span class="line">                train_loss, val_loss = evaluate_model(</span><br><span class="line">                    model, train_loader, val_loader, device, eval_iter)</span><br><span class="line">                train_losses.append(train_loss)</span><br><span class="line">                val_losses.append(val_loss)</span><br><span class="line">                track_tokens_seen.append(tokens_seen)</span><br><span class="line">                <span class="built_in">print</span>(<span class="string">f&quot;Ep <span class="subst">&#123;epoch+<span class="number">1</span>&#125;</span> (Step <span class="subst">&#123;global_step:06d&#125;</span>): &quot;</span></span><br><span class="line">                      <span class="string">f&quot;Train loss <span class="subst">&#123;train_loss:<span class="number">.3</span>f&#125;</span>, Val loss <span class="subst">&#123;val_loss:<span class="number">.3</span>f&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">        generate_and_print_sample(</span><br><span class="line">            model, tokenizer, device, start_context)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> train_losses, val_losses, track_tokens_seen</span><br></pre></td></tr></table></figure>
+
+<p>优化器用 AdamW，学习率 0.0004，权重衰减 0.1。在笔记本上训练 10 个 epoch 大约几分钟。损失从最初的接近 10 逐步降到 1 左右，生成的文本从乱码变成基本像英文的句子，但内容并没有什么含义，因为训练数据只有一篇短篇小说，模型只学到了局部的词序规律。</p>
+<h2 id="5-3-控制随机性的解码策略"><a href="#5-3-控制随机性的解码策略" class="headerlink" title="5.3 控制随机性的解码策略"></a>5.3 控制随机性的解码策略</h2><p>前面生成文本用的是贪心解码，每次都选概率最高的词。这样输出固定，但容易重复、平淡。要想生成更多样的话，可以按概率随机采样，在概率高的词里随机挑一个。常用的两种调整办法是温度缩放和 top-k 采样。</p>
+<h3 id="5-3-1-温度缩放"><a href="#5-3-1-温度缩放" class="headerlink" title="5.3.1 温度缩放"></a>5.3.1 温度缩放</h3><p>温度是一个用来除分数的数，在 softmax 之前先除以它：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">softmax_with_temperature</span>(<span class="params">logits, temperature</span>):</span><br><span class="line">    <span class="keyword">assert</span> temperature &gt; <span class="number">0</span>, <span class="string">&quot;temperature must be positive&quot;</span></span><br><span class="line">    scaled_logits = logits / temperature</span><br><span class="line">    <span class="keyword">return</span> torch.softmax(scaled_logits, dim=<span class="number">0</span>)</span><br></pre></td></tr></table></figure>
+
+<p>温度大于 1 时，分数之间的差距被缩小，概率分布变平，采样更随机；温度小于 1 时差距被放大，分布更尖，采样更保守；温度接近 0 就退化成贪心解码。温度不是越小越好也不是越大越好，要看用途，问答一般用较低的温度，写创意文案可以用高一点的温度。</p>
+<h3 id="5-3-2-Top-k采样"><a href="#5-3-2-Top-k采样" class="headerlink" title="5.3.2 Top-k采样"></a>5.3.2 Top-k采样</h3><p>另一种办法是只从概率最高的 k 个词里选，其他词的概率直接置零：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">top_k = <span class="number">3</span></span><br><span class="line">top_logits, top_pos = torch.topk(logits, top_k)</span><br><span class="line">logits = torch.where(</span><br><span class="line">    logits &lt; top_logits[-<span class="number">1</span>],</span><br><span class="line">    torch.tensor(<span class="built_in">float</span>(<span class="string">&quot;-inf&quot;</span>)).to(logits.device),</span><br><span class="line">    logits</span><br><span class="line">)</span><br><span class="line">probas = torch.softmax(logits, dim=<span class="number">0</span>)</span><br></pre></td></tr></table></figure>
+
+<p><code>torch.topk</code> 取出最大的 k 个分数，再用 <code>torch.where</code> 把小于第 k 大的分数全部换成负无穷，softmax 之后它们的概率就是 0。top-k 采样通常和温度一起用：先用 top-k 排除掉不相关的词，再用温度调整剩下几个词的概率差距。</p>
+<h3 id="5-3-3-修改文本生成函数"><a href="#5-3-3-修改文本生成函数" class="headerlink" title="5.3.3 修改文本生成函数"></a>5.3.3 修改文本生成函数</h3><p>把温度和 top-k 加进生成函数：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">generate</span>(<span class="params">model, idx, max_new_tokens, context_size, temperature=<span class="number">1.0</span>, top_k=<span class="literal">None</span>, eos_id=<span class="literal">None</span></span>):</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(max_new_tokens):</span><br><span class="line">        idx_cond = idx[:, -context_size:]</span><br><span class="line">        <span class="keyword">with</span> torch.no_grad():</span><br><span class="line">            logits = model(idx_cond)</span><br><span class="line">        logits = logits[:, -<span class="number">1</span>, :]</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> top_k <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span>:</span><br><span class="line">            top_logits, _ = torch.topk(logits, top_k)</span><br><span class="line">            min_val = top_logits[:, -<span class="number">1</span>]</span><br><span class="line">            logits = torch.where(logits &lt; min_val, torch.tensor(<span class="built_in">float</span>(<span class="string">&quot;-inf&quot;</span>)).to(logits.device), logits)</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> temperature &gt; <span class="number">1.0</span>:</span><br><span class="line">            logits = logits / temperature</span><br><span class="line"></span><br><span class="line">        probs = torch.softmax(logits, dim=-<span class="number">1</span>)</span><br><span class="line">        idx_next = torch.multinomial(probs, num_samples=<span class="number">1</span>)</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> eos_id <span class="keyword">is</span> <span class="keyword">not</span> <span class="literal">None</span> <span class="keyword">and</span> idx_next == eos_id:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line">        idx = torch.cat((idx, idx_next), dim=<span class="number">1</span>)</span><br><span class="line">    <span class="keyword">return</span> idx</span><br></pre></td></tr></table></figure>
+
+<p><code>torch.multinomial</code> 按概率随机抽取一个词元。<code>eos_id</code> 是结束词元的 ID，抽到它就停止生成。</p>
+<h2 id="5-4-使用PyTorch加载和保存模型权重"><a href="#5-4-使用PyTorch加载和保存模型权重" class="headerlink" title="5.4 使用PyTorch加载和保存模型权重"></a>5.4 使用PyTorch加载和保存模型权重</h2><p>训练好的权重要保存下来，否则下次还得重新训练：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">torch.save(model.state_dict(), <span class="string">&quot;model.pth&quot;</span>)</span><br><span class="line"></span><br><span class="line">model = GPTModel(GPT_CONFIG_124M)</span><br><span class="line">model.load_state_dict(torch.load(<span class="string">&quot;model.pth&quot;</span>, map_location=device))</span><br></pre></td></tr></table></figure>
+
+<p><code>state_dict</code> 是一个字典，键是层的名字，值是对应的张量。加载时模型的结构必须和保存时一致。<code>map_location</code> 把权重放到指定的设备上，比如在 GPU 上训练、在 CPU 上加载。</p>
+<p>优化器的状态也可以用同样的办法保存，训练中断后可以从断点继续。</p>
+<h2 id="5-5-从OpenAI加载预训练权重"><a href="#5-5-从OpenAI加载预训练权重" class="headerlink" title="5.5 从OpenAI加载预训练权重"></a>5.5 从OpenAI加载预训练权重</h2><p>自己训练的模型只能学到一点局部规律。OpenAI 公开了 GPT-2 的权重，有 124M、355M、774M 和 1558M 四个版本。把它们装进我们的模型，就能直接生成质量不错的文本。</p>
+<p>加载分两步：先下载 TensorFlow 格式的检查点文件，把里面的参数读出来；再按我们模型里各层的名字对上号：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> gpt_download <span class="keyword">import</span> download_and_load_gpt2</span><br><span class="line"></span><br><span class="line">settings, params = download_and_load_gpt2(model_size=<span class="string">&quot;124M&quot;</span>, models_dir=<span class="string">&quot;gpt2&quot;</span>)</span><br><span class="line">model = GPTModel(GPT_CONFIG_124M)</span><br><span class="line">load_weights_into_gpt(model, params)</span><br><span class="line">model.to(device)</span><br></pre></td></tr></table></figure>
+
+<p>对应的规则是：<code>blocks.&#123;i&#125;.attn.c_attn</code> 同时包含查询、键、值三个矩阵，要沿最后一维切成三份；<code>blocks.&#123;i&#125;.attn.c_proj</code> 对应 <code>trf_blocks.&#123;i&#125;.att.out_proj</code>；<code>blocks.&#123;i&#125;.ln_1</code> 对应 <code>trf_blocks.&#123;i&#125;.norm1</code>；<code>blocks.&#123;i&#125;.mlp.c_fc</code> 对应 <code>trf_blocks.&#123;i&#125;.ff.layers.0</code>；<code>gpt.ln_f</code> 对应 <code>final_norm</code>；<code>gpt.wte</code> 对应 <code>tok_emb</code>，<code>gpt.wpe</code> 对应 <code>pos_emb</code>。TensorFlow 的线性层把权重存成转置的形式，所以都要调用 <code>.T</code> 转置回来。加载需要安装 <code>tensorflow</code> 和 <code>tqdm</code> 两个库，只是为了读取文件格式。</p>
+<p>加载之后，同样输入 <code>&quot;Every effort moves you&quot;</code>，模型能接着写出通顺的英文。更大的版本效果更好，但显存和时间也会相应增加。这一步验证了一件事：我们从零写的模型和 OpenAI 当年的 GPT-2 结构完全一致。</p>
+<h2 id="5-6-小结"><a href="#5-6-小结" class="headerlink" title="5.6 小结"></a>5.6 小结</h2><p>训练靠的是交叉熵损失和普通的梯度下降循环，采样靠温度和 top-k 控制随机性，还可以直接加载 OpenAI 的权重。后面两章都在这个预训练模型的基础上做微调。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>预训练的损失是交叉熵，等于正确下一个词的负对数概率的平均值。温度大于 1 更随机，小于 1 更保守，top-k 只从概率最高的 k 个词里选。自己写的模型能直接装进 OpenAI 的 GPT-2 权重。</p>
+</blockquote>
+<br/>
+
+<h1 id="第6章-针对分类的微调"><a href="#第6章-针对分类的微调" class="headerlink" title="第6章 针对分类的微调"></a>第6章 针对分类的微调</h1><p>这一章用第 5 章的预训练模型做垃圾短信分类，输入一条短信，输出”垃圾”或者”正常”。</p>
+<h2 id="6-1-不同类型的微调"><a href="#6-1-不同类型的微调" class="headerlink" title="6.1 不同类型的微调"></a>6.1 不同类型的微调</h2><p>有监督微调分两种。指令微调给模型大量”指令加回复”的样本，让它学会对话，得到的是聊天模型。分类微调给模型文本和标签，让它学会打标签，得到的是专用模型。前者通用，使用时不需要知道任务的类别有哪些；后者只在训练过的任务上有效，但它训练数据少、训练快、在特定任务上效果往往更好。</p>
+<p>本书不涉及 RLHF 这类偏好微调，它是在模型已经会对话之后，再让它更符合人的喜好。</p>
+<h2 id="6-2-准备数据集"><a href="#6-2-准备数据集" class="headerlink" title="6.2 准备数据集"></a>6.2 准备数据集</h2><p>数据用的是 SMS Spam Collection，一共 5574 条短信，每条带一个标签：<code>ham</code>（正常）或者 <code>spam</code>（垃圾）。数据集在 Hugging Face Hub 等地方可以下载。标签要先转成数字，垃圾短信是 1，正常短信是 0。</p>
+<p>数据按 70%、10%、20% 分成训练集、验证集和测试集，划分前随机打乱。和《The Verdict》不同，这里的样本是彼此独立的短文本，不需要 <code>&lt;|endoftext|&gt;</code> 来分隔文档。</p>
+<h2 id="6-3-创建数据加载器"><a href="#6-3-创建数据加载器" class="headerlink" title="6.3 创建数据加载器"></a>6.3 创建数据加载器</h2><p>每条短信长度不同，不能直接组成矩阵。有两种办法：截断到最短的长度，或者补齐到最长的长度。本书选择补齐，补齐用的是 <code>&lt;|endoftext|&gt;</code> 词元。</p>
+<p>补齐在 <code>Dataset</code> 里做：先找出训练集里最长的那条短信，其他短信都在末尾补上 <code>&lt;|endoftext|&gt;</code>，直到和它一样长。验证集和测试集也按训练集的最长长度补齐，比它长的截掉：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">SpamDataset</span>(<span class="title class_ inherited__">Dataset</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, csv_file, tokenizer, max_length=<span class="literal">None</span>, pad_token_id=<span class="number">50256</span></span>):</span><br><span class="line">        self.data = pd.read_csv(csv_file)</span><br><span class="line">        self.encoded_texts = [tokenizer.encode(text) <span class="keyword">for</span> text <span class="keyword">in</span> self.data[<span class="string">&quot;Text&quot;</span>]]</span><br><span class="line"></span><br><span class="line">        <span class="keyword">if</span> max_length <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">            self.max_length = self._longest_encoded_length()</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            self.max_length = max_length</span><br><span class="line">            self.encoded_texts = [encoded[:self.max_length] <span class="keyword">for</span> encoded <span class="keyword">in</span> self.encoded_texts]</span><br><span class="line"></span><br><span class="line">        self.encoded_texts = [</span><br><span class="line">            encoded + [pad_token_id] * (self.max_length - <span class="built_in">len</span>(encoded))</span><br><span class="line">            <span class="keyword">for</span> encoded <span class="keyword">in</span> self.encoded_texts</span><br><span class="line">        ]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__getitem__</span>(<span class="params">self, index</span>):</span><br><span class="line">        encoded = self.encoded_texts[index]</span><br><span class="line">        label = self.data.iloc[index][<span class="string">&quot;Label&quot;</span>]</span><br><span class="line">        <span class="keyword">return</span> torch.tensor(encoded, dtype=torch.long), torch.tensor(label, dtype=torch.long)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__len__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">len</span>(self.data)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">_longest_encoded_length</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">max</span>(<span class="built_in">len</span>(encoded) <span class="keyword">for</span> encoded <span class="keyword">in</span> self.encoded_texts)</span><br></pre></td></tr></table></figure>
+
+<p>这样每条短信长度相同，<code>DataLoader</code> 可以直接把它们堆成一个批次。短信后面的填充词元不影响结果：因果注意力下，每个位置只能看到前面的内容，所以短信本身那些位置的表示不会因为后面多了填充而改变。</p>
+<h2 id="6-4-初始化带有预训练权重的模型"><a href="#6-4-初始化带有预训练权重的模型" class="headerlink" title="6.4 初始化带有预训练权重的模型"></a>6.4 初始化带有预训练权重的模型</h2><p>先把第 5 章加载了 OpenAI 权重的模型拿来，把输出层从 50257 个类别换成 2 个类别：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">num_classes = <span class="number">2</span></span><br><span class="line">model.out_head = torch.nn.Linear(in_features=BASE_CONFIG[<span class="string">&quot;emb_dim&quot;</span>], out_features=num_classes)</span><br></pre></td></tr></table></figure>
+
+<p>原来的输出层是为预测下一个词准备的，现在它要输出两个分数，表示短信属于每个类别的可能性。</p>
+<p>接着冻结除了最后几个层以外的所有参数，让训练只改动它们：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> param <span class="keyword">in</span> model.parameters():</span><br><span class="line">    param.requires_grad = <span class="literal">False</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> param <span class="keyword">in</span> model.trf_blocks[-<span class="number">1</span>].parameters():</span><br><span class="line">    param.requires_grad = <span class="literal">True</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> param <span class="keyword">in</span> model.final_norm.parameters():</span><br><span class="line">    param.requires_grad = <span class="literal">True</span></span><br><span class="line"></span><br><span class="line">model.out_head.weight.requires_grad = <span class="literal">True</span></span><br><span class="line">model.out_head.bias.requires_grad = <span class="literal">True</span></span><br></pre></td></tr></table></figure>
+
+<p>这样做的理由是：预训练模型已经学会了理解语言，前面的层负责通用的特征，不需要改；只训练最后一块 Transformer、最后的层归一化和新的输出层，既省算力，也不容易把原来学到的东西弄丢。</p>
+<h2 id="6-5-添加分类头"><a href="#6-5-添加分类头" class="headerlink" title="6.5 添加分类头"></a>6.5 添加分类头</h2><p>输出层就是分类头。因为因果掩码，越靠后的词元能看到的内容越多，最后一个位置的表示综合了整条短信的信息，所以分类只看它。补齐之后最后一个位置是填充词元，但它在注意力里同样能看到前面的整条短信，所以直接取最后一个位置仍然可行：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">logits = model(inputs)[:, -<span class="number">1</span>, :]</span><br></pre></td></tr></table></figure>
+
+<p>得到的两个分数里较大的那个就是预测类别。也可以在 <code>GPTModel</code> 的基础上再包一层，把”取最后一个位置”和”过分类头”封装起来，使用时只传输入即可。</p>
+<h2 id="6-6-计算分类损失和准确率"><a href="#6-6-计算分类损失和准确率" class="headerlink" title="6.6 计算分类损失和准确率"></a>6.6 计算分类损失和准确率</h2><p>分类用交叉熵损失，和预训练一样，只是类别从词表大小变成了 2。准确率是预测正确的样本占全部样本的比例：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">calc_accuracy_loader</span>(<span class="params">data_loader, model, device, num_batches=<span class="literal">None</span></span>):</span><br><span class="line">    model.<span class="built_in">eval</span>()</span><br><span class="line">    correct_predictions, num_examples = <span class="number">0</span>, <span class="number">0</span></span><br><span class="line">    <span class="keyword">if</span> num_batches <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">        num_batches = <span class="built_in">len</span>(data_loader)</span><br><span class="line">    <span class="keyword">for</span> i, (input_batch, target_batch) <span class="keyword">in</span> <span class="built_in">enumerate</span>(data_loader):</span><br><span class="line">        <span class="keyword">if</span> i &lt; num_batches:</span><br><span class="line">            input_batch, target_batch = input_batch.to(device), target_batch.to(device)</span><br><span class="line">            <span class="keyword">with</span> torch.no_grad():</span><br><span class="line">                logits = model(input_batch)[:, -<span class="number">1</span>, :]</span><br><span class="line">            predicted_labels = torch.argmax(logits, dim=-<span class="number">1</span>)</span><br><span class="line">            num_examples += predicted_labels.shape[<span class="number">0</span>]</span><br><span class="line">            correct_predictions += (predicted_labels == target_batch).<span class="built_in">sum</span>().item()</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line">    <span class="keyword">return</span> correct_predictions / num_examples</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">calc_loss_batch</span>(<span class="params">input_batch, target_batch, model, device</span>):</span><br><span class="line">    input_batch, target_batch = input_batch.to(device), target_batch.to(device)</span><br><span class="line">    logits = model(input_batch)[:, -<span class="number">1</span>, :]</span><br><span class="line">    loss = torch.nn.functional.cross_entropy(logits, target_batch)</span><br><span class="line">    <span class="keyword">return</span> loss</span><br></pre></td></tr></table></figure>
+
+<p>微调之前先算一遍，准确率在 50% 左右，因为新的输出层是随机初始化的。</p>
+<h2 id="6-7-在有监督数据上微调模型"><a href="#6-7-在有监督数据上微调模型" class="headerlink" title="6.7 在有监督数据上微调模型"></a>6.7 在有监督数据上微调模型</h2><p>训练循环和第 5 章的一样，只有两处不同：传给模型的是短信而不是连续的文本，每个 epoch 结束后打印的是准确率。优化器用 AdamW，学习率 0.00005，训练 5 个 epoch。学习率比预训练小一个量级，因为模型大部分参数已经很好了，只需要小幅调整。</p>
+<p>训练之后，训练集和验证集的准确率都在 97% 以上，测试集的准确率在 95% 以上。验证集和测试集的准确率略低于训练集，说明有一点过拟合，但差距不大。</p>
+<h2 id="6-8-使用大语言模型作为垃圾消息分类器"><a href="#6-8-使用大语言模型作为垃圾消息分类器" class="headerlink" title="6.8 使用大语言模型作为垃圾消息分类器"></a>6.8 使用大语言模型作为垃圾消息分类器</h2><p>模型训练好后，用起来就是三步：把短信转成词元 ID，送进模型，取最后一个位置的分数做 argmax：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">classify_review</span>(<span class="params">text, model, tokenizer, device, pad_token_id=<span class="number">50256</span></span>):</span><br><span class="line">    model.<span class="built_in">eval</span>()</span><br><span class="line">    input_ids = tokenizer.encode(text)</span><br><span class="line">    supported_context_length = model.pos_emb.weight.shape[<span class="number">0</span>]</span><br><span class="line">    input_ids = input_ids[:supported_context_length]</span><br><span class="line">    input_ids += [pad_token_id] * (supported_context_length - <span class="built_in">len</span>(input_ids))</span><br><span class="line">    input_tensor = torch.tensor(input_ids, device=device).unsqueeze(<span class="number">0</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> torch.no_grad():</span><br><span class="line">        logits = model(input_tensor)[:, -<span class="number">1</span>, :]</span><br><span class="line">    predicted_label = torch.argmax(logits, dim=-<span class="number">1</span>).item()</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;spam&quot;</span> <span class="keyword">if</span> predicted_label == <span class="number">1</span> <span class="keyword">else</span> <span class="string">&quot;not spam&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>这里直接把短信补齐到模型支持的最大长度，所以不用再单独处理批次。书里试了一条中奖通知，判断为垃圾短信；一条普通的邀约，判断为正常。</p>
+<h2 id="6-9-小结"><a href="#6-9-小结" class="headerlink" title="6.9 小结"></a>6.9 小结</h2><p>分类微调的做法是换掉输出层、冻结大部分参数、只训练最后几层。改动的代码很少，主要工作在数据的组织和批次的补齐上。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>分类微调把输出层换成类别数，只看最后一个词元的输出。冻结前面的层，只训练最后一个 Transformer 块、最后的层归一化和分类头。学习率要比预训练小一个量级。</p>
+</blockquote>
+<br/>
+
+<h1 id="第7章-通过微调遵循人类指令"><a href="#第7章-通过微调遵循人类指令" class="headerlink" title="第7章 通过微调遵循人类指令"></a>第7章 通过微调遵循人类指令</h1><p>这一章微调模型，让它学会按指令回答问题，这是把基础模型变成聊天模型的一步。</p>
+<h2 id="7-1-指令微调介绍"><a href="#7-1-指令微调介绍" class="headerlink" title="7.1 指令微调介绍"></a>7.1 指令微调介绍</h2><p>基础模型只会续写文本。你问它一句话，它可能接着编一个新问题，而不是回答。指令微调用”指令加回复”的样本训练，让模型学会看到指令后输出回复。</p>
+<p>和分类微调相比有两个新问题。第一，样本的前半部分是指令，后半部分是回复，损失只应该算在回复上，否则模型学的是怎么生成指令。第二，指令和回复的长度差异很大，批次里需要补齐，补上的位置不能参与损失计算。</p>
+<h2 id="7-2-为有监督指令微调准备数据集"><a href="#7-2-为有监督指令微调准备数据集" class="headerlink" title="7.2 为有监督指令微调准备数据集"></a>7.2 为有监督指令微调准备数据集</h2><p>训练数据是一个约 1100 条的 JSON 文件，每条包含 <code>instruction</code>、<code>input</code>、<code>output</code> 三个字段，<code>input</code> 经常为空。训练前要把它们拼成一段带标记的文本，书里用的是 Alpaca 风格的提示词。</p>
+<p><code>input</code> 为空时省略 <code>### Input:</code> 那一段。整段文本加上结尾的 <code>&lt;|endoftext|&gt;</code> 作为一条训练样本，模型要学的是在 <code>### Response:</code> 后面生成回复，并在回复结束时生成 <code>&lt;|endoftext|&gt;</code>。拼接提示词的函数是：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">format_input</span>(<span class="params">entry</span>):</span><br><span class="line">    instruction_text = (</span><br><span class="line">        <span class="string">f&quot;Below is an instruction that describes a task. &quot;</span></span><br><span class="line">        <span class="string">f&quot;Write a response that appropriately completes the request.&quot;</span></span><br><span class="line">        <span class="string">f&quot;\n\n### Instruction:\n<span class="subst">&#123;entry[<span class="string">&#x27;instruction&#x27;</span>]&#125;</span>&quot;</span></span><br><span class="line">    )</span><br><span class="line">    input_text = <span class="string">f&quot;\n\n### Input:\n<span class="subst">&#123;entry[<span class="string">&#x27;input&#x27;</span>]&#125;</span>&quot;</span> <span class="keyword">if</span> entry[<span class="string">&quot;input&quot;</span>] <span class="keyword">else</span> <span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">return</span> instruction_text + input_text</span><br></pre></td></tr></table></figure>
+
+<p>然后把数据按 85%、5%、10% 分成训练集、验证集和测试集。</p>
+<h2 id="7-3-将数据组织成训练批次"><a href="#7-3-将数据组织成训练批次" class="headerlink" title="7.3 将数据组织成训练批次"></a>7.3 将数据组织成训练批次</h2><p>写一个 <code>Dataset</code>，把每条数据拼成完整的提示文本，再转成词元 ID：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">InstructionDataset</span>(<span class="title class_ inherited__">Dataset</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, data, tokenizer</span>):</span><br><span class="line">        self.data = data</span><br><span class="line">        self.encoded_texts = []</span><br><span class="line">        <span class="keyword">for</span> entry <span class="keyword">in</span> data:</span><br><span class="line">            instruction = format_input(entry)</span><br><span class="line">            response = <span class="string">f&quot;\n\n### Response:\n<span class="subst">&#123;entry[<span class="string">&#x27;output&#x27;</span>]&#125;</span>&quot;</span></span><br><span class="line">            full_text = instruction + response</span><br><span class="line">            self.encoded_texts.append(tokenizer.encode(full_text))</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__getitem__</span>(<span class="params">self, index</span>):</span><br><span class="line">        <span class="keyword">return</span> self.encoded_texts[index]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__len__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> <span class="built_in">len</span>(self.data)</span><br></pre></td></tr></table></figure>
+
+<p>样本长短不一，补齐放到批次级别处理，这样只需要补到本批次里最长的样本，而不是整个数据集里最长的。</p>
+<h2 id="7-4-创建指令数据集的数据加载器"><a href="#7-4-创建指令数据集的数据加载器" class="headerlink" title="7.4 创建指令数据集的数据加载器"></a>7.4 创建指令数据集的数据加载器</h2><p>自定义的 <code>collate_fn</code> 做三件事：找出批次里最长的样本，给每条样本末尾加一个 <code>&lt;|endoftext|&gt;</code>，再用它把短样本补齐；把输入和目标错开一位；把目标里多余的填充位置换成 -100：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">custom_collate_fn</span>(<span class="params">batch, pad_token_id=<span class="number">50256</span>, ignore_index=-<span class="number">100</span>, allowed_max_length=<span class="literal">None</span>, device=<span class="string">&quot;cpu&quot;</span></span>):</span><br><span class="line">    batch_max_length = <span class="built_in">max</span>(<span class="built_in">len</span>(item) + <span class="number">1</span> <span class="keyword">for</span> item <span class="keyword">in</span> batch)</span><br><span class="line">    inputs_lst, targets_lst = [], []</span><br><span class="line"></span><br><span class="line">    <span class="keyword">for</span> item <span class="keyword">in</span> batch:</span><br><span class="line">        new_item = item.copy()</span><br><span class="line">        new_item += [pad_token_id]</span><br><span class="line">        padded = new_item + [pad_token_id] * (batch_max_length - <span class="built_in">len</span>(new_item))</span><br><span class="line">        inputs = torch.tensor(padded[:-<span class="number">1</span>])</span><br><span class="line">        targets = torch.tensor(padded[<span class="number">1</span>:])</span><br><span class="line"></span><br><span class="line">        mask = targets == pad_token_id</span><br><span class="line">        indices = torch.nonzero(mask).squeeze()</span><br><span class="line">        <span class="keyword">if</span> indices.numel() &gt; <span class="number">1</span>:</span><br><span class="line">            targets[indices[<span class="number">1</span>:]] = ignore_index</span><br><span class="line"></span><br><span class="line">        inputs_lst.append(inputs)</span><br><span class="line">        targets_lst.append(targets)</span><br><span class="line"></span><br><span class="line">    inputs_tensor = torch.stack(inputs_lst).to(device)</span><br><span class="line">    targets_tensor = torch.stack(targets_lst).to(device)</span><br><span class="line">    <span class="keyword">return</span> inputs_tensor, targets_tensor</span><br></pre></td></tr></table></figure>
+
+<p><code>-100</code> 是 PyTorch 交叉熵默认的忽略值，目标为 -100 的位置不计算损失，所以补出来的填充位置不会被学到。注意第一个 <code>&lt;|endoftext|&gt;</code> 被保留，没有换成 -100，它是回复结束的信号，模型要学会在回复结束后生成它。</p>
+<p>指令部分的目标也可以同样换成 -100，让损失只算在回复上，这是实际项目里常见的做法。书里把它留作练习，不屏蔽也能训练，只是模型会顺带学着生成指令。</p>
+<h2 id="7-5-加载预训练的大语言模型"><a href="#7-5-加载预训练的大语言模型" class="headerlink" title="7.5 加载预训练的大语言模型"></a>7.5 加载预训练的大语言模型</h2><p>和第 6 章一样，先加载 OpenAI 的 124M 权重。这一次不冻结任何层，所有参数都参与训练，也不改输出层，因为任务仍然是预测下一个词，词表没有变。这个模型有 1.63 亿个参数，用 32 位浮点数保存，占 600 多 MB 内存，普通笔记本能放下。</p>
+<h2 id="7-6-在指令数据上微调大语言模型"><a href="#7-6-在指令数据上微调大语言模型" class="headerlink" title="7.6 在指令数据上微调大语言模型"></a>7.6 在指令数据上微调大语言模型</h2><p>训练函数直接用第 5 章的 <code>train_model_simple</code>，不用改。优化器还是 AdamW，学习率 0.00005，权重衰减 0.1，训练 2 个 epoch，在笔记本上几分钟就够。</p>
+<p>训练损失从 2.7 左右降到 1.3 左右，验证损失同步下降，没有明显过拟合。</p>
+<h2 id="7-7-抽取并保存模型回复"><a href="#7-7-抽取并保存模型回复" class="headerlink" title="7.7 抽取并保存模型回复"></a>7.7 抽取并保存模型回复</h2><p>微调后让模型看测试集里的指令，生成回复：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">extract_response</span>(<span class="params">response_text</span>):</span><br><span class="line">    <span class="keyword">return</span> response_text.split(<span class="string">&quot;### Response:&quot;</span>)[-<span class="number">1</span>].strip()</span><br></pre></td></tr></table></figure>
+
+<p>生成时把 <code>### Response:</code> 留在输入末尾，模型从这里开始写。写到一个完整句子结束就停，或者手动截断。</p>
+<p>微调前后的差别很明显：基础模型会接着编新的 <code>### Instruction:</code>，回复只有半句；微调后的模型给出完整的回答，并且知道在回答结束后停止。</p>
+<h2 id="7-8-评估微调后的大语言模型"><a href="#7-8-评估微调后的大语言模型" class="headerlink" title="7.8 评估微调后的大语言模型"></a>7.8 评估微调后的大语言模型</h2><p>指令微调没有标准答案，评估比分类任务难。书里讲了三种办法：</p>
+<ul>
+<li>人工评估：把模型在测试集上的回复保存成文件，逐条看。直观，但样本多了看不过来。</li>
+<li>自动化基准测试：用 MMLU 这样固定的题库，答案已知，可以自动打分。缺点是题目不一定和你关心的用途相关。</li>
+<li>用另一个大模型打分：让一个更强的模型判断回复是否正确，可以大规模进行。</li>
+</ul>
+<p>书里用第三种方法演示。先写脚本，让微调后的模型回答测试集的全部 110 条指令，把结果存进 JSON 文件。再用 Ollama 在本地运行 Llama 3 8B，通过 <code>http://localhost:11434/api/chat</code> 这个接口给它发请求，让它对每条回复判断对错。Llama 3 认为九成左右的回复是正确的。使用时注意，评委模型本身也会出错，它的判断只能作为参考。</p>
+<h2 id="7-9-结论"><a href="#7-9-结论" class="headerlink" title="7.9 结论"></a>7.9 结论</h2><h3 id="7-9-1-下一步"><a href="#7-9-1-下一步" class="headerlink" title="7.9.1 下一步"></a>7.9.1 下一步</h3><p>微调之后还有几条路可以走：</p>
+<ul>
+<li>偏好微调：用 RLHF 或者 DPO 这类方法，让回复更符合人的偏好。</li>
+<li>继续预训练：在领域数据上继续做下一个词预测，给模型补充新知识。微调更适合教模型怎么回答，补充知识靠继续预训练或者 RAG。</li>
+<li>高效微调：用 LoRA 这类方法，只训练少量新增的参数，附录 E 会实现。</li>
+</ul>
+<h3 id="7-9-2-跟上领域的最新进展"><a href="#7-9-2-跟上领域的最新进展" class="headerlink" title="7.9.2 跟上领域的最新进展"></a>7.9.2 跟上领域的最新进展</h3><p>这个领域变化很快。书里建议的跟进方式有：读 arXiv 上的论文，看论文配套的代码；关注 Twitter 上的研究者；逛 Reddit 的 r&#x2F;LocalLLaMA 社区，那里有很多开源模型和使用经验的讨论。</p>
+<h3 id="7-9-3-写在最后"><a href="#7-9-3-写在最后" class="headerlink" title="7.9.3 写在最后"></a>7.9.3 写在最后</h3><p>作者感谢读者读完这本书，并鼓励大家在这个基础上继续实验，把模型用到自己的项目里。</p>
+<h2 id="7-10-小结"><a href="#7-10-小结" class="headerlink" title="7.10 小结"></a>7.10 小结</h2><p>指令微调的三件事：把数据拼成带 <code>### Instruction</code>、<code>### Response</code> 标记的文本；用 -100 屏蔽填充位置，让损失只算在回复上；用和预训练相同的循环训练。评估可以用人工、基准测试或者另一个大模型。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>指令微调的数据是”指令加回复”，训练目标仍然是预测下一个词。填充位置和指令部分的目标设为 -100，损失只算回复。评估可以用更强的模型当评委，但评委也会出错。</p>
+</blockquote>
+<br/>
+
+<h1 id="附录A-PyTorch简介"><a href="#附录A-PyTorch简介" class="headerlink" title="附录A PyTorch简介"></a>附录A PyTorch简介</h1><p>这个附录是给没用过 PyTorch 的读者准备的，正文里用到的 PyTorch 内容这里都讲了。</p>
+<p><strong>什么是PyTorch</strong></p>
+<p>PyTorch 是 Meta 公司开源的深度学习框架，2016 年发布。它把数据存成张量，放在 CPU 或者 GPU 上计算，并提供自动求导，训练模型时不用自己推导梯度。Python 是它的接口语言，写起来和普通 Python 代码差不多。</p>
+<p><strong>安装PyTorch</strong></p>
+<p>推荐用 conda 管理环境，先建一个单独的环境，再按官网给的命令安装。装的时候要选 CPU 版还是 GPU 版，GPU 版速度快，但要先有匹配的 NVIDIA 驱动和 CUDA。安装后用 <code>torch.cuda.is_available()</code> 检查 GPU 能不能用。</p>
+<p><strong>张量</strong></p>
+<p>张量是多维数组。0 维是标量，1 维是向量，2 维是矩阵，3 维以上统称张量。默认的数据类型是 32 位浮点数。常用操作有：</p>
+<ul>
+<li>创建：<code>torch.tensor(...)</code>、<code>torch.zeros(...)</code>、<code>torch.ones(...)</code>、<code>torch.rand(...)</code>、<code>torch.arange(...)</code>。</li>
+<li>形状：<code>tensor.shape</code>、<code>.reshape()</code>、<code>.view()</code>、<code>.transpose()</code>、<code>.T</code>。<code>view</code> 要求内存连续，不连续时先调用 <code>.contiguous()</code>。</li>
+<li>运算：加减乘除按元素进行，矩阵乘法用 <code>@</code> 或 <code>torch.matmul</code>，<code>sum</code>、<code>mean</code> 加 <code>keepdim=True</code> 可以保留原来的维度数。</li>
+<li>广播：形状不同的张量运算时，PyTorch 会自动把小的那个扩展到和大的一样，比如每个元素减去一行均值。</li>
+</ul>
+<p><strong>计算图和自动微分</strong></p>
+<p>PyTorch 在做运算时会记录每一步操作，形成计算图。给张量设置 <code>requires_grad=True</code>，调用损失的 <code>.backward()</code>，PyTorch 沿着计算图反向算出每个参数的梯度，存在 <code>.grad</code> 里。优化器再用这些梯度更新参数。评估模型时用 <code>torch.no_grad()</code> 包住前向计算，可以省内存、省时间。</p>
+<p><strong>一个典型的训练循环</strong></p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="built_in">range</span>(num_epochs):</span><br><span class="line">    <span class="keyword">for</span> features, labels <span class="keyword">in</span> train_loader:</span><br><span class="line">        logits = model(features)</span><br><span class="line">        loss = loss_fn(logits, labels)</span><br><span class="line">        optimizer.zero_grad()</span><br><span class="line">        loss.backward()</span><br><span class="line">        optimizer.step()</span><br></pre></td></tr></table></figure>
+
+<p>顺序是固定的：清空旧梯度，反向传播，更新参数。<code>model.train()</code> 和 <code>model.eval()</code> 切换训练和评估模式，影响 dropout 和批归一化的行为。</p>
+<p><strong>保存和加载模型</strong></p>
+<p><code>torch.save(model.state_dict(), &quot;model.pth&quot;)</code> 保存所有参数，加载时先建同样结构的模型，再调用 <code>load_state_dict</code>。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>PyTorch 的核心是张量和自动求导。训练循环的顺序是算损失、清梯度、反向传播、更新参数。</p>
+</blockquote>
+<br/>
+
+<h1 id="附录B-参考文献和延伸阅读"><a href="#附录B-参考文献和延伸阅读" class="headerlink" title="附录B 参考文献和延伸阅读"></a>附录B 参考文献和延伸阅读</h1><p>按章列出了书中引用的论文、书籍和文章。每章后面的”延伸阅读”部分有作者挑选的补充材料，想深入某个主题时可以按图索骥。</p>
+<br/>
+
+<h1 id="附录C-练习的解决方案"><a href="#附录C-练习的解决方案" class="headerlink" title="附录C 练习的解决方案"></a>附录C 练习的解决方案</h1><p>各章练习题的参考答案，内容紧贴各章的代码，比如给第 3 章的注意力加上 dropout，给第 7 章屏蔽指令部分的损失。</p>
+<br/>
+
+<h1 id="附录D-为训练循环添加更多细节和优化功能"><a href="#附录D-为训练循环添加更多细节和优化功能" class="headerlink" title="附录D 为训练循环添加更多细节和优化功能"></a>附录D 为训练循环添加更多细节和优化功能</h1><p>第 5 章的训练循环是最简版本。这个附录补上预训练大模型时常用的几个技巧，它们的代码在书的配套仓库里单独给出。</p>
+<p><strong>学习率预热</strong></p>
+<p>一开始权重是随机的，梯度很大，学习率太大容易震荡。预热的做法是训练刚开始的若干步里，让学习率从很小的值线性增加到设定的峰值，然后再进入正常阶段。</p>
+<p><strong>余弦衰减</strong></p>
+<p>训练后期需要小的学习率做精细调整。余弦衰减让学习率按余弦曲线从峰值慢慢降到最小值，曲线开始降得慢、中间降得快、最后降得慢。也有模型用线性衰减，效果相近。</p>
+<p>把预热和衰减合在一起，就是常见的”先升后降”的学习率曲线，第 5 章那种从头到尾固定学习率的做法，在小数据上够用，在大规模预训练里不是。</p>
+<p><strong>梯度裁剪</strong></p>
+<p>训练时损失偶尔会突然变大，原因常常是某些批次的梯度过大。梯度裁剪给梯度的范数设一个上限，超过就按比例缩小：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=<span class="number">1.0</span>)</span><br></pre></td></tr></table></figure>
+
+<p>它不改变梯度的方向，只限制大小，是稳定训练的便宜手段。</p>
+<p><strong>选择AdamW优化器</strong></p>
+<p>Adam 为每个参数维护梯度的一阶矩和二阶矩，自适应地调整每一步的步长，是训练大模型的标准选择。AdamW 是它的改进版，把权重衰减和梯度更新分开处理，正则化的效果更稳定。本书正文用的就是 AdamW。</p>
+<p><strong>改进后的训练函数</strong></p>
+<p>把这些技巧放进训练函数，就得到一个更接近实际预训练的版本：学习率先预热再按余弦衰减，每一步裁剪梯度，优化器用 AdamW。配套代码里有一个完整的实现，可以和第 5 章的简版对照着看。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>学习率先预热再衰减，梯度裁剪防止训练不稳定，优化器选 AdamW。</p>
+</blockquote>
+<br/>
+
+<h1 id="附录E-使用LoRA进行参数高效微调"><a href="#附录E-使用LoRA进行参数高效微调" class="headerlink" title="附录E 使用LoRA进行参数高效微调"></a>附录E 使用LoRA进行参数高效微调</h1><p>全量微调要更新模型的每一个参数，大模型显存吃紧时做不了。参数高效微调只训练很少的新增参数，原来的权重保持冻结。LoRA 是其中最常用的一种。</p>
+<p><strong>LoRA的原理</strong></p>
+<p>微调时权重的变化量 <code>ΔW</code> 往往是低秩的，可以用两个小矩阵的乘积来近似：<code>ΔW = A × B</code>。对一个 768×768 的权重矩阵，取秩为 8，A 是 768×8，B 是 8×768，一共只有 12288 个参数，比原来的 589824 个少了约 98%。训练时只学 A 和 B，原来的矩阵不动。</p>
+<p>B 初始化为全零，所以训练开始时 <code>ΔW</code> 是零，模型的行为和预训练模型完全一样。实际使用时 <code>ΔW</code> 还会乘一个缩放系数 <code>α / r</code>，用来控制新增部分的影响大小。</p>
+<p><strong>实现LoRA层</strong></p>
+<p>把模型里的线性层换成 LoRA 层，它保留原来的 <code>Linear</code>，再加 A 和 B 两个小矩阵。前向计算是原矩阵的结果加上 A、B 的结果。然后遍历模型，把所有指定的线性层换掉，最后只把 A、B 设成可训练。</p>
+<p><strong>效果</strong></p>
+<p>用 LoRA 微调第 7 章的指令数据，损失曲线和全量微调接近，训练出来的模型回答质量也差不多，但显存和磁盘占用小了很多。LoRA 的变体很多，比如把缩放系数改成动态调整的 DoRA，用 4 位精度保存基础模型的 QLoRA，思路都是在少改参数的前提下接近全量微调的效果。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>LoRA 把权重的变化量拆成两个低秩矩阵的乘积，只训练这两个小矩阵。可训练参数不到原来的百分之几，效果接近全量微调。</p>
+</blockquote>
+<br/>
+
+<h1 id="附录F-理解推理大语言模型：构建与优化推理模型的方法和策略"><a href="#附录F-理解推理大语言模型：构建与优化推理模型的方法和策略" class="headerlink" title="附录F 理解推理大语言模型：构建与优化推理模型的方法和策略"></a>附录F 理解推理大语言模型：构建与优化推理模型的方法和策略</h1><p>这个附录是中文版新增的，英文原书没有，内容来自作者 2025 年 2 月的一篇文章，讲的是 OpenAI o1、DeepSeek-R1 这类推理模型。</p>
+<p><strong>什么是推理模型</strong></p>
+<p>这里的推理指回答需要多个中间步骤的问题，比如解谜题、做数学证明、写有难度的代码。”法国的首都是哪里”不需要推理，”火车每小时 60 公里，开了 3 小时，走了多远”需要一点推理。今天的推理模型指在更复杂的推理任务上表现出色的大模型，它们的回答里通常带有”思考”的过程。有的模型把思考过程直接写进回答，有的模型（比如 o1）在内部迭代多次，不给用户看中间步骤。</p>
+<p><strong>什么时候需要推理模型</strong></p>
+<p>推理模型适合复杂任务，不适合摘要、翻译、知识问答这类简单任务。它更贵、更啰嗦，有时还会因为想得太多而出错。该用什么模型，看任务难度。</p>
+<p><strong>DeepSeek R1 的训练流程</strong></p>
+<p>DeepSeek 发布了三个模型。DeepSeek-R1-Zero 基于预训练的 DeepSeek-V3 基础模型，完全用强化学习训练，没有监督微调这一步。DeepSeek-R1 在它的基础上加了监督微调和更多轮的强化学习，是旗舰模型。DeepSeek-R1-Distill 系列是用 R1 生成的数据微调 Qwen 和 Llama 得到的小模型。</p>
+<p><strong>构建推理模型的四种方法</strong></p>
+<ol>
+<li>推理时扩展：不改模型，只在推理时多花计算。最简单的是提示工程，比如在提示里写”一步一步思考”，让模型先生成中间步骤再给答案。还可以让模型生成多个答案，用多数投票选最好的，或者用束搜索这类搜索算法。它不需要训练，但每个请求的成本更高。</li>
+<li>纯强化学习：DeepSeek-R1-Zero 的做法。奖励有两种：准确性奖励，用确定的程序检查数学答案和代码是否正确；格式奖励，要求把推理过程放在指定标签里。训练中没有教模型怎么推理，但模型自己生成了带推理痕迹的回答，报告里把这叫”恍然大悟”的时刻。它证明了推理可以作为一种行为从强化学习里涌现出来。</li>
+<li>监督微调加强化学习：DeepSeek-R1 的做法。先用 R1-Zero 生成”冷启动”的监督微调数据，微调基础模型，再做强化学习，这一轮加了一致性奖励，防止回答里混用语言。之后再收集约 60 万条带推理过程的样本和约 20 万条普通样本，重新微调，最后再来一轮强化学习。这是目前训练高性能推理模型的主要方法。</li>
+<li>纯监督微调和蒸馏：用大模型生成的推理数据微调小模型，DeepSeek-R1-Distill 就是这么来的。这里的蒸馏和传统意义的不同，不是让小模型学大模型的输出概率，而是在大模型生成的样本上做指令微调。蒸馏出来的小模型比 R1 弱，但比它小几个数量级的 R1-Zero 还强。DeepSeek 还试过把纯强化学习直接用在 32B 的模型上，效果远不如蒸馏，说明模型不够大时，靠高质量数据做监督微调更有效。</li>
+</ol>
+<p>作者对四种方法的评价是：推理时扩展不用训练，适合让现成的强模型表现更好；纯强化学习的研究价值大，实际开发还是用监督微调加强化学习；蒸馏适合做小而快的模型，但它依赖已有的强模型，没法推动下一代推理模型。</p>
+<p><strong>对 DeepSeek R1 的看法</strong></p>
+<p>DeepSeek-R1 和 o1 大致在同一水平，但推理时的开销更低，作者推测 DeepSeek 在训练上投入更多，而 o1 更多依赖推理时扩展。o1 的细节没有公开，模型大小、结构都不知道，所以两者很难直接比较。网上流传的”600 万美元训练成本”说的是基础模型 DeepSeek-V3，R1 的成本没有公开过。</p>
+<p><strong>预算有限时怎么开发推理模型</strong></p>
+<p>从头训练一个 R1 级别的模型要几十万到几百万美元，预算有限可以走两条路。Sky-T1 用 1.7 万条监督微调数据训练一个 32B 模型，花了 450 美元，效果接近 o1 的预览版。TinyZero 用 30 美元复现了 R1-Zero 的纯强化学习方法，3B 的模型也表现出了自我检查的迹象。</p>
+<p>还有一种叫旅程学习的方法：传统的指令微调只用正确的解题过程训练，叫捷径学习；旅程学习把错误的尝试和改正过程也放进训练数据，让模型学会从错误里回头，自我纠正的能力更强。</p>
+<p><strong>请记住</strong></p>
+<blockquote>
+<p>推理模型用中间步骤换准确率。四种方法：推理时扩展、纯强化学习、监督微调加强化学习、蒸馏。做高性能模型用第三种，做小模型用蒸馏。</p>
+</blockquote>
+
+    </div>
+    
+    <div class="post-footer">
+        <div>
+            
+            转载声明：
+            商业转载请联系作者获得授权,非商业转载请注明出处 © <a href="" target="_blank">cxx</a>
+            
+            
+        </div>
+        <div>
+            
+        </div>
+    </div>
+</article>
+<div class="article-nav prev-next-wrap clearfix">
+    
+    <a href="/2026/12/09/AI/AI%E5%B7%A5%E7%A8%8B/" class="pre-post btn btn-default" title='《AI工程：大模型应用开发实战》全书内容提炼总结'>
+        <i class="fa fa-angle-left fa-fw"></i><span class="hidden-lg">上一篇</span>
+        <span class="hidden-xs">
+            《AI工程：大模型应用开发实战》全书内容提炼总结</span>
+    </a>
+    
+    
+    <a href="/2026/12/08/AI/%E5%9B%BE%E8%A7%A3%E5%A4%A7%E6%A8%A1%E5%9E%8B/" class="next-post btn btn-default" title='《图解大模型：生成式AI原理与实战》全书内容提炼总结'>
+        <span class="hidden-lg">下一篇</span>
+        <span class="hidden-xs">
+            《图解大模型：生成式AI原理与实战》全书内容提炼总结</span><i class="fa fa-angle-right fa-fw"></i>
+    </a>
+    
+</div>
+
+<div id="comments">
+    
+    <script src="https://giscus.app/client.js"
+        data-repo="cxxlog/myblog-comment"
+        data-repo-id="R_kgDOVzxsBw"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOVzxsB84DLdxb"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="light"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+
+</div>
+
+                </main>
+                
+                    <aside id="article-toc" role="navigation" class="col-md-4">
+    <div class="widget">
+        <h3 class="title">
+            文章目录
+        </h3>
+        
+        <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%89%8D%E8%A8%80"><span class="toc-text">前言</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC1%E7%AB%A0-%E7%90%86%E8%A7%A3%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">第1章 理解大语言模型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#1-1-%E4%BB%80%E4%B9%88%E6%98%AF%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.1 什么是大语言模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-2-%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%BA%94%E7%94%A8"><span class="toc-text">1.2 大语言模型的应用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-3-%E6%9E%84%E5%BB%BA%E5%92%8C%E4%BD%BF%E7%94%A8%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E7%9A%84%E5%90%84%E4%B8%AA%E9%98%B6%E6%AE%B5"><span class="toc-text">1.3 构建和使用大语言模型的各个阶段</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-4-Transformer%E6%9E%B6%E6%9E%84%E4%BB%8B%E7%BB%8D"><span class="toc-text">1.4 Transformer架构介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-5-%E5%88%A9%E7%94%A8%E5%A4%A7%E5%9E%8B%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="toc-text">1.5 利用大型数据集</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-6-%E6%B7%B1%E5%85%A5%E5%89%96%E6%9E%90GPT%E6%9E%B6%E6%9E%84"><span class="toc-text">1.6 深入剖析GPT架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#1-7-%E6%9E%84%E5%BB%BA%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">1.7 构建大语言模型</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC2%E7%AB%A0-%E5%A4%84%E7%90%86%E6%96%87%E6%9C%AC%E6%95%B0%E6%8D%AE"><span class="toc-text">第2章 处理文本数据</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#2-1-%E7%90%86%E8%A7%A3%E8%AF%8D%E5%B5%8C%E5%85%A5"><span class="toc-text">2.1 理解词嵌入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-2-%E6%96%87%E6%9C%AC%E5%88%86%E8%AF%8D"><span class="toc-text">2.2 文本分词</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-3-%E5%B0%86%E8%AF%8D%E5%85%83%E8%BD%AC%E6%8D%A2%E4%B8%BA%E8%AF%8D%E5%85%83ID"><span class="toc-text">2.3 将词元转换为词元ID</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-4-%E5%BC%95%E5%85%A5%E7%89%B9%E6%AE%8A%E4%B8%8A%E4%B8%8B%E6%96%87%E8%AF%8D%E5%85%83"><span class="toc-text">2.4 引入特殊上下文词元</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-5-BPE"><span class="toc-text">2.5 BPE</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-6-%E4%BD%BF%E7%94%A8%E6%BB%91%E5%8A%A8%E7%AA%97%E5%8F%A3%E8%BF%9B%E8%A1%8C%E6%95%B0%E6%8D%AE%E9%87%87%E6%A0%B7"><span class="toc-text">2.6 使用滑动窗口进行数据采样</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-7-%E5%88%9B%E5%BB%BA%E8%AF%8D%E5%85%83%E5%B5%8C%E5%85%A5"><span class="toc-text">2.7 创建词元嵌入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-8-%E7%BC%96%E7%A0%81%E5%8D%95%E8%AF%8D%E4%BD%8D%E7%BD%AE%E4%BF%A1%E6%81%AF"><span class="toc-text">2.8 编码单词位置信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-9-%E5%B0%8F%E7%BB%93"><span class="toc-text">2.9 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC3%E7%AB%A0-%E7%BC%96%E7%A0%81%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6"><span class="toc-text">第3章 编码注意力机制</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#3-1-%E9%95%BF%E5%BA%8F%E5%88%97%E5%BB%BA%E6%A8%A1%E4%B8%AD%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">3.1 长序列建模中的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-2-%E4%BD%BF%E7%94%A8%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E6%8D%95%E6%8D%89%E6%95%B0%E6%8D%AE%E4%BE%9D%E8%B5%96%E5%85%B3%E7%B3%BB"><span class="toc-text">3.2 使用注意力机制捕捉数据依赖关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-3-%E9%80%9A%E8%BF%87%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6%E5%85%B3%E6%B3%A8%E8%BE%93%E5%85%A5%E7%9A%84%E4%B8%8D%E5%90%8C%E9%83%A8%E5%88%86"><span class="toc-text">3.3 通过自注意力机制关注输入的不同部分</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-1-%E6%97%A0%E5%8F%AF%E8%AE%AD%E7%BB%83%E6%9D%83%E9%87%8D%E7%9A%84%E7%AE%80%E5%8D%95%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6"><span class="toc-text">3.3.1 无可训练权重的简单自注意力机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-3-2-%E8%AE%A1%E7%AE%97%E6%89%80%E6%9C%89%E8%BE%93%E5%85%A5%E8%AF%8D%E5%85%83%E7%9A%84%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9D%83%E9%87%8D"><span class="toc-text">3.3.2 计算所有输入词元的注意力权重</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-4-%E5%AE%9E%E7%8E%B0%E5%B8%A6%E5%8F%AF%E8%AE%AD%E7%BB%83%E6%9D%83%E9%87%8D%E7%9A%84%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9C%BA%E5%88%B6"><span class="toc-text">3.4 实现带可训练权重的自注意力机制</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-1-%E9%80%90%E6%AD%A5%E8%AE%A1%E7%AE%97%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9D%83%E9%87%8D"><span class="toc-text">3.4.1 逐步计算注意力权重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-4-2-%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8C%96%E7%9A%84%E8%87%AA%E6%B3%A8%E6%84%8F%E5%8A%9BPython%E7%B1%BB"><span class="toc-text">3.4.2 实现一个简化的自注意力Python类</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-5-%E5%88%A9%E7%94%A8%E5%9B%A0%E6%9E%9C%E6%B3%A8%E6%84%8F%E5%8A%9B%E9%9A%90%E8%97%8F%E6%9C%AA%E6%9D%A5%E8%AF%8D%E6%B1%87"><span class="toc-text">3.5 利用因果注意力隐藏未来词汇</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-1-%E5%9B%A0%E6%9E%9C%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%9A%84%E6%8E%A9%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="toc-text">3.5.1 因果注意力的掩码实现</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-2-%E5%88%A9%E7%94%A8dropout%E6%8E%A9%E7%A0%81%E9%A2%9D%E5%A4%96%E7%9A%84%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%9D%83%E9%87%8D"><span class="toc-text">3.5.2 利用dropout掩码额外的注意力权重</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-5-3-%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%AE%80%E5%8C%96%E7%9A%84%E5%9B%A0%E6%9E%9C%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%B1%BB"><span class="toc-text">3.5.3 实现一个简化的因果注意力类</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-6-%E5%B0%86%E5%8D%95%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%89%A9%E5%B1%95%E5%88%B0%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B"><span class="toc-text">3.6 将单头注意力扩展到多头注意力</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-1-%E5%8F%A0%E5%8A%A0%E5%A4%9A%E4%B8%AA%E5%8D%95%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B%E5%B1%82"><span class="toc-text">3.6.1 叠加多个单头注意力层</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-6-2-%E9%80%9A%E8%BF%87%E6%9D%83%E9%87%8D%E5%88%92%E5%88%86%E5%AE%9E%E7%8E%B0%E5%A4%9A%E5%A4%B4%E6%B3%A8%E6%84%8F%E5%8A%9B"><span class="toc-text">3.6.2 通过权重划分实现多头注意力</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#3-7-%E5%B0%8F%E7%BB%93"><span class="toc-text">3.7 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC4%E7%AB%A0-%E4%BB%8E%E5%A4%B4%E5%AE%9E%E7%8E%B0GPT%E6%A8%A1%E5%9E%8B%E8%BF%9B%E8%A1%8C%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90"><span class="toc-text">第4章 从头实现GPT模型进行文本生成</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#4-1-%E6%9E%84%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84"><span class="toc-text">4.1 构建一个大语言模型架构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-2-%E4%BD%BF%E7%94%A8%E5%B1%82%E5%BD%92%E4%B8%80%E5%8C%96%E8%BF%9B%E8%A1%8C%E5%BD%92%E4%B8%80%E5%8C%96%E6%BF%80%E6%B4%BB%E5%80%BC"><span class="toc-text">4.2 使用层归一化进行归一化激活值</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-3-%E5%AE%9E%E7%8E%B0%E5%85%B7%E6%9C%89GELU%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E7%9A%84%E5%89%8D%E9%A6%88%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C"><span class="toc-text">4.3 实现具有GELU激活函数的前馈神经网络</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-4-%E6%B7%BB%E5%8A%A0%E5%BF%AB%E6%8D%B7%E8%BF%9E%E6%8E%A5"><span class="toc-text">4.4 添加快捷连接</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-5-%E8%BF%9E%E6%8E%A5Transformer%E5%9D%97%E4%B8%AD%E7%9A%84%E6%B3%A8%E6%84%8F%E5%8A%9B%E5%B1%82%E5%92%8C%E7%BA%BF%E6%80%A7%E5%B1%82"><span class="toc-text">4.5 连接Transformer块中的注意力层和线性层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-6-%E5%AE%9E%E7%8E%B0GPT%E6%A8%A1%E5%9E%8B"><span class="toc-text">4.6 实现GPT模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-7-%E7%94%9F%E6%88%90%E6%96%87%E6%9C%AC"><span class="toc-text">4.7 生成文本</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#4-8-%E5%B0%8F%E7%BB%93"><span class="toc-text">4.8 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC5%E7%AB%A0-%E5%9C%A8%E6%97%A0%E6%A0%87%E7%AD%BE%E6%95%B0%E6%8D%AE%E4%B8%8A%E8%BF%9B%E8%A1%8C%E9%A2%84%E8%AE%AD%E7%BB%83"><span class="toc-text">第5章 在无标签数据上进行预训练</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#5-1-%E8%AF%84%E4%BC%B0%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%A8%A1%E5%9E%8B"><span class="toc-text">5.1 评估文本生成模型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-1-%E4%BD%BF%E7%94%A8GPT%E6%9D%A5%E7%94%9F%E6%88%90%E6%96%87%E6%9C%AC"><span class="toc-text">5.1.1 使用GPT来生成文本</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-2-%E8%AE%A1%E7%AE%97%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E6%8D%9F%E5%A4%B1"><span class="toc-text">5.1.2 计算文本生成损失</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-1-3-%E8%AE%A1%E7%AE%97%E8%AE%AD%E7%BB%83%E9%9B%86%E5%92%8C%E9%AA%8C%E8%AF%81%E9%9B%86%E7%9A%84%E6%8D%9F%E5%A4%B1"><span class="toc-text">5.1.3 计算训练集和验证集的损失</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-2-%E8%AE%AD%E7%BB%83%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">5.2 训练大语言模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-3-%E6%8E%A7%E5%88%B6%E9%9A%8F%E6%9C%BA%E6%80%A7%E7%9A%84%E8%A7%A3%E7%A0%81%E7%AD%96%E7%95%A5"><span class="toc-text">5.3 控制随机性的解码策略</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-1-%E6%B8%A9%E5%BA%A6%E7%BC%A9%E6%94%BE"><span class="toc-text">5.3.1 温度缩放</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-2-Top-k%E9%87%87%E6%A0%B7"><span class="toc-text">5.3.2 Top-k采样</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-3-3-%E4%BF%AE%E6%94%B9%E6%96%87%E6%9C%AC%E7%94%9F%E6%88%90%E5%87%BD%E6%95%B0"><span class="toc-text">5.3.3 修改文本生成函数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-4-%E4%BD%BF%E7%94%A8PyTorch%E5%8A%A0%E8%BD%BD%E5%92%8C%E4%BF%9D%E5%AD%98%E6%A8%A1%E5%9E%8B%E6%9D%83%E9%87%8D"><span class="toc-text">5.4 使用PyTorch加载和保存模型权重</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-5-%E4%BB%8EOpenAI%E5%8A%A0%E8%BD%BD%E9%A2%84%E8%AE%AD%E7%BB%83%E6%9D%83%E9%87%8D"><span class="toc-text">5.5 从OpenAI加载预训练权重</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#5-6-%E5%B0%8F%E7%BB%93"><span class="toc-text">5.6 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC6%E7%AB%A0-%E9%92%88%E5%AF%B9%E5%88%86%E7%B1%BB%E7%9A%84%E5%BE%AE%E8%B0%83"><span class="toc-text">第6章 针对分类的微调</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#6-1-%E4%B8%8D%E5%90%8C%E7%B1%BB%E5%9E%8B%E7%9A%84%E5%BE%AE%E8%B0%83"><span class="toc-text">6.1 不同类型的微调</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-2-%E5%87%86%E5%A4%87%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="toc-text">6.2 准备数据集</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-3-%E5%88%9B%E5%BB%BA%E6%95%B0%E6%8D%AE%E5%8A%A0%E8%BD%BD%E5%99%A8"><span class="toc-text">6.3 创建数据加载器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-4-%E5%88%9D%E5%A7%8B%E5%8C%96%E5%B8%A6%E6%9C%89%E9%A2%84%E8%AE%AD%E7%BB%83%E6%9D%83%E9%87%8D%E7%9A%84%E6%A8%A1%E5%9E%8B"><span class="toc-text">6.4 初始化带有预训练权重的模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-5-%E6%B7%BB%E5%8A%A0%E5%88%86%E7%B1%BB%E5%A4%B4"><span class="toc-text">6.5 添加分类头</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-6-%E8%AE%A1%E7%AE%97%E5%88%86%E7%B1%BB%E6%8D%9F%E5%A4%B1%E5%92%8C%E5%87%86%E7%A1%AE%E7%8E%87"><span class="toc-text">6.6 计算分类损失和准确率</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-7-%E5%9C%A8%E6%9C%89%E7%9B%91%E7%9D%A3%E6%95%B0%E6%8D%AE%E4%B8%8A%E5%BE%AE%E8%B0%83%E6%A8%A1%E5%9E%8B"><span class="toc-text">6.7 在有监督数据上微调模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-8-%E4%BD%BF%E7%94%A8%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E4%BD%9C%E4%B8%BA%E5%9E%83%E5%9C%BE%E6%B6%88%E6%81%AF%E5%88%86%E7%B1%BB%E5%99%A8"><span class="toc-text">6.8 使用大语言模型作为垃圾消息分类器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#6-9-%E5%B0%8F%E7%BB%93"><span class="toc-text">6.9 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E7%AC%AC7%E7%AB%A0-%E9%80%9A%E8%BF%87%E5%BE%AE%E8%B0%83%E9%81%B5%E5%BE%AA%E4%BA%BA%E7%B1%BB%E6%8C%87%E4%BB%A4"><span class="toc-text">第7章 通过微调遵循人类指令</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#7-1-%E6%8C%87%E4%BB%A4%E5%BE%AE%E8%B0%83%E4%BB%8B%E7%BB%8D"><span class="toc-text">7.1 指令微调介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-2-%E4%B8%BA%E6%9C%89%E7%9B%91%E7%9D%A3%E6%8C%87%E4%BB%A4%E5%BE%AE%E8%B0%83%E5%87%86%E5%A4%87%E6%95%B0%E6%8D%AE%E9%9B%86"><span class="toc-text">7.2 为有监督指令微调准备数据集</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-3-%E5%B0%86%E6%95%B0%E6%8D%AE%E7%BB%84%E7%BB%87%E6%88%90%E8%AE%AD%E7%BB%83%E6%89%B9%E6%AC%A1"><span class="toc-text">7.3 将数据组织成训练批次</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-4-%E5%88%9B%E5%BB%BA%E6%8C%87%E4%BB%A4%E6%95%B0%E6%8D%AE%E9%9B%86%E7%9A%84%E6%95%B0%E6%8D%AE%E5%8A%A0%E8%BD%BD%E5%99%A8"><span class="toc-text">7.4 创建指令数据集的数据加载器</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-5-%E5%8A%A0%E8%BD%BD%E9%A2%84%E8%AE%AD%E7%BB%83%E7%9A%84%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">7.5 加载预训练的大语言模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-6-%E5%9C%A8%E6%8C%87%E4%BB%A4%E6%95%B0%E6%8D%AE%E4%B8%8A%E5%BE%AE%E8%B0%83%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">7.6 在指令数据上微调大语言模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-7-%E6%8A%BD%E5%8F%96%E5%B9%B6%E4%BF%9D%E5%AD%98%E6%A8%A1%E5%9E%8B%E5%9B%9E%E5%A4%8D"><span class="toc-text">7.7 抽取并保存模型回复</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-8-%E8%AF%84%E4%BC%B0%E5%BE%AE%E8%B0%83%E5%90%8E%E7%9A%84%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B"><span class="toc-text">7.8 评估微调后的大语言模型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-9-%E7%BB%93%E8%AE%BA"><span class="toc-text">7.9 结论</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#7-9-1-%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="toc-text">7.9.1 下一步</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-9-2-%E8%B7%9F%E4%B8%8A%E9%A2%86%E5%9F%9F%E7%9A%84%E6%9C%80%E6%96%B0%E8%BF%9B%E5%B1%95"><span class="toc-text">7.9.2 跟上领域的最新进展</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#7-9-3-%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="toc-text">7.9.3 写在最后</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#7-10-%E5%B0%8F%E7%BB%93"><span class="toc-text">7.10 小结</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95A-PyTorch%E7%AE%80%E4%BB%8B"><span class="toc-text">附录A PyTorch简介</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95B-%E5%8F%82%E8%80%83%E6%96%87%E7%8C%AE%E5%92%8C%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="toc-text">附录B 参考文献和延伸阅读</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95C-%E7%BB%83%E4%B9%A0%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="toc-text">附录C 练习的解决方案</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95D-%E4%B8%BA%E8%AE%AD%E7%BB%83%E5%BE%AA%E7%8E%AF%E6%B7%BB%E5%8A%A0%E6%9B%B4%E5%A4%9A%E7%BB%86%E8%8A%82%E5%92%8C%E4%BC%98%E5%8C%96%E5%8A%9F%E8%83%BD"><span class="toc-text">附录D 为训练循环添加更多细节和优化功能</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95E-%E4%BD%BF%E7%94%A8LoRA%E8%BF%9B%E8%A1%8C%E5%8F%82%E6%95%B0%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83"><span class="toc-text">附录E 使用LoRA进行参数高效微调</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%99%84%E5%BD%95F-%E7%90%86%E8%A7%A3%E6%8E%A8%E7%90%86%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%9E%84%E5%BB%BA%E4%B8%8E%E4%BC%98%E5%8C%96%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B%E7%9A%84%E6%96%B9%E6%B3%95%E5%92%8C%E7%AD%96%E7%95%A5"><span class="toc-text">附录F 理解推理大语言模型：构建与优化推理模型的方法和策略</span></a></li></ol>
+        
+    </div>
+</aside>
+                
+            </div>
+        </div>
+    </section>
+    <footer class="main-footer">
+    <div class="container">
+        <div class="row">
+        </div>
+    </div>
+</footer>
+<a id="back-to-top" class="icon-btn hide">
+    <i class="fa fa-chevron-up"></i>
+</a>
+    <div class="copyright">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="busuanzi">
+    
+    访问量:
+    <strong id="busuanzi_value_site_pv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    &nbsp; | &nbsp;
+    访客数:
+    <strong id="busuanzi_value_site_uv">
+        <i class="fa fa-spinner fa-spin"></i>
+    </strong>
+    
+</div>
+            </div>
+            <div class="col-sm-12">
+                <span>Copyright &copy;
+                    2022
+                    
+                </span> |
+                <span>
+                    Powered by <a href="//hexo.io" class="copyright-links" target="_blank" rel="nofollow">Hexo</a>
+                </span> |
+                <span>
+                    Theme by <a href="//github.com/shenliyang/hexo-theme-snippet.git" class="copyright-links" target="_blank" rel="nofollow">Snippet</a>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script async src="//vercount.one/js"></script>
+
+
+<script src="/js/app.js?rev=mxfnxjy7.js"></script>
+
+
+<div class="hide">
+    <script type="text/javascript">
+    var cnzz_protocol = (("https:" == document.location.protocol) ? " https://" : " http://");
+    document.write(unescape("%3Cspan class='cnzz_stat_icon_1263868967 hide' %3E%3Cscript%20src%3D%22https%3A%2F%2Fs95.cnzz.com%2Fz_stat.php%3Fweb_id%3D1272564536%22%3E%3C%2Fscript%3E%3C/span%3E%3Cscript src='" + cnzz_protocol + "s19.cnzz.com/z_stat.php%3Fid%3D1263868967%26show%3Dpic1' type='text/javascript'%3E%3C/script%3E"));
+    </script>
+</div>
+
+
+
+
+</body>
+</html>
