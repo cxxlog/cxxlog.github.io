@@ -58,7 +58,7 @@
 
 <link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
-<link rel="stylesheet" href="/css/style.css?rev=mxfnxjxb.css">
+<link rel="stylesheet" href="/css/style.css?rev=mxhduxbj.css">
 
     
 
@@ -175,8 +175,8 @@
 <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>《从零构建大模型》（英文书名 *Build a Large Language Model (From Scratch)*）是 Sebastian Raschka 写的，人民邮电出版社 2025 年出了中文版，覃立波、冯骁骋、刘乾译。全书只做一件事：用 PyTorch 一步步写出一个 GPT-2 风格的模型，先预训练，再做分类微调和指令微调。代码都尽量短，不看公式也能跟着敲完。配套代码的仓库是 <a target="_blank" rel="noopener" href="https://github.com/rasbt/LLMs-from-scratch">https://github.com/rasbt/LLMs-from-scratch</a> 。</p>
 <p>正文共 7 章。第 1 章介绍大模型和 GPT 架构，第 2 章处理文本数据，第 3 章实现注意力，第 4 章拼出完整的 GPT 模型，第 5 章预训练并加载 OpenAI 的权重，第 6 章微调做垃圾短信分类，第 7 章微调让模型按指令回答。附录 A 是 PyTorch 入门，附录 D 是训练技巧，附录 E 是 LoRA 微调，附录 F 是中文版新增的推理模型介绍。</p>
 <ul>
-<li><strong>读法</strong>：按顺序通读，敲完所有代码。附录 A 的 PyTorch 入门要先看。</li>
-<li><strong>学完能力</strong>：会用 PyTorch；亲手写出多头注意力和 GPT 模块；理解预训练损失、微调、LoRA 和指令数据集如何影响模型的行为；看 Hugging Face 这类框架时，知道封装下面是什么。</li>
+<li><strong>读法</strong>：按顺序通读，敲完所有代码。附录 A 的 PyTorch 入门要先看。不打算自研预训练，也别把这本降成兴趣阅读，它是书单里唯一让你看清封装底下是什么的一本。</li>
+<li><strong>学完能力</strong>：会用 PyTorch；亲手写出多头注意力和 GPT 模块；理解预训练损失、微调、LoRA 和指令数据集如何影响模型的行为；看 Hugging Face 这类框架时，知道封装下面是什么。评审 AI 方案时，能判断一个需求是提示词就能解决，还是要 RAG，还是要微调，以及代价在哪。</li>
 <li><strong>检验</strong>：脱离书本写出简化版自注意力并训练一个小模型；能解释 LoRA 为什么省显存。</li>
 </ul>
 <h1 id="第1章-理解大语言模型"><a href="#第1章-理解大语言模型" class="headerlink" title="第1章 理解大语言模型"></a>第1章 理解大语言模型</h1><h2 id="1-1-什么是大语言模型"><a href="#1-1-什么是大语言模型" class="headerlink" title="1.1 什么是大语言模型"></a>1.1 什么是大语言模型</h2><p>大语言模型（LLM）是参数很多的神经网络，在海量文本上训练，学的是预测序列里的下一个词。目标看起来简单，但参数够多、数据够大时，翻译、写作、问答这些能力就出来了。”大”主要指参数规模，从几十亿到上千亿，训练数据也到了万亿字的级别。</p>
@@ -711,7 +711,7 @@
 <script async src="//vercount.one/js"></script>
 
 
-<script src="/js/app.js?rev=mxfnxjy7.js"></script>
+<script src="/js/app.js?rev=mxhduxbr.js"></script>
 
 
 <div class="hide">

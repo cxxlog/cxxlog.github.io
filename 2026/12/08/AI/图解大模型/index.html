@@ -58,7 +58,7 @@
 
 <link rel="stylesheet" href="/css/bootstrap.min.css?rev=3.3.7.css">
 <link rel="stylesheet" href="/css/font-awesome.min.css?rev=4.7.0.css">
-<link rel="stylesheet" href="/css/style.css?rev=mxfnxk08.css">
+<link rel="stylesheet" href="/css/style.css?rev=mxhduxce.css">
 
     
 
@@ -175,9 +175,9 @@
 <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>《图解大模型：生成式AI原理与实战》（英文书名 <em>Hands-On Large Language Models</em>）是 Jay Alammar 和 Maarten Grootendorst 写的，人民邮电出版社 2025 年出了中文版，李博杰译。全书用三百多幅插图讲大模型，几乎不涉及公式，会一点 Python 就能读。配套代码的网站是 <a target="_blank" rel="noopener" href="https://www.llm-book.com/">https://www.llm-book.com</a> 。</p>
 <p>全书分三部分。第一部分讲语言模型的基础：大语言模型是什么、词元和嵌入、Transformer 内部怎么运作。第二部分讲怎么使用预训练好的模型：文本分类、聚类和主题建模、提示工程、LangChain、语义搜索和 RAG、多模态。第三部分讲怎么训练和微调：构建文本嵌入模型、为分类任务微调表示模型、微调生成模型。</p>
 <ul>
-<li><strong>读法</strong>：第一部分（词元、嵌入向量、注意力机制与 Transformer 架构）精读。第二部分（文本分类、聚类、提示工程、语义搜索与 RAG、多模态）和第三部分（嵌入模型、分类微调、生成模型微调）先理解思路，代码实操留到做应用时再练。</li>
-<li><strong>学完能力</strong>：讲清楚文本如何变成词元和向量，注意力在计算什么，预训练模型为什么能理解语言，微调改变的又是什么。</li>
-<li><strong>检验</strong>：不看书，向别人讲清“提示词 → 词元 → 嵌入 → 注意力 → 预测下一个词”这条链路。</li>
+<li><strong>读法</strong>：第一部分（词元、嵌入向量、注意力机制与 Transformer 架构）精读。第二部分（文本分类、聚类、提示工程、语义搜索与 RAG、多模态）和第三部分（嵌入模型、分类微调、生成模型微调）先理解思路，代码实操留到做应用时再练。读第一部分时重点标记词元、上下文窗口和预训练模型的局限，这些是以后评审 AI 方案时判断边界的依据。</li>
+<li><strong>学完能力</strong>：讲清楚文本如何变成词元和向量，注意力在计算什么，预训练模型为什么能理解语言，微调改变的又是什么；能判断模型在什么问题上不可靠，比如长文档召回为什么不准、Agent 为什么会跑偏。</li>
+<li><strong>检验</strong>：不看书，向别人讲清“提示词 → 词元 → 嵌入 → 注意力 → 预测下一个词”这条链路；再写一份清单，列出你的软件里哪些操作绝对不能交给模型自动执行（改仿真核心参数、生成正式报告、改工程文件），哪些可以开放（查手册、解释报错、整理结果）。</li>
 </ul>
 <h1 id="第一部分-理解语言模型"><a href="#第一部分-理解语言模型" class="headerlink" title="第一部分 理解语言模型"></a>第一部分 理解语言模型</h1><h1 id="第1章-大语言模型简介"><a href="#第1章-大语言模型简介" class="headerlink" title="第1章 大语言模型简介"></a>第1章 大语言模型简介</h1><h2 id="1-1-什么是语言人工智能"><a href="#1-1-什么是语言人工智能" class="headerlink" title="1.1 什么是语言人工智能"></a>1.1 什么是语言人工智能</h2><p>语言人工智能就是让程序处理人类语言，比如翻译、摘要、问答、分类。过去十年它的进步最大，从只能做规则匹配，到现在能写文章、写代码。这一章先把它的发展史捋一遍，因为今天的大模型里的每个部件，都是历史上某一步的产物。</p>
 <h2 id="1-2-语言人工智能的近期发展史"><a href="#1-2-语言人工智能的近期发展史" class="headerlink" title="1.2 语言人工智能的近期发展史"></a>1.2 语言人工智能的近期发展史</h2><p>语言模型做的事是把文字变成数字，再从数字里找出规律。按表示方法的不同，可以分成几个阶段。</p>
@@ -574,7 +574,7 @@
 <script async src="//vercount.one/js"></script>
 
 
-<script src="/js/app.js?rev=mxfnxk0b.js"></script>
+<script src="/js/app.js?rev=mxhduxci.js"></script>
 
 
 <div class="hide">
